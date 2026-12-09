@@ -10,4 +10,22 @@
 .instruction-topic{margin-bottom:32px;scroll-margin-top:16px}.doc-table-scroll[id]{scroll-margin-top:16px}.sidebar-section.toc-article{padding-right:28px}
 
 /* Standalone guide articles use the page layout rather than a section card. */
-.reader-article-page{margin-bottom:24px}.reader-article-page>h1{line-height:1.2;margin:0 0 12px}.reader-article-summary{max-width:80ch;font-size:14px;line-height:1.6;color:var(--doc-muted);margin:0 0 16px}.reader-article-page>.reader-paragraph{max-width:80ch}
+
+.reader-article-page{max-width:720px;margin-bottom:24px}
+.reader-article-page>h1{font-size:32px;line-height:1.2;margin:0 0 24px}
+.reader-article-summary{display:none}
+.reader-article-page>.reader-paragraph{font-size:14px;line-height:1.6;max-width:none;text-indent:0;padding:16px 20px;margin:0 0 32px;background:var(--doc-panel-alt);border-left:3px solid var(--doc-accent);border-radius:0 4px 4px 0}
+.reader-article-page>.reader-step{margin:36px 0 0}
+.reader-article-page .reader-step>h2{font-size:22px;line-height:1.3;font-weight:600;color:var(--doc-heading);padding:0 0 12px;border-bottom:1px solid var(--doc-border);margin:0 0 16px}
+.reader-article-page .reader-step>h2>span{color:var(--doc-accent);margin-right:6px}
+.reader-article-page .reader-step>.reader-paragraph{font-size:16px;line-height:1.625;text-indent:48px;margin:0 0 20px;max-width:none}
+.reader-article-page .reader-paragraph strong{font-weight:600;color:var(--doc-heading)}
+.reader-article-page .shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.reader-article-page .shot-grid:has(>.shot-tile:only-child){grid-template-columns:minmax(0,1fr)}
+.reader-article-page .shot-cap{font-size:13px;line-height:1.5;padding:8px 12px;color:var(--doc-muted)}
+
+.reader-article-page>.reader-paragraph .prerequisite{display:block;margin-top:8px;font-weight:600;color:var(--doc-heading)}
+.reader-article-page kbd{font-family:Arial,sans-serif;font-size:14px;line-height:1.4;padding:2px 5px;border:1px solid var(--doc-border);border-radius:3px;background:var(--doc-panel-alt);color:var(--doc-heading);white-space:nowrap}
+.reader-article-page .shot-tile img.shot-preview{aspect-ratio:auto}
+.reader-article-page .reader-step .reader-step>h3{font-size:18px;line-height:1.4;margin:0 0 16px}
+@media(max-width:600px){.reader-article-page .shot-grid{grid-template-columns:minmax(0,1fr)}}

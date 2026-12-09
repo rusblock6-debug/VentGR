@@ -31,6 +31,7 @@ class Access(ContentModel):
 class Image(ContentModel):
     src: Annotated[str, Field(pattern=r"^media/[a-z0-9][a-z0-9_-]*\.(png|jpg|jpeg|webp|gif)$")]
     caption: Text
+    preview_src: str = Field(default="", pattern=r"^(?:media/[a-z0-9][a-z0-9_-]*\.(?:png|jpg|jpeg|webp))?$")
 
 class Video(ContentModel):
     src: Annotated[str, Field(pattern=r"^media/[a-z0-9][a-z0-9_-]*\.(mp4|webm)$")]

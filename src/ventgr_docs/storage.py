@@ -27,12 +27,15 @@ def assets(documentation):
     result = {d.src for d in documentation.documents}
     def body(value):
         result.update(i.src for i in value.images)
+        result.update(i.preview_src for i in value.images if i.preview_src)
         for video in value.videos:
             result.add(video.src)
             if video.poster:result.add(video.poster)
         for step in value.steps:body(step)
         for block in value.blocks:
-            if block.image:result.add(block.image.src)
+            if block.image:
+                result.add(block.image.src)
+                if block.image.preview_src:result.add(block.image.preview_src)
             if block.video:
                 result.add(block.video.src)
                 if block.video.poster:result.add(block.video.poster)

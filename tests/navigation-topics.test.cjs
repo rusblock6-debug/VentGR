@@ -18,7 +18,7 @@ return (async()=>{
  const article=w.document.getElementById('article-one'),articleHistory=w.history.length;
  assert.equal(w.document.querySelectorAll('#sidebar-nav [data-page-anchor]').length,2);
  assert.ok(w.document.getElementById('table-first'));
- assert.equal(w.document.querySelector('#step-start h3').textContent.trim(),'1. Начало');
+ assert.equal(w.document.querySelector('#step-start h2').textContent.trim(),'1. Начало');
  assert.equal(w.document.querySelector('#sidebar-nav [data-page-anchor="step-start"]').textContent,'Open project');
  click('#sidebar-nav [data-page-anchor="step-start"]');
  assert.equal(w.lastScrolled,'step-start');assert.equal(w.document.getElementById('article-one'),article);assert.equal(w.history.length,articleHistory);
