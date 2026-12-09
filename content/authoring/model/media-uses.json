@@ -1,0 +1,811 @@
+{
+  "media/model-20261209-t01_empty.png": [
+    {
+      "article": "Подготовка исходных данных",
+      "articleId": "model-prepare",
+      "step": "Включите редактирование",
+      "stepId": "model-prepare-s2",
+      "caption": "Окно проекта в режиме редактирования"
+    }
+  ],
+  "media/model-20261209-levels.mp4": [
+    {
+      "article": "Горизонты",
+      "articleId": "model-levels",
+      "caption": "Горизонты"
+    }
+  ],
+  "media/model-20261209-level-menu.png": [
+    {
+      "article": "Горизонты",
+      "articleId": "model-levels",
+      "step": "Создайте горизонт",
+      "stepId": "model-levels-s1",
+      "caption": "Меню создания горизонта и участка"
+    }
+  ],
+  "media/model-20261209-t03_new_level.png": [
+    {
+      "article": "Горизонты",
+      "articleId": "model-levels",
+      "step": "Выберите горизонт",
+      "stepId": "model-levels-1",
+      "caption": "Свойства нового горизонта"
+    }
+  ],
+  "media/model-20261209-t02_level_props.png": [
+    {
+      "article": "Горизонты",
+      "articleId": "model-levels",
+      "step": "Задайте название и отметку",
+      "stepId": "model-levels-s3",
+      "caption": "Наименование и высотная отметка горизонта"
+    }
+  ],
+  "media/model-20261209-districts.mp4": [
+    {
+      "article": "Участки и принадлежность ветвей",
+      "articleId": "model-districts",
+      "caption": "Участки и принадлежность ветвей"
+    }
+  ],
+  "media/model-20261209-district-video.png": [
+    {
+      "article": "Участки и принадлежность ветвей",
+      "articleId": "model-districts",
+      "step": "Создайте участок",
+      "stepId": "model-districts-s2",
+      "caption": "Новый участок в структуре рудника"
+    }
+  ],
+  "media/model-20261209-district-bind.png": [
+    {
+      "article": "Участки и принадлежность ветвей",
+      "articleId": "model-districts",
+      "step": "Привяжите ветви",
+      "stepId": "model-districts-s4",
+      "caption": "Команда привязки выделенных ветвей к участку"
+    }
+  ],
+  "media/model-20261209-district-bound.png": [
+    {
+      "article": "Участки и принадлежность ветвей",
+      "articleId": "model-districts",
+      "step": "Привяжите ветви",
+      "stepId": "model-districts-s4",
+      "caption": "Ветвь в составе выбранного участка"
+    }
+  ],
+  "media/model-20261209-profile.mp4": [
+    {
+      "article": "Сечение ветви из справочника",
+      "articleId": "model-profile",
+      "caption": "Сечение ветви из справочника"
+    }
+  ],
+  "media/model-20261209-t19_section.png": [
+    {
+      "article": "Сечение ветви из справочника",
+      "articleId": "model-profile",
+      "step": "Откройте сечение",
+      "stepId": "model-profile-s2",
+      "caption": "Выбор сечения в свойствах ветви"
+    }
+  ],
+  "media/model-20261209-profile-picked.png": [
+    {
+      "article": "Сечение ветви из справочника",
+      "articleId": "model-profile",
+      "step": "Выберите запись",
+      "stepId": "model-profile-s3",
+      "caption": "Сечение после выбора записи справочника"
+    }
+  ],
+  "media/model-20261209-branch.mp4": [
+    {
+      "article": "Построение ветви",
+      "articleId": "model-branch",
+      "caption": "Построение ветви"
+    }
+  ],
+  "media/model-20261209-t13_add_branch.png": [
+    {
+      "article": "Построение ветви",
+      "articleId": "model-branch",
+      "step": "Включите построение",
+      "stepId": "model-branch-2",
+      "caption": "Кнопка добавления ветви"
+    }
+  ],
+  "media/model-20261209-t14_draft.png": [
+    {
+      "article": "Построение ветви",
+      "articleId": "model-branch",
+      "step": "Поставьте точки",
+      "stepId": "model-branch-3",
+      "caption": "Построение ветви на плане"
+    }
+  ],
+  "media/model-20261209-branch-video.png": [
+    {
+      "article": "Построение ветви",
+      "articleId": "model-branch",
+      "step": "Завершите ветвь",
+      "stepId": "model-branch-s4",
+      "caption": "Ветвь после завершения построения"
+    }
+  ],
+  "media/model-20261209-t15_rename.png": [
+    {
+      "article": "Построение ветви",
+      "articleId": "model-branch",
+      "step": "Задайте название",
+      "stepId": "model-branch-s5",
+      "caption": "Наименование ветви в свойствах"
+    }
+  ],
+  "media/model-20261209-chain.mp4": [
+    {
+      "article": "Последовательное построение ветвей",
+      "articleId": "model-chain",
+      "caption": "Последовательное построение ветвей"
+    }
+  ],
+  "media/model-20261209-branch-menu.png": [
+    {
+      "article": "Последовательное построение ветвей",
+      "articleId": "model-chain",
+      "step": "Включите построение нескольких ветвей",
+      "stepId": "model-chain-s1",
+      "caption": "Режимы добавления ветвей"
+    }
+  ],
+  "media/model-20261209-chain-final.png": [
+    {
+      "article": "Последовательное построение ветвей",
+      "articleId": "model-chain",
+      "step": "Постройте ветви",
+      "stepId": "model-chain-s2",
+      "caption": "Результат последовательного построения ветвей"
+    }
+  ],
+  "media/model-20261209-coordinates.mp4": [
+    {
+      "article": "Ветвь по координатам",
+      "articleId": "model-coordinates",
+      "caption": "Ветвь по координатам"
+    }
+  ],
+  "media/model-20261209-coords-empty.png": [
+    {
+      "article": "Ветвь по координатам",
+      "articleId": "model-coordinates",
+      "step": "Откройте окно координат",
+      "stepId": "model-coordinates-s1",
+      "caption": "Окно создания ветви по координатам"
+    }
+  ],
+  "media/model-20261209-t04_coords.png": [
+    {
+      "article": "Ветвь по координатам",
+      "articleId": "model-coordinates",
+      "step": "Введите точки",
+      "stepId": "model-coordinates-s2",
+      "caption": "Наименование и координаты узлов ветви"
+    }
+  ],
+  "media/model-20261209-t05_drift680.png": [
+    {
+      "article": "Ветвь по координатам",
+      "articleId": "model-coordinates",
+      "step": "Создайте ветвь",
+      "stepId": "model-coordinates-s4",
+      "caption": "Ветвь, созданная по координатам"
+    }
+  ],
+  "media/model-20261209-shaft.mp4": [
+    {
+      "article": "Ствол между горизонтами",
+      "articleId": "model-shafts",
+      "caption": "Ствол между горизонтами"
+    }
+  ],
+  "media/model-20261209-t10a_shaft_tool.png": [
+    {
+      "article": "Ствол между горизонтами",
+      "articleId": "model-shafts",
+      "step": "Включите инструмент",
+      "stepId": "model-shafts-s2",
+      "caption": "Инструмент ствола в меню"
+    }
+  ],
+  "media/model-20261209-t10_shaft.png": [
+    {
+      "article": "Ствол между горизонтами",
+      "articleId": "model-shafts",
+      "step": "Укажите положение ствола",
+      "stepId": "model-shafts-s3",
+      "caption": "Выбор второго горизонта ствола"
+    }
+  ],
+  "media/model-20261209-shaft-properties.png": [
+    {
+      "article": "Ствол между горизонтами",
+      "articleId": "model-shafts",
+      "step": "Проверьте ствол",
+      "stepId": "model-levels-2",
+      "caption": "Свойства ствола между горизонтами"
+    }
+  ],
+  "media/model-20261209-surface.mp4": [
+    {
+      "article": "Выход на поверхность",
+      "articleId": "model-surface",
+      "caption": "Выход на поверхность"
+    }
+  ],
+  "media/model-20261209-t11_coords_shafts.png": [
+    {
+      "article": "Выход на поверхность",
+      "articleId": "model-surface",
+      "step": "Постройте ветвь до поверхности",
+      "stepId": "model-surface-s1",
+      "caption": "Координаты ветвей до поверхности"
+    }
+  ],
+  "media/model-20261209-surface-video.png": [
+    {
+      "article": "Выход на поверхность",
+      "articleId": "model-surface",
+      "step": "Отметьте выход",
+      "stepId": "model-surface-s2",
+      "caption": "Флажки выхода ветви на поверхность"
+    }
+  ],
+  "media/model-20261209-junction.mp4": [
+    {
+      "article": "Примыкание к существующей ветви",
+      "articleId": "model-junction",
+      "caption": "Примыкание к существующей ветви"
+    }
+  ],
+  "media/model-20261209-junction-video.png": [
+    {
+      "article": "Примыкание к существующей ветви",
+      "articleId": "model-junction",
+      "step": "Завершите новую ветвь",
+      "stepId": "model-junction-s2",
+      "caption": "Примыкание выработки к штреку"
+    }
+  ],
+  "media/model-20261209-t16_connected.png": [
+    {
+      "article": "Примыкание к существующей ветви",
+      "articleId": "model-junction",
+      "step": "Проверьте соединение",
+      "stepId": "model-junction-s3",
+      "caption": "Соседние ветви в свойствах"
+    }
+  ],
+  "media/model-20261209-move.mp4": [
+    {
+      "article": "Перемещение ветвей и узлов",
+      "articleId": "model-move",
+      "caption": "Перемещение ветвей и узлов"
+    }
+  ],
+  "media/model-20261209-geometry-points.png": [
+    {
+      "article": "Перемещение ветвей и узлов",
+      "articleId": "model-move",
+      "step": "Выберите элемент",
+      "stepId": "model-move-s1",
+      "caption": "Узлы выбранной ветви"
+    },
+    {
+      "article": "Координаты и внутренние узлы",
+      "articleId": "model-nodes",
+      "step": "Откройте геометрию",
+      "stepId": "model-nodes-s1",
+      "caption": "Координаты точек ветви"
+    }
+  ],
+  "media/model-20261209-move-video.png": [
+    {
+      "article": "Перемещение ветвей и узлов",
+      "articleId": "model-move",
+      "step": "Переместите элемент",
+      "stepId": "model-move-s2",
+      "caption": "Ветвь после перемещения"
+    }
+  ],
+  "media/model-20261209-nodes.mp4": [
+    {
+      "article": "Координаты и внутренние узлы",
+      "articleId": "model-nodes",
+      "caption": "Координаты и внутренние узлы"
+    }
+  ],
+  "media/model-20261209-nodes-video.png": [
+    {
+      "article": "Координаты и внутренние узлы",
+      "articleId": "model-nodes",
+      "step": "Добавьте внутренний узел",
+      "stepId": "model-nodes-s3",
+      "caption": "Внутренний узел ветви"
+    }
+  ],
+  "media/model-20261209-split.mp4": [
+    {
+      "article": "Деление ветви",
+      "articleId": "model-split",
+      "caption": "Деление ветви"
+    }
+  ],
+  "media/model-20261209-split-tool.png": [
+    {
+      "article": "Деление ветви",
+      "articleId": "model-split",
+      "step": "Включите деление",
+      "stepId": "model-split-s1",
+      "caption": "Кнопка деления ветви"
+    }
+  ],
+  "media/model-20261209-split-video.png": [
+    {
+      "article": "Деление ветви",
+      "articleId": "model-split",
+      "step": "Укажите точку деления",
+      "stepId": "model-split-s2",
+      "caption": "Две части разделённой ветви"
+    }
+  ],
+  "media/model-20261209-merge.mp4": [
+    {
+      "article": "Объединение ветвей",
+      "articleId": "model-merge",
+      "caption": "Объединение ветвей"
+    }
+  ],
+  "media/model-20261209-branches-context.png": [
+    {
+      "article": "Объединение ветвей",
+      "articleId": "model-merge",
+      "step": "Выделите ветви",
+      "stepId": "model-merge-s1",
+      "caption": "Команды вкладки «Ветви»"
+    },
+    {
+      "article": "Соединение и отсоединение ветвей",
+      "articleId": "model-connect",
+      "step": "Выделите ветви",
+      "stepId": "model-connect-s1",
+      "caption": "Выделение ветвей и команды соединения"
+    }
+  ],
+  "media/model-20261209-merge-video.png": [
+    {
+      "article": "Объединение ветвей",
+      "articleId": "model-merge",
+      "step": "Объедините ветви",
+      "stepId": "model-merge-s2",
+      "caption": "Ветвь после объединения"
+    }
+  ],
+  "media/model-20261209-connect.mp4": [
+    {
+      "article": "Соединение и отсоединение ветвей",
+      "articleId": "model-connect",
+      "caption": "Соединение и отсоединение ветвей"
+    }
+  ],
+  "media/model-20261209-connect-video.png": [
+    {
+      "article": "Соединение и отсоединение ветвей",
+      "articleId": "model-connect",
+      "step": "Соедините ветви",
+      "stepId": "model-connect-s2",
+      "caption": "Сведения о соединении ветвей"
+    }
+  ],
+  "media/model-20261209-detach-result.png": [
+    {
+      "article": "Соединение и отсоединение ветвей",
+      "articleId": "model-connect",
+      "step": "Отсоедините ветвь",
+      "stepId": "model-connect-s3",
+      "caption": "Сведения после отсоединения ветви"
+    }
+  ],
+  "media/model-20261209-reverse.mp4": [
+    {
+      "article": "Направление ветви",
+      "articleId": "model-reverse",
+      "caption": "Направление ветви"
+    }
+  ],
+  "media/model-20261209-reverse-video.png": [
+    {
+      "article": "Направление ветви",
+      "articleId": "model-reverse",
+      "step": "Смените направление",
+      "stepId": "model-reverse-s2",
+      "caption": "Направление выбранной ветви"
+    }
+  ],
+  "media/model-20261209-clipboard.mp4": [
+    {
+      "article": "Копирование и удаление",
+      "articleId": "model-clipboard",
+      "caption": "Копирование и удаление"
+    }
+  ],
+  "media/model-20261209-clipboard-video.png": [
+    {
+      "article": "Копирование и удаление",
+      "articleId": "model-clipboard",
+      "step": "Скопируйте элементы",
+      "stepId": "model-clipboard-s2",
+      "caption": "Размещение копии ветви"
+    }
+  ],
+  "media/model-20261209-delete-confirm.png": [
+    {
+      "article": "Копирование и удаление",
+      "articleId": "model-clipboard",
+      "step": "Удалите элементы",
+      "stepId": "model-clipboard-s3",
+      "caption": "Подтверждение удаления выбранной копии"
+    }
+  ],
+  "media/model-20261209-delete-result.png": [
+    {
+      "article": "Копирование и удаление",
+      "articleId": "model-clipboard",
+      "step": "Проверьте результат",
+      "stepId": "model-clipboard-s4",
+      "caption": "Результат удаления выбранной копии"
+    }
+  ],
+  "media/model-20261209-measure.mp4": [
+    {
+      "article": "Измерение расстояния",
+      "articleId": "model-measure",
+      "caption": "Измерение расстояния"
+    }
+  ],
+  "media/model-20261209-measure-tool.png": [
+    {
+      "article": "Измерение расстояния",
+      "articleId": "model-measure",
+      "step": "Включите измерение",
+      "stepId": "model-measure-s1",
+      "caption": "Инструмент измерения расстояния"
+    }
+  ],
+  "media/model-20261209-measure-video.png": [
+    {
+      "article": "Измерение расстояния",
+      "articleId": "model-measure",
+      "step": "Укажите точки",
+      "stepId": "model-measure-s2",
+      "caption": "Расстояние между точками на плане"
+    }
+  ],
+  "media/model-20261209-properties.mp4": [
+    {
+      "article": "Параметры ветви",
+      "articleId": "model-properties",
+      "caption": "Параметры ветви"
+    }
+  ],
+  "media/model-20261209-branch-general.png": [
+    {
+      "article": "Параметры ветви",
+      "articleId": "model-properties",
+      "step": "Выберите ветвь",
+      "stepId": "model-branch-4",
+      "caption": "Общие свойства ветви"
+    }
+  ],
+  "media/model-20261209-profile-video.png": [
+    {
+      "article": "Параметры ветви",
+      "articleId": "model-properties",
+      "step": "Задайте сечение",
+      "stepId": "model-properties-s2",
+      "caption": "Форма, размеры и коэффициент сопротивления трения"
+    }
+  ],
+  "media/model-20261209-aero-properties.png": [
+    {
+      "article": "Параметры ветви",
+      "articleId": "model-properties",
+      "step": "Проверьте длину и сопротивление",
+      "stepId": "model-properties-s3",
+      "caption": "Аэродинамические параметры ветви"
+    }
+  ],
+  "media/model-20261209-ventilation.mp4": [
+    {
+      "article": "Вентиляционные параметры ветви",
+      "articleId": "model-ventilation",
+      "caption": "Вентиляционные параметры ветви"
+    }
+  ],
+  "media/model-20261209-ventilation-video.png": [
+    {
+      "article": "Вентиляционные параметры ветви",
+      "articleId": "model-ventilation",
+      "step": "Откройте параметры",
+      "stepId": "model-ventilation-s1",
+      "caption": "Блок вентиляционных параметров ветви"
+    }
+  ],
+  "media/model-20261209-consumers.mp4": [
+    {
+      "article": "Потребители воздуха",
+      "articleId": "model-consumers",
+      "caption": "Потребители воздуха"
+    }
+  ],
+  "media/model-20261209-consumers-video.png": [
+    {
+      "article": "Потребители воздуха",
+      "articleId": "model-consumers",
+      "step": "Откройте параметры потребителей",
+      "stepId": "model-consumers-s1",
+      "caption": "Поля потребителей воздуха"
+    }
+  ],
+  "media/model-20261209-deadend.mp4": [
+    {
+      "article": "Тупиковая выработка и труба ВМП",
+      "articleId": "model-deadend",
+      "caption": "Тупиковая выработка и труба ВМП"
+    }
+  ],
+  "media/model-20261209-deadend-flag.png": [
+    {
+      "article": "Тупиковая выработка и труба ВМП",
+      "articleId": "model-deadend",
+      "step": "Отметьте тупиковую выработку",
+      "stepId": "model-deadend-s1",
+      "caption": "Флажок тупиковой выработки"
+    }
+  ],
+  "media/model-20261209-deadend-video.png": [
+    {
+      "article": "Тупиковая выработка и труба ВМП",
+      "articleId": "model-deadend",
+      "step": "Выберите магистральную ветвь",
+      "stepId": "model-deadend-s2",
+      "caption": "Магистральная ветвь и параметры трубы ВМП"
+    }
+  ],
+  "media/model-20261209-fan.mp4": [
+    {
+      "article": "Вентилятор на ветви",
+      "articleId": "model-fan",
+      "caption": "Вентилятор на ветви"
+    }
+  ],
+  "media/model-20261209-fan-section.png": [
+    {
+      "article": "Вентилятор на ветви",
+      "articleId": "model-fan",
+      "step": "Выберите ветвь",
+      "stepId": "model-fan-s1",
+      "caption": "Раздел вентиляторов в свойствах ветви"
+    }
+  ],
+  "media/model-20261209-fan-video.png": [
+    {
+      "article": "Вентилятор на ветви",
+      "articleId": "model-fan",
+      "step": "Добавьте вентилятор",
+      "stepId": "model-fan-s2",
+      "caption": "Вентилятор и режим в свойствах"
+    }
+  ],
+  "media/model-20261209-fan-position.png": [
+    {
+      "article": "Вентилятор на ветви",
+      "articleId": "model-fan",
+      "step": "Проверьте направление",
+      "stepId": "model-fan-s3",
+      "caption": "Положение и направление вентилятора"
+    }
+  ],
+  "media/model-20261209-obstruction.mp4": [
+    {
+      "article": "Вентиляционное сооружение",
+      "articleId": "model-obstruction",
+      "caption": "Вентиляционное сооружение"
+    }
+  ],
+  "media/model-20261209-obstruction-video.png": [
+    {
+      "article": "Вентиляционное сооружение",
+      "articleId": "model-obstruction",
+      "step": "Добавьте сооружение",
+      "stepId": "model-obstruction-s2",
+      "caption": "Тип и сопротивление сооружения"
+    }
+  ],
+  "media/model-20261209-sensor.mp4": [
+    {
+      "article": "Замерная станция",
+      "articleId": "model-sensor",
+      "caption": "Замерная станция"
+    }
+  ],
+  "media/model-20261209-sensor-tool.png": [
+    {
+      "article": "Замерная станция",
+      "articleId": "model-sensor",
+      "step": "Включите добавление станции",
+      "stepId": "model-sensor-s1",
+      "caption": "Команда добавления датчика"
+    }
+  ],
+  "media/model-20261209-sensor-video.png": [
+    {
+      "article": "Замерная станция",
+      "articleId": "model-sensor",
+      "step": "Разместите станцию",
+      "stepId": "model-sensor-s2",
+      "caption": "Станция на ветви и свойства станции"
+    }
+  ],
+  "media/model-20261209-sensor-quantities.png": [
+    {
+      "article": "Замерная станция",
+      "articleId": "model-sensor",
+      "step": "Задайте параметры",
+      "stepId": "model-sensor-s3",
+      "caption": "Контролируемые величины замерной станции"
+    }
+  ],
+  "media/model-20261209-equipment.mp4": [
+    {
+      "article": "Перемещение и удаление оборудования",
+      "articleId": "model-equipment-edit",
+      "caption": "Перемещение и удаление оборудования"
+    }
+  ],
+  "media/model-20261209-equipment-selected.png": [
+    {
+      "article": "Перемещение и удаление оборудования",
+      "articleId": "model-equipment-edit",
+      "step": "Выберите оборудование",
+      "stepId": "model-equipment-edit-s1",
+      "caption": "Свойства выбранного оборудования"
+    }
+  ],
+  "media/model-20261209-equipment-position.png": [
+    {
+      "article": "Перемещение и удаление оборудования",
+      "articleId": "model-equipment-edit",
+      "step": "Переместите оборудование",
+      "stepId": "model-equipment-edit-s2",
+      "caption": "Положение оборудования вдоль ветви"
+    }
+  ],
+  "media/model-20261209-equipment-delete.png": [
+    {
+      "article": "Перемещение и удаление оборудования",
+      "articleId": "model-equipment-edit",
+      "step": "Удалите оборудование",
+      "stepId": "model-equipment-edit-s3",
+      "caption": "Кнопка удаления оборудования в свойствах"
+    }
+  ],
+  "media/model-20261209-objects.mp4": [
+    {
+      "article": "Условные обозначения оборудования",
+      "articleId": "model-symbols",
+      "caption": "Условные обозначения оборудования"
+    }
+  ],
+  "media/model-20261209-objects.png": [
+    {
+      "article": "Условные обозначения оборудования",
+      "articleId": "model-symbols",
+      "step": "Откройте список объектов",
+      "stepId": "model-symbols-s1",
+      "caption": "Список объектов для размещения на ветви"
+    }
+  ],
+  "media/model-20261209-object-video.png": [
+    {
+      "article": "Условные обозначения оборудования",
+      "articleId": "model-symbols",
+      "step": "Разместите обозначение",
+      "stepId": "model-symbols-s3",
+      "caption": "Условное обозначение на ветви"
+    }
+  ],
+  "media/model-20261209-annotation.mp4": [
+    {
+      "article": "Надписи на схеме",
+      "articleId": "model-annotation",
+      "caption": "Надписи на схеме"
+    }
+  ],
+  "media/model-20261209-annotation-tool.png": [
+    {
+      "article": "Надписи на схеме",
+      "articleId": "model-annotation",
+      "step": "Включите добавление надписи",
+      "stepId": "model-annotation-s1",
+      "caption": "Инструмент добавления надписи"
+    }
+  ],
+  "media/model-20261209-annotation-video.png": [
+    {
+      "article": "Надписи на схеме",
+      "articleId": "model-annotation",
+      "step": "Введите текст",
+      "stepId": "model-annotation-s3",
+      "caption": "Текст и положение надписи"
+    }
+  ],
+  "media/model-20261209-supplies.mp4": [
+    {
+      "article": "Водоснабжение и электроснабжение",
+      "articleId": "model-supplies",
+      "caption": "Водоснабжение и электроснабжение"
+    }
+  ],
+  "media/model-20261209-supplies-menu.png": [
+    {
+      "article": "Водоснабжение и электроснабжение",
+      "articleId": "model-supplies",
+      "step": "Включите слои",
+      "stepId": "model-supplies-s1",
+      "caption": "Слои водоснабжения и электроснабжения"
+    }
+  ],
+  "media/model-20261209-supplies-video.png": [
+    {
+      "article": "Водоснабжение и электроснабжение",
+      "articleId": "model-supplies",
+      "step": "Проверьте данные ветви",
+      "stepId": "model-supplies-s2",
+      "caption": "Данные водоснабжения и электроснабжения ветви"
+    }
+  ],
+  "media/model-20261209-diagnostics.mp4": [
+    {
+      "article": "Проверка построенной схемы",
+      "articleId": "model-check",
+      "caption": "Проверка построенной схемы"
+    }
+  ],
+  "media/model-20261209-diagnostics-open.png": [
+    {
+      "article": "Проверка построенной схемы",
+      "articleId": "model-check",
+      "step": "Откройте диагностику",
+      "stepId": "model-check-s1",
+      "caption": "Окно диагностики схемы"
+    }
+  ],
+  "media/model-20261209-diagnostics-details.png": [
+    {
+      "article": "Проверка построенной схемы",
+      "articleId": "model-check",
+      "step": "Просмотрите замечания",
+      "stepId": "model-check-s2",
+      "caption": "Замечания диагностики и переход к ветви"
+    }
+  ],
+  "media/model-20261209-ready.mp4": [
+    {
+      "article": "Сохранение схемы перед расчётом",
+      "articleId": "model-ready",
+      "caption": "Сохранение схемы перед расчётом"
+    }
+  ]
+}

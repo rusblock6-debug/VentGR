@@ -1,0 +1,14 @@
+{
+  "links": 35,
+  "documentIcons": 35,
+  "noChevrons": true,
+  "brandColors": true,
+  "matchesApprovedPreview": true,
+  "hoverHighlight": true,
+  "keyboardFocusHighlight": true,
+  "iconClickOpensArticle": true,
+  "openAndReturn": true,
+  "bookPreserved": true,
+  "mobileOverflow": false,
+  "jsErrors": []
+}

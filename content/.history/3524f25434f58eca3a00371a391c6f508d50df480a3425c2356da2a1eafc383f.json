@@ -1,0 +1,1030 @@
+{
+  "schema_version": 1,
+  "access": "public",
+  "title": "Руководство пользователя",
+  "product": "ВентГРАФ",
+  "description": "Построение вентиляционной сети и расчёт воздухораспределения.",
+  "version": "0.1",
+  "product_version": "",
+  "updated": "2026-12-08",
+  "introduction": [],
+  "changelog": [
+    {
+      "date": "2026-12-07",
+      "version": "0.1",
+      "section": "Проекты и модель",
+      "text": "Добавлены инструкции по созданию проекта, построению ветвей и заданию параметров вентиляционной сети.",
+      "articles": [],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "highlights": {},
+      "changes": []
+    },
+    {
+      "date": "2026-12-07",
+      "version": "0.1",
+      "section": "Расчёты",
+      "text": "Добавлены порядок запуска расчёта, таблица показателей и пояснения к диагностике.",
+      "articles": [],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "highlights": {},
+      "changes": []
+    },
+    {
+      "date": "2026-12-07",
+      "version": "0.1",
+      "section": "Справочная система",
+      "text": "Подготовлены оглавление, поиск по материалам, перекрёстные ссылки и переключение темы оформления.",
+      "articles": [],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "highlights": {},
+      "changes": []
+    }
+  ],
+  "sections": [
+    {
+      "id": "projects",
+      "title": "Общее руководство",
+      "description": "",
+      "icon": "folder",
+      "articles": [
+        {
+          "paragraphs": [
+            "На странице «Мои проекты» отображаются доступные проекты. Представление списка переключается между карточками и таблицей.",
+            "Для поиска проекта используется поле «Поиск среди проектов». Список можно упорядочить по наименованию, времени создания или последнего изменения."
+          ],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "images": [
+            {
+              "src": "media/projects.png",
+              "caption": "Страница «Мои проекты»"
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "project-overview",
+          "title": "Страница «Мои проекты»",
+          "description": "Список сохранённых проектов и действия с файлами.",
+          "links": [
+            "project-create",
+            "project-save"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [],
+          "steps": [
+            {
+              "id": "project-create-1",
+              "title": "Открыть список проектов",
+              "text": "В интерфейсе ВентГРАФа перейдите на страницу «Мои проекты».",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "project-create-2",
+              "title": "Создать новый проект",
+              "text": "На странице «Мои проекты» нажмите «Создать проект». В браузере откроется окно проекта.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "project-create-3",
+              "title": "Перейти к построению",
+              "text": "В окне проекта откройте вкладку «Модель». Построение вентиляционной сети выполняется в рабочей области.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            }
+          ],
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "project-create",
+          "title": "Создание проекта",
+          "description": "Переход от списка проектов к окну модели.",
+          "links": [
+            "model-overview",
+            "project-save"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [],
+          "steps": [
+            {
+              "id": "project-save-1",
+              "title": "Открыть сохранённый проект",
+              "text": "На странице «Мои проекты» выберите проект в списке. В окне проекта проверьте наименование и состав модели.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "project-save-2",
+              "title": "Сохранить изменения",
+              "text": "В окне проекта выполните команду «Сохранить». Дождитесь завершения сохранения перед переходом к другому проекту.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "project-save-3",
+              "title": "Вернуться к списку",
+              "text": "В окне проекта перейдите на страницу «Мои проекты». Проверьте проект в списке и дату последнего изменения.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            }
+          ],
+          "warnings": [],
+          "note": "При выходе из окна проекта с несохранёнными изменениями выберите сохранение перед выходом, если изменения требуется оставить.",
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "project-save",
+          "title": "Открытие и сохранение проекта",
+          "description": "Продолжение построения и сохранение изменений.",
+          "links": [
+            "project-create"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [
+            "На вкладке «Модель» выполняются построение и изменение горных выработок. Рабочая область отображает схему выбранного горизонта.",
+            "Панель «Дерево объектов» используется для выбора объектов рудника. Панель «Свойства» отображает параметры выбранного объекта."
+          ],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": {
+            "columns": [
+              "Элемент интерфейса",
+              "Назначение"
+            ],
+            "rows": [
+              [
+                "Рабочая область",
+                "Построение и выбор ветвей вентиляционной сети."
+              ],
+              [
+                "Дерево объектов",
+                "Выбор рудника, горизонта, участка или ветви."
+              ],
+              [
+                "Свойства",
+                "Просмотр и изменение параметров выбранного объекта."
+              ],
+              [
+                "Легенда",
+                "Обозначения объектов и расчётных показателей."
+              ],
+              [
+                "Мини-карта",
+                "Ориентирование на схеме рудника."
+              ]
+            ]
+          },
+          "images": [],
+          "images_export_only": false,
+          "videos": [
+            {
+              "src": "media/48c31f3ade8f4df6ba773398da2ed6fc.mp4",
+              "caption": "Окно проекта",
+              "tab": "",
+              "poster": ""
+            }
+          ],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "model-overview",
+          "title": "Окно проекта",
+          "description": "Рабочая область и панели построения.",
+          "links": [
+            "model-branch",
+            "model-properties",
+            "model-levels"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [
+            "В разделе «Администрирование» на вкладке «Пользователи» отображаются учётные записи системы.",
+            "Доступность операций определяется разрешениями назначенной роли. Проверка доступа выполняется сервером при обращении к операции."
+          ],
+          "steps": [],
+          "warnings": [],
+          "note": "Названия ролей задаются администратором. Название роли само по себе не определяет набор доступных операций.",
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "admin-users",
+          "title": "Пользователи системы",
+          "description": "Учётные записи и доступ к функциям ВентГРАФа.",
+          "links": [
+            "admin-permissions"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [
+            "Набор разрешений выбирается при настройке роли. Разрешение на просмотр раздела и разрешение на выполнение операции могут назначаться отдельно.",
+            "При подготовке роли необходимо проверить доступность требуемых операций, затем выполнить проверку под учётной записью пользователя с назначенной ролью."
+          ],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": {
+            "columns": [
+              "Группа операций",
+              "Пример действия"
+            ],
+            "rows": [
+              [
+                "Проекты",
+                "Создание, открытие и сохранение проекта."
+              ],
+              [
+                "Модель",
+                "Изменение геометрии и параметров вентиляционной сети."
+              ],
+              [
+                "Расчёты",
+                "Запуск расчёта и просмотр результатов."
+              ],
+              [
+                "Администрирование",
+                "Управление пользователями и наборами разрешений."
+              ]
+            ]
+          },
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "admin-permissions",
+          "title": "Разделение разрешений",
+          "description": "Независимые разрешения на операции системы.",
+          "links": [
+            "admin-users"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        }
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      }
+    },
+    {
+      "id": "model",
+      "title": "Построение схемы",
+      "description": "",
+      "icon": "model",
+      "articles": [
+        {
+          "paragraphs": [],
+          "steps": [
+            {
+              "id": "model-branch-1",
+              "title": "Выбрать горизонт",
+              "text": "В окне проекта на вкладке «Модель» выберите горизонт в панели «Дерево объектов».",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "model-branch-2",
+              "title": "Включить построение",
+              "text": "На вкладке «Модель» выберите инструмент «Ветвь». Начало ветви укажите в рабочей области.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "model-branch-3",
+              "title": "Задать направление",
+              "text": "В рабочей области укажите положение конца ветви. На схеме проверьте направление и положение созданной выработки.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "model-branch-4",
+              "title": "Проверить свойства",
+              "text": "В рабочей области выберите построенную ветвь. В панели «Свойства» проверьте наименование, горизонт и параметры сечения.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            }
+          ],
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "model-branch",
+          "title": "Построение ветви",
+          "description": "Создание горной выработки в плане горизонта.",
+          "links": [
+            "model-properties",
+            "model-levels"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [
+            "Параметры выбранной ветви задаются в панели «Свойства». Форма и размеры сечения используются при определении площади и периметра выработки.",
+            "Для ветви можно задать вентилятор, сооружения и потребителей воздуха. Параметры тупиковой выработки и трубы ВМП задаются отдельно."
+          ],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": {
+            "columns": [
+              "Параметр",
+              "Единица",
+              "Назначение"
+            ],
+            "rows": [
+              [
+                "Длина по осевой",
+                "м",
+                "Протяжённость ветви по построенной осевой."
+              ],
+              [
+                "Площадь сечения S",
+                "м²",
+                "Площадь поперечного сечения горной выработки."
+              ],
+              [
+                "Периметр сечения P",
+                "м",
+                "Периметр поперечного сечения горной выработки."
+              ],
+              [
+                "Коэффициент α",
+                "даПа·с²/м²",
+                "Параметр трения для выбранной крепи."
+              ],
+              [
+                "Потребители воздуха",
+                "По типу потребителя",
+                "Исходные данные для определения потребного расхода."
+              ]
+            ]
+          },
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "model-properties",
+          "title": "Параметры ветви",
+          "description": "Геометрия, крепь и потребители воздуха.",
+          "links": [
+            "reference-parameters",
+            "reference-formulas",
+            "results-solve"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [
+            "Горизонты разделяют выработки по высотным отметкам. В панели «Дерево объектов» можно выбрать горизонт и проверить состав выработок.",
+            "Инструмент «Ствол» используется для соединения горизонтов. Для ветви между горизонтами учитывается перепад высотных отметок."
+          ],
+          "steps": [
+            {
+              "id": "model-levels-1",
+              "title": "Выбрать горизонт",
+              "text": "На вкладке «Модель» выберите горизонт в панели «Дерево объектов». В панели «Свойства» проверьте наименование и высотную отметку.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "model-levels-2",
+              "title": "Проверить соединение",
+              "text": "На вкладке «Модель» выберите ствол. В панели «Свойства» проверьте горизонты начала и конца, а также перепад отметок.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            }
+          ],
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "model-levels",
+          "title": "Горизонты и стволы",
+          "description": "Отметки горизонтов и соединение между планами.",
+          "links": [
+            "model-overview",
+            "model-branch"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        }
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      }
+    },
+    {
+      "id": "results",
+      "title": "Расчёт и анализ",
+      "description": "",
+      "icon": "results",
+      "articles": [
+        {
+          "paragraphs": [],
+          "steps": [
+            {
+              "id": "results-solve-1",
+              "title": "Проверить исходные данные",
+              "text": "На вкладке «Модель» проверьте соединения ветвей, параметры сечения, вентиляторы и потребителей воздуха в панели «Свойства».",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "results-solve-2",
+              "title": "Запустить расчёт",
+              "text": "В окне проекта откройте вкладку «Расчёты» и выполните команду «Запустить расчёт».",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "results-solve-3",
+              "title": "Просмотреть распределение воздуха",
+              "text": "На вкладке «Расчёты» проверьте направления потоков и значения расхода на схеме. Обозначения и шкалы показателей приведены в блоке «Легенда».",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            }
+          ],
+          "warnings": [],
+          "note": "Вариант панели инструментов зависит от настроенного интерфейса. Отсутствие отдельной вкладки не означает отсутствия разрешения на расчёт.",
+          "table": null,
+          "images": [
+            {
+              "src": "media/results.png",
+              "caption": "Распределение воздуха на схеме после расчёта"
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "results-solve",
+          "title": "Запуск расчёта",
+          "description": "Расчёт движения воздуха по построенной вентиляционной сети.",
+          "links": [
+            "results-table",
+            "results-diagnostics"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [
+            "Результаты расчёта отображаются по ветвям вентиляционной сети. Выбранные единицы расхода и депрессии учитываются в подписях показателей.",
+            "Для перехода к выработке на схеме выберите строку ветви в таблице результатов."
+          ],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": {
+            "columns": [
+              "Обозначение",
+              "Показатель",
+              "Единица СИ"
+            ],
+            "rows": [
+              [
+                "Q",
+                "Расход воздуха через поперечное сечение ветви.",
+                "м³/с"
+              ],
+              [
+                "h",
+                "Депрессия ветви.",
+                "Па"
+              ],
+              [
+                "v",
+                "Скорость движения воздуха.",
+                "м/с"
+              ],
+              [
+                "Статус",
+                "Результат проверки показателей ветви.",
+                "Без единицы"
+              ]
+            ]
+          },
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "results-table",
+          "title": "Таблица результатов",
+          "description": "Расход, депрессия и скорость воздуха в ветвях.",
+          "links": [
+            "reference-formulas",
+            "results-diagnostics"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [],
+          "steps": [
+            {
+              "id": "results-diagnostics-1",
+              "title": "Открыть диагностику",
+              "text": "В окне проекта откройте «Диагностика». Просмотрите сообщения по ветвям и соединениям сети.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "results-diagnostics-2",
+              "title": "Найти объект",
+              "text": "В списке диагностики выберите сообщение. На схеме проверьте положение ветви или соединения, к которому относится сообщение.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            },
+            {
+              "id": "results-diagnostics-3",
+              "title": "Исправить исходные данные",
+              "text": "На вкладке «Модель» исправьте соединения или параметры объекта в панели «Свойства». После изменения исходных данных повторно выполните расчёт.",
+              "images": [],
+              "images_export_only": false,
+              "videos": [],
+              "items": [],
+              "ordered": true,
+              "warnings": [],
+              "note": null,
+              "table": null,
+              "steps": [],
+              "blocks": [],
+              "reference_ids": []
+            }
+          ],
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "results-diagnostics",
+          "title": "Диагностика модели",
+          "description": "Поиск проблем сети и переход к объектам.",
+          "links": [
+            "model-properties",
+            "results-solve"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": {
+            "columns": [
+              "Величина",
+              "Обозначение",
+              "Единица СИ"
+            ],
+            "rows": [
+              [
+                "Длина выработки",
+                "L",
+                "м"
+              ],
+              [
+                "Площадь поперечного сечения",
+                "S",
+                "м²"
+              ],
+              [
+                "Периметр поперечного сечения",
+                "P",
+                "м"
+              ],
+              [
+                "Аэродинамическое сопротивление",
+                "R",
+                "Па·с²/м⁶"
+              ],
+              [
+                "Расход воздуха",
+                "Q",
+                "м³/с"
+              ],
+              [
+                "Депрессия",
+                "h",
+                "Па"
+              ],
+              [
+                "Скорость воздуха",
+                "v",
+                "м/с"
+              ]
+            ]
+          },
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "reference-parameters",
+          "title": "Основные параметры",
+          "description": "Обозначения геометрических и расчётных величин.",
+          "links": [
+            "model-properties",
+            "results-table"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [
+            "Скорость воздуха определяется по расходу и площади поперечного сечения ветви. Для сопоставления показателей используйте согласованные единицы измерения.",
+            "Депрессия ветви зависит от аэродинамического сопротивления и квадрата расхода воздуха."
+          ],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": {
+            "columns": [
+              "Показатель",
+              "Зависимость",
+              "Обозначения"
+            ],
+            "rows": [
+              [
+                "Скорость воздуха",
+                "v = Q / S",
+                "Q в м³/с, S в м²; результат в м/с."
+              ],
+              [
+                "Депрессия ветви",
+                "|h| = R · Q²",
+                "R в Па·с²/м⁶, Q в м³/с; результат в Па."
+              ],
+              [
+                "Перепад отметок",
+                "Δz = zкон − zнач",
+                "Отметки начала и конца в метрах."
+              ]
+            ]
+          },
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [],
+          "id": "reference-formulas",
+          "title": "Расчётные зависимости",
+          "description": "Связь расхода, скорости воздуха и депрессии.",
+          "links": [
+            "reference-parameters",
+            "results-table"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        }
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      }
+    },
+    {
+      "id": "calculation-tasks",
+      "title": "Отдельные расчётные задачи",
+      "description": "",
+      "icon": "results",
+      "articles": [],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      }
+    }
+  ],
+  "terms": [],
+  "references": [],
+  "documents": [],
+  "catalog": [],
+  "audiences": []
+}

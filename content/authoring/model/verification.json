@@ -1,0 +1,456 @@
+{
+  "articles": [
+    {
+      "id": "model-prepare",
+      "steps": 3,
+      "images": 1,
+      "videoDuration": 38.066667,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-levels",
+      "steps": 4,
+      "images": 3,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-districts",
+      "steps": 5,
+      "images": 3,
+      "videoDuration": 23.633333,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-profile",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-branch",
+      "steps": 6,
+      "images": 4,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-chain",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-coordinates",
+      "steps": 5,
+      "images": 3,
+      "videoDuration": 26.133333,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-shafts",
+      "steps": 5,
+      "images": 3,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-surface",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-junction",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-move",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-nodes",
+      "steps": 5,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-split",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-merge",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-connect",
+      "steps": 4,
+      "images": 3,
+      "videoDuration": 22.033333,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-reverse",
+      "steps": 4,
+      "images": 1,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-clipboard",
+      "steps": 5,
+      "images": 3,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-measure",
+      "steps": 3,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-properties",
+      "steps": 4,
+      "images": 3,
+      "videoDuration": 22.8,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-ventilation",
+      "steps": 3,
+      "images": 1,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-consumers",
+      "steps": 3,
+      "images": 1,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-deadend",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 23.8,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-fan",
+      "steps": 4,
+      "images": 3,
+      "videoDuration": 21.933333,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-obstruction",
+      "steps": 4,
+      "images": 1,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-sensor",
+      "steps": 4,
+      "images": 3,
+      "videoDuration": 21.066667,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-equipment-edit",
+      "steps": 4,
+      "images": 3,
+      "videoDuration": 20.266667,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-symbols",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-annotation",
+      "steps": 5,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-supplies",
+      "steps": 3,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-check",
+      "steps": 4,
+      "images": 2,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    },
+    {
+      "id": "model-ready",
+      "steps": 3,
+      "images": 1,
+      "videoDuration": 20,
+      "style": {
+        "width": 720,
+        "title": "32px",
+        "text": "16px",
+        "indent": "48px",
+        "line": "26px"
+      }
+    }
+  ],
+  "errors": [],
+  "generalStyles": {
+    "width": 720,
+    "title": "32px",
+    "text": "16px",
+    "indent": "48px",
+    "line": "26px"
+  },
+  "legacySteps": [
+    "model-branch-1",
+    "model-branch-2",
+    "model-branch-3",
+    "model-branch-4",
+    "model-levels-1",
+    "model-levels-2"
+  ],
+  "otherSectionsUnchanged": true,
+  "existingMediaUnchanged": 117,
+  "checkedNavigationSteps": 126,
+  "httpAssets": 95,
+  "mobileOverflow": false,
+  "checkedAt": "2026-12-09T15:07:00.184Z",
+  "revision": "050dfa289c1b129314d60b6cb1a0e9744d2f0e3af8038d7caf00e2964f33b8de",
+  "serverTests": 43,
+  "domSuites": 4,
+  "visualReview": [
+    "published-index.png",
+    "published-branch.png",
+    "published-video.png",
+    "published-index-mobile.png",
+    "published-fan-mobile.png"
+  ],
+  "captureProjectRemoved": 41,
+  "sectionMedia": {
+    "uniqueImages": 66,
+    "imageReferences": 68,
+    "videos": 31,
+    "newScreenshots": 65,
+    "newVideos": 30
+  },
+  "publishedAssetHashesVerified": 95,
+  "proofSha256": {
+    "authoring/model/published-index.png": "e2ad6cf08d9706af6581d3dd1e0057d9d855d84592ed9424017c6db46492f8a5",
+    "authoring/model/published-branch.png": "4b5f39742d1a9127241bb0b89ef968af97b724384b54d6669e48b580eb9823e7",
+    "authoring/model/published-video.png": "51e7e21a896c2210bd584be3d29a5fb3433dc154d7634cb15bd08931a6004abf",
+    "authoring/model/published-index-mobile.png": "bfd47dc3bda44a6342e684e75db9ddf2abd52c7817e1f3d3aa10aa7049bb162f",
+    "authoring/model/published-fan-mobile.png": "db5521a5645aca86aec5498579435accfc9bf478ca89d8477a06454e0ea98290"
+  },
+  "temporaryEntriesRemoved": 68
+}

@@ -1,0 +1,16 @@
+{
+  "links": 35,
+  "chevrons": 35,
+  "noBullets": true,
+  "noUnderline": true,
+  "standardTextLinks": 35,
+  "brandOrangeChevrons": 35,
+  "fullRowClick": true,
+  "alignedChevrons": true,
+  "hoverHighlight": true,
+  "keyboardFocusHighlight": true,
+  "openAndReturn": true,
+  "bookPreserved": true,
+  "mobileOverflow": false,
+  "jsErrors": []
+}

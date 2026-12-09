@@ -1,0 +1,15 @@
+{
+  "proposalOnly": true,
+  "textPreserved": true,
+  "fullImageOpens": true,
+  "sourceWidth": 1920,
+  "mobileOverflow": false,
+  "crop": {
+    "source": "media/general-20261208-refbook-pipes.png",
+    "sha256": "c7f0bdaf4f744e94db14cc481f37789d274256570261c41a019463d66b8f6d19",
+    "x": 536,
+    "y": 232,
+    "width": 848,
+    "height": 222
+  }
+}

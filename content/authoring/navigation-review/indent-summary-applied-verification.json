@@ -1,0 +1,12 @@
+{
+  "guideArticlesChecked": 35,
+  "indentPx": 48,
+  "summaryHidden": true,
+  "descriptionRetainedInDataAndDOM": true,
+  "screenshotsMatchApprovedPreview": {
+    "desktop": true,
+    "mobile": true
+  },
+  "mobileHorizontalOverflow": false,
+  "jsErrors": []
+}

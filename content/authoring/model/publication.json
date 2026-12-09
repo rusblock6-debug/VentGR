@@ -1,0 +1,17 @@
+{
+  "revisionBefore": "b570dda9c1f1beebe9aece8fd4e3f5304ede43daea6c13d034dabb2b78074c5a",
+  "revision": "58e9d56fd20fa1aa524a544858c662fd78b2d1fedba69c8dc9dd3d5af09e095e",
+  "articles": 31,
+  "steps": 99,
+  "otherSectionsUnchanged": true,
+  "previousRevision": "050dfa289c1b129314d60b6cb1a0e9744d2f0e3af8038d7caf00e2964f33b8de",
+  "legacyStepIds": {
+    "model-levels-s2": "model-levels-1",
+    "model-shafts-s4": "model-levels-2",
+    "model-branch-s1": "model-branch-1",
+    "model-branch-s2": "model-branch-2",
+    "model-branch-s3": "model-branch-3",
+    "model-properties-s1": "model-branch-4"
+  },
+  "proofreading": "proofreading.json"
+}

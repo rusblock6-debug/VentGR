@@ -1,0 +1,2348 @@
+{
+  "navigation_groups": [
+    {
+      "id": "faq-topic-network",
+      "title": "Соединения и исходные данные"
+    },
+    {
+      "id": "faq-topic-calculation",
+      "title": "Расчёт и сверка с замерами"
+    },
+    {
+      "id": "faq-topic-equipment",
+      "title": "Вентиляторы, ВМП и регулирование"
+    },
+    {
+      "id": "faq-topic-surveys",
+      "title": "Съёмки и калибровка"
+    }
+  ],
+  "layout": "articles",
+  "id": "faq",
+  "title": "Вопросы и ответы",
+  "description": "",
+  "icon": "book",
+  "articles": [
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Совпадение линий на плане не подтверждает соединение. Для соединения нужен общий внешний узел. Пересечение в середине ветви и внутренний узел изгиба сами по себе не создают ответвление.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-connect.mp4",
+            "caption": "Соединение и отсоединение ветвей",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-disconnected-check",
+            "title": "Проверьте связи ветвей",
+            "navigation_title": "Проверить связи ветвей",
+            "text": "В рабочей области выберите ветвь. В панели «Свойства» раскройте «Соединена с». Проверьте наличие соседней ветви в списке. В блоке «Геометрия» сравните координаты концов и отметки Z соединяемых ветвей.",
+            "images": [
+              {
+                "src": "media/model-20261209-connect-video.png",
+                "caption": "Сведения о соединении ветвей",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-disconnected-fix",
+            "title": "Исправьте место соединения",
+            "navigation_title": "Исправить место соединения",
+            "text": "Для соединения концов выделите ветви с нажатой клавишей Ctrl. На вкладке «Ветви» нажмите «Соединить ветви». Если ответвление должно примыкать к середине выработки, постройте примыкание к существующей ветви. Для пересекающихся выработок на разных отметках соединение не создавайте.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-disconnected-result",
+            "title": "Проверьте результат",
+            "navigation_title": "Проверить результат",
+            "text": "В панели «Свойства» выбранной ветви проверьте список «Соединена с». В строке состояния откройте «Диагностика» и проверьте замечания о висячих внешних узлах в исправленном месте.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-network",
+      "id": "faq-disconnected",
+      "title": "Почему ветви соприкасаются на плане, но не соединены?",
+      "navigation_title": "Почему ветви соприкасаются на плане, но не соединены?",
+      "description": "",
+      "links": [
+        "model-connect",
+        "model-junction",
+        "model-nodes"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Отчёт импорта и проверка текущей схемы показывают разные сведения. Раздел «Ошибки при импорте» хранит сообщения переноса файла. Списки висячих узлов и наложений относятся к текущей схеме. Исправление ветви не удаляет прежнее сообщение из отчёта импорта.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-diagnostics.mp4",
+            "caption": "Проверка построенной схемы",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-import-report",
+            "title": "Прочитайте отчёт импорта",
+            "navigation_title": "Прочитать отчёт импорта",
+            "text": "В строке состояния окна проекта нажмите «Диагностика». Раскройте «Ошибки при импорте». Просмотрите «Не перенесено», «Предупреждения» и «Пропущено при импорте». Для неперенесённых данных сверьте исходный файл с импортированным проектом.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-import-network",
+            "title": "Проверьте текущую схему",
+            "navigation_title": "Проверить текущую схему",
+            "text": "В окне «Диагностика» раскройте «Висячие внешние узлы» и «Наложения». Нажмите запись узла или наложения для перехода к объектам. На схеме проверьте, требуется соединение, исправление координат или удаление повторного объекта.",
+            "images": [
+              {
+                "src": "media/model-20261209-diagnostics-details.png",
+                "caption": "Замечания диагностики и переход к ветви",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-import-values",
+            "title": "Сверьте параметры ветвей",
+            "navigation_title": "Сверить параметры ветвей",
+            "text": "В панели «Свойства» проверяемой ветви сравните с исходными данными длину, сечение, крепь, сопротивление и оборудование. После исправления проверьте списки текущей диагностики повторно. Отметка о прочтении сообщения не исправляет исходные данные.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-network",
+      "id": "faq-import-check",
+      "title": "Как проверить схему после импорта?",
+      "navigation_title": "Как проверить схему после импорта?",
+      "description": "",
+      "links": [
+        "project-import-report",
+        "model-check",
+        "model-properties"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Команда «Объединить ветви» на вкладке «Ветви» сохраняет свойства первой выделенной ветви. Свойства первой ветви распространяются на присоединяемые части. Ветви с разными сечениями или крепью после объединения нельзя считать прежними расчётными участками.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-merge.mp4",
+            "caption": "Объединение ветвей",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-merge-compare",
+            "title": "Сравните свойства до объединения",
+            "navigation_title": "Сравнить свойства до объединения",
+            "text": "В рабочей области поочерёдно выберите объединяемые ветви. В панели «Свойства» сравните блоки «Сечение и крепь», «Аэродинамика и расчёты» и «Компоненты». Оставьте отдельные ветви, если различия нужны для расчёта.",
+            "images": [
+              {
+                "src": "media/model-20261209-profile-video.png",
+                "caption": "Форма, размеры и коэффициент сопротивления трения",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-merge-restrictions",
+            "title": "Проверьте общий узел",
+            "navigation_title": "Проверить общий узел",
+            "text": "На схеме проверьте ветви в месте стыка. Объединение запрещено, если в общем узле сходятся другие ветви. Объединение ветви с вентилятором также запрещено. Инструмент «Слить» дополнительно проверяет совпадение сечения и крепи.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-merge-result",
+            "title": "Проверьте объединённую ветвь",
+            "navigation_title": "Проверить объединённую ветвь",
+            "text": "Если объединение допустимо, первой выделите ветвь с нужными свойствами и выполните «Объединить ветви» на вкладке «Ветви». В панели «Свойства» проверьте длину, сечение, сопротивление и компоненты результата. Для отмены ошибочного объединения в окне проекта нажмите Ctrl+Z.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-network",
+      "id": "faq-merge-properties",
+      "title": "Когда объединение ветвей меняет исходные данные?",
+      "navigation_title": "Когда объединение ветвей меняет исходные данные?",
+      "description": "",
+      "links": [
+        "model-merge",
+        "model-split",
+        "model-properties"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "При заполненном поле «Сопротивление задано вручную» расчёт использует введённое сопротивление ветви вместо сопротивления по геометрии. Изменение размеров сечения не заменяет ручное значение. Калибровка и сопротивления сооружений также участвуют в расчёте.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-properties.mp4",
+            "caption": "Параметры ветви",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-resistance-read",
+            "title": "Определите источник сопротивления",
+            "navigation_title": "Определить источник сопротивления",
+            "text": "Выберите ветвь на схеме. В панели «Свойства» раскройте «Аэродинамика и расчёты». Проверьте строку «Сопротивление задаётся», поле «Сопротивление задано вручную» и наличие блока «Калибровка».",
+            "images": [
+              {
+                "src": "media/model-20261209-aero-properties.png",
+                "caption": "Аэродинамические параметры ветви",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-resistance-set",
+            "title": "Выберите исходные данные для расчёта",
+            "navigation_title": "Выбрать исходные данные для расчёта",
+            "text": "Если расчёт должен выполняться по геометрии, очистите ручное сопротивление в панели «Свойства». Очистка ручного значения не сбрасывает калибровку. Если калибровка задана, проверьте коэффициент и происхождение замеров. Нажимайте «Сбросить» в блоке «Калибровка» только при переходе к расчёту без поправки по съёмке. Если сопротивление получено по замерам, сохраните подтверждённое значение.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-resistance-result",
+            "title": "Проверьте составляющие сопротивления",
+            "navigation_title": "Проверить составляющие сопротивления",
+            "text": "В панели «Свойства» сравните «Трение по крепи», сумму сопротивлений сооружений и выключенных вентиляторов и «Сопротивление R». Проверьте оборудование в блоке «Компоненты». На вкладке «Расчёты» выполните «Запустить расчёт» после изменения исходных данных.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-calculation",
+      "id": "faq-resistance-source",
+      "title": "Почему изменение сечения не меняет заданное сопротивление?",
+      "navigation_title": "Почему изменение сечения не меняет заданное сопротивление?",
+      "description": "",
+      "links": [
+        "model-properties",
+        "model-obstruction",
+        "faq-survey-mismatch"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "При отсутствии сходимости программа может показать таблицу чисел. Сообщение «Не сошлось за» означает, что расчёт не выполнил условие сходимости. Наличие чисел в таблице не подтверждает завершение расчёта.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-diagnostics.mp4",
+            "caption": "Проверка построенной схемы",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-no-convergence-network",
+            "title": "Проверьте соединения и границы сети",
+            "navigation_title": "Проверить соединения и границы сети",
+            "text": "В строке состояния окна проекта откройте «Диагностика». Проверьте висячие внешние узлы. В панели «Свойства» проблемных ветвей проверьте соединения, выходы на поверхность и тупиковые выработки. Флажки выхода на поверхность и «Тупиковая (ВМП)» задавайте по реальной схеме проветривания.",
+            "images": [
+              {
+                "src": "media/model-20261209-diagnostics-details.png",
+                "caption": "Замечания диагностики и переход к ветви",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-no-convergence-inputs",
+            "title": "Проверьте сопротивления и вентиляторы",
+            "navigation_title": "Проверить сопротивления и вентиляторы",
+            "text": "В панели «Свойства» ветвей проверьте размеры сечений, длины, ручные сопротивления и сооружения. В свойствах вентиляторов проверьте выбранные режимы и направления подачи. Сравните значения с исходными данными.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-no-convergence-result",
+            "title": "Проверьте повторный расчёт",
+            "navigation_title": "Проверить повторный расчёт",
+            "text": "На вкладке «Расчёты» выполните «Запустить расчёт». В окне «Результаты воздухораспределения» проверьте сообщение о сходимости. Для просмотра изменения невязки на вкладке «Расчёты» откройте «Другое» и выберите «Графики». Просмотрите «Сходимость решателя». Если расчёт снова не сошёлся, сохраните файл проекта и сообщение о расчёте для разбора причины.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-calculation",
+      "id": "faq-no-convergence",
+      "title": "Что проверять, если расчёт не сошёлся?",
+      "navigation_title": "Что проверять, если расчёт не сошёлся?",
+      "description": "",
+      "links": [
+        "model-check",
+        "model-surface",
+        "model-fan",
+        "faq-resistance-source"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ввод значений в раздел «Воздушная съёмка» панели «Свойства» не изменяет сопротивления и не задаёт расход сети. Для сопоставления расчёта с замерами предусмотрены съёмки, сверка и калибровка. Сначала проверьте исходные данные модели и условия выполнения замеров.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-properties.mp4",
+            "caption": "Параметры ветви",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-survey-inputs",
+            "title": "Сверьте модель с условиями замеров",
+            "navigation_title": "Сверить модель с условиями замеров",
+            "text": "В панели «Свойства» проверяемых ветвей сравните с материалами съёмки геометрию, крепь, состояние сооружений и режимы вентиляторов. В разделе «Воздушная съёмка» блока «Аэродинамика и расчёты» проверьте расход и падение давления. Сравнивайте значения в одинаковых единицах.",
+            "images": [
+              {
+                "src": "media/model-20261209-aero-properties.png",
+                "caption": "Аэродинамические параметры ветви",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-survey-compare",
+            "title": "Выполните сверку по съёмке",
+            "navigation_title": "Выполнить сверку по съёмке",
+            "text": "На вкладке «Анализ» в группе «Калибровка» откройте «Журнал съёмок…». Проверьте дату съёмки, привязку записей к ветвям или станциям, значения и единицы. Выберите активную съёмку и выполните «Сверка». В окне «Сверка» сравните «Расчёт», «Факт» и «δ, %».",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-survey-calibration",
+            "title": "Проверьте результат калибровки",
+            "navigation_title": "Проверить результат калибровки",
+            "text": "После проверки исходных данных на вкладке «Анализ» откройте «Мастер калибровки…». Выберите ветви для калибровки по замерам. Перед нажатием «Применить» сравните коэффициенты k и расхождения до и после расчёта. После применения повторите расчёт и сверку. Калибровка сопротивлений не исправляет разрыв сети или неверно заданный режим вентилятора.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-calculation",
+      "id": "faq-survey-mismatch",
+      "title": "Почему расчётные расходы отличаются от замеров?",
+      "navigation_title": "Почему расчётные расходы отличаются от замеров?",
+      "description": "",
+      "links": [
+        "faq-resistance-source",
+        "model-sensor",
+        "model-check"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Рабочая точка зависит от характеристики выбранного вентилятора и сопротивления сети. Название марки само по себе не задаёт режим. В справочнике нужно выбрать режим с требуемыми оборотами и углом установки лопаток.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-fan.mp4",
+            "caption": "Вентилятор на ветви",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-fan-mode",
+            "title": "Проверьте выбранный режим",
+            "navigation_title": "Проверить выбранный режим",
+            "text": "На схеме выберите вентилятор. В панели «Свойства» в блоке «Вентилятор» проверьте «Вентилятор и режим из справочника». На вкладке «Справочники» откройте «Вентиляторы» и сравните выбранный режим с паспортными данными.",
+            "images": [
+              {
+                "src": "media/model-20261209-fan-video.png",
+                "caption": "Вентилятор и режим в свойствах",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-fan-direction",
+            "title": "Проверьте направление и состояние",
+            "navigation_title": "Проверить направление и состояние",
+            "text": "В панели «Свойства» вентилятора проверьте направление в блоке «Положение». Флажок «Развёрнут по оси» задаёт подачу против направления ветви. Для вентилятора, перенесённого выключенным из ERP, проверьте состояние. Выключенный вентилятор не создаёт напор и не имеет рабочей точки.",
+            "images": [
+              {
+                "src": "media/model-20261209-fan-position.png",
+                "caption": "Положение и направление вентилятора",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-fan-chart",
+            "title": "Проверьте рабочую точку после расчёта",
+            "navigation_title": "Проверить рабочую точку после расчёта",
+            "text": "На вкладке «Расчёты» выполните «Запустить расчёт». В меню «Другое» откройте «Графики». В разделе «Рабочая точка вентилятора» выберите нужный вентилятор. Сопоставьте точку с показанной допустимой областью. Если область не показана, проверьте сообщение под графиком и полноту характеристики. Допустимость режима по отсутствующей области не определяйте.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-equipment",
+      "id": "faq-fan-operating-point",
+      "title": "Почему рабочая точка вентилятора вне допустимой области?",
+      "navigation_title": "Почему рабочая точка вентилятора вне допустимой области?",
+      "description": "",
+      "links": [
+        "model-fan",
+        "faq-no-convergence",
+        "faq-extra-fan"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Расход через отдельную ветвь определяется совместной работой сети и вентиляторов. Добавление вентилятора не задаёт требуемый расход рабочей зоны. После изменения установки нужно проверить распределение воздуха по ветвям, рабочие точки и направления потоков.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-fan.mp4",
+            "caption": "Вентилятор на ветви",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-extra-fan-baseline",
+            "title": "Зафиксируйте исходный результат",
+            "navigation_title": "Зафиксировать исходный результат",
+            "text": "До добавления вентилятора на вкладке «Расчёты» выполните «Запустить расчёт». В окне «Результаты воздухораспределения» запишите расходы целевой ветви и соседних ветвей. В окне «Графики» проверьте рабочие точки действующих вентиляторов.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-extra-fan-setup",
+            "title": "Проверьте новую установку",
+            "navigation_title": "Проверить новую установку",
+            "text": "После добавления вентилятора на схеме выберите установку. В панели «Свойства» проверьте ветвь размещения, выбранный режим и направление подачи. Проверьте соединения соседних ветвей и сопротивления сооружений на пути к рабочей зоне.",
+            "images": [
+              {
+                "src": "media/model-20261209-fan-position.png",
+                "caption": "Положение и направление вентилятора",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-extra-fan-compare",
+            "title": "Сравните распределение воздуха",
+            "navigation_title": "Сравнить распределение воздуха",
+            "text": "Повторите расчёт на вкладке «Расчёты». В окне «Результаты воздухораспределения» сравните расходы целевой и соседних ветвей с исходным результатом. По знакам расхода и направлению ветвей проверьте путь движения воздуха. При замкнутом пути возврата воздуха к установке проверьте возможность рециркуляции. Рост расхода через вентилятор отдельно не подтверждает увеличение подачи к рабочей зоне.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-equipment",
+      "id": "faq-extra-fan",
+      "title": "Почему дополнительный вентилятор не дал нужного расхода?",
+      "navigation_title": "Почему дополнительный вентилятор не дал нужного расхода?",
+      "description": "",
+      "links": [
+        "faq-fan-operating-point",
+        "model-connect",
+        "model-obstruction"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ветвь с флажком «Тупиковая (ВМП)» не входит в сквозную расчётную сеть как обычная выработка. Программа рассчитывает потребность тупика и добавляет потребность к магистральной ветви, из которой ВМП забирает воздух. Флажок не предназначен для скрытия случайного разрыва сети.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-deadend.mp4",
+            "caption": "Тупиковая выработка и труба ВМП",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-vmp-host",
+            "title": "Проверьте место забора воздуха",
+            "navigation_title": "Проверить место забора воздуха",
+            "text": "Выберите тупиковую выработку на схеме. В панели «Свойства» раскройте «Тупик и ВМП». В поле «Магистральная ветвь (всас ВМП)» укажите существующую магистральную ветвь. Другую тупиковую выработку в качестве магистральной ветви не задавайте.",
+            "images": [
+              {
+                "src": "media/model-20261209-deadend-video.png",
+                "caption": "Магистральная ветвь и параметры трубы ВМП",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-vmp-inputs",
+            "title": "Проверьте трубу и потребителей",
+            "navigation_title": "Проверить трубу и потребителей",
+            "text": "В блоке «Тупик и ВМП» панели «Свойства» проверьте «Диаметр трубы, м» и «Длина трубы, м». При незаполненной длине трубы программа берёт длину выработки. В блоке «Компоненты» проверьте раздел «Потребители воздуха» тупиковой выработки. Если на выработке размещён ВМП с собственным трубопроводом, расчёт использует трубопровод установки вместо параметров трубы ветви.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-vmp-check",
+            "title": "Проверьте обеспечение магистральной ветви",
+            "navigation_title": "Проверить обеспечение магистральной ветви",
+            "text": "На вкладке «Расчёты» выполните «Запустить расчёт». Выберите магистральную ветвь на схеме. В блоке «Аэродинамика и расчёты» панели «Свойства» просмотрите «Результат последнего расчёта» и «Замечания». Отдельно проверьте исходные данные расчёта ВМП. Отсутствие тупика среди обычных ветвей таблицы не подтверждает достаточность проветривания.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-equipment",
+      "id": "faq-vmp-deadend",
+      "title": "Почему тупиковая выработка не рассчитывается как обычная ветвь?",
+      "navigation_title": "Почему тупиковая выработка не рассчитывается как обычная ветвь?",
+      "description": "",
+      "links": [
+        "model-deadend",
+        "model-consumers",
+        "faq-required-flow"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Подбор регулирующих окон добавляет сопротивление в выбранных ослабляемых ветвях. Добавочное сопротивление не увеличивает напор вентиляторов. Результат подбора нужно проверить по достигнутым расходам и признаку сходимости.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-obstruction.mp4",
+            "caption": "Вентиляционное сооружение",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-regulator-demand",
+            "title": "Проверьте требуемые расходы",
+            "navigation_title": "Проверить требуемые расходы",
+            "text": "На вкладке «Анализ» откройте «Оптимизация регулирования». На первом шаге проверьте выбранные ветви, значения «Q_треб» и единицы расхода. Если ветви с заданными расходами не отмечены, программа берёт потребные расходы потребителей модели.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-regulator-candidates",
+            "title": "Проверьте ослабляемые ветви",
+            "navigation_title": "Проверить ослабляемые ветви",
+            "text": "На втором шаге окна «Оптимизация регулирования» проверьте ветви, выбранные для установки окон. Сверьте выбор со схемой проветривания. Выполните «Рассчитать окна». На третьем шаге проверьте сообщение «сошлось» или «не сошлось» и рассчитанные сопротивления.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-regulator-result",
+            "title": "Проверьте результат на схеме",
+            "navigation_title": "Проверить результат на схеме",
+            "text": "Если расчёт подбора сошёлся, нажмите «Применить». На вкладке «Расчёты» выполните «Запустить расчёт» и проверьте расходы целевых ветвей. Если требуемые расходы не достигнуты, вернитесь к проверке режимов вентиляторов, сопротивлений сети и выбора ослабляемых ветвей. Простое повторение подбора с прежними данными не меняет условия задачи.",
+            "images": [
+              {
+                "src": "media/model-20261209-obstruction-video.png",
+                "caption": "Тип и сопротивление сооружения",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-equipment",
+      "id": "faq-regulator-target",
+      "title": "Почему подбор регулирующих окон не обеспечил требуемый расход?",
+      "navigation_title": "Почему подбор регулирующих окон не обеспечил требуемый расход?",
+      "description": "",
+      "links": [
+        "model-obstruction",
+        "faq-fan-operating-point",
+        "faq-no-convergence"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "paragraphs": [],
+      "steps": [],
+      "warnings": [],
+      "note": null,
+      "table": null,
+      "images": [],
+      "images_export_only": false,
+      "videos": [],
+      "items": [],
+      "ordered": false,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Потребный расход служит требованием для проверки проветривания. Потребители воздуха не заставляют расчёт сети дать заданный расход. Фактический расчётный расход зависит от соединений, сопротивлений и вентиляторов.",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": null
+        },
+        {
+          "type": "video",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": {
+            "src": "media/model-20261209-consumers.mp4",
+            "caption": "Потребители воздуха",
+            "tab": "",
+            "poster": ""
+          },
+          "step": null
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-required-inputs",
+            "title": "Проверьте исходные данные потребителей",
+            "navigation_title": "Проверить исходные данные потребителей",
+            "text": "Выберите ветвь рабочей зоны на схеме. В блоке «Компоненты» панели «Свойства» откройте «Потребители воздуха». Сверьте число людей, мощности машин с двигателями внутреннего сгорания и «Свой потребный расход» с исходными данными. Для тупиковой выработки проверьте привязку ВМП к магистральной ветви.",
+            "images": [
+              {
+                "src": "media/model-20261209-consumers-video.png",
+                "caption": "Поля потребителей воздуха",
+                "preview_src": ""
+              }
+            ],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-required-results",
+            "title": "Прочитайте замечания к результату",
+            "navigation_title": "Прочитать замечания к результату",
+            "text": "На вкладке «Расчёты» выполните «Запустить расчёт». Выберите проверяемую ветвь на схеме. В блоке «Аэродинамика и расчёты» панели «Свойства» просмотрите «Расход Q», «Светофор» и «Замечания» в разделе «Результат последнего расчёта».",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        },
+        {
+          "type": "step",
+          "text": "",
+          "items": [],
+          "ordered": false,
+          "table": null,
+          "image": null,
+          "video": null,
+          "step": {
+            "id": "faq-required-path",
+            "title": "Проверьте путь подачи воздуха",
+            "navigation_title": "Проверить путь подачи воздуха",
+            "text": "На схеме проследите ветви от воздухоподающей установки к рабочей зоне. В панели «Свойства» проверьте соединения, состояние сооружений и сопротивления ветвей на пути подачи. После исправления модели повторите расчёт. В разделе «Замечания» проверьте выполнение требования по расходу рабочей зоны и ограничения скорости.",
+            "images": [],
+            "images_export_only": false,
+            "videos": [],
+            "items": [],
+            "ordered": true,
+            "warnings": [],
+            "note": null,
+            "table": null,
+            "steps": [],
+            "blocks": [],
+            "reference_ids": []
+          }
+        }
+      ],
+      "navigation_group": "faq-topic-calculation",
+      "id": "faq-required-flow",
+      "title": "Почему заданная потребность в воздухе не совпадает с расчётным расходом?",
+      "navigation_title": "Почему заданная потребность в воздухе не совпадает с расчётным расходом?",
+      "description": "",
+      "links": [
+        "model-consumers",
+        "model-deadend",
+        "faq-extra-fan",
+        "faq-regulator-target"
+      ],
+      "requires": {
+        "authenticated": false,
+        "all": [],
+        "any": []
+      },
+      "variants": {},
+      "audiences": [],
+      "offline_allowed": true,
+      "reference_ids": []
+    },
+    {
+      "id": "faq-converged-model",
+      "title": "Расчёт сошёлся. Значит ли, что модель верна?",
+      "navigation_title": "Расчёт сошёлся. Значит ли, что модель верна?",
+      "navigation_group": "faq-topic-calculation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Сходимость подтверждает решение уравнений для заданных исходных данных. Ошибка в сечении, сопротивлении или режиме вентилятора может остаться в сошедшейся модели. Зелёный статус ветви также не подтверждает соответствие схемы фактическому состоянию рудника."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-solve.mp4",
+            "caption": "Запуск расчёта и проверка сходимости",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-converged-model-1",
+            "title": "Проверьте результат расчёта",
+            "navigation_title": "Проверить результат расчёта",
+            "text": "На вкладке «Расчёты» откройте «Результаты». Проверьте надпись «Сошлось за». В панели «Свойства» выбранной ветви прочитайте поля «Светофор» и «Замечания». Статус объединяет выполненные проверки скорости и достаточности расхода. При отсутствии данных отдельная проверка может не выполняться.",
+            "images": [
+              {
+                "src": "media/results-20261209-solve-result.png",
+                "caption": "Сходимость и результаты расчёта сети",
+                "preview_src": "media/results-20261209-solve-result-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-converged-model-2",
+            "title": "Сопоставьте модель с исходными данными",
+            "navigation_title": "Сопоставить модель с исходными данными",
+            "text": "На вкладке «Модель» в панели «Свойства» проверьте соединения, сечения, сопротивления и режимы вентиляторов по материалам съёмки. Проверьте состав потребителей воздуха. Пустая потребность не подтверждает достаточный расход для фактического оборудования.",
+            "images": [
+              {
+                "src": "media/results-20261209-branch-result.png",
+                "caption": "Результат последнего расчёта в свойствах ветви",
+                "preview_src": "media/results-20261209-branch-result-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-converged-model-3",
+            "title": "Проверьте модель по замерам",
+            "navigation_title": "Проверить модель по замерам",
+            "text": "На вкладке «Анализ» откройте «Калибровка» и выполните «Сверка» с проверенной активной съёмкой. В окне «Сверка» изучите расхождения и диагностику. Исправляйте подтверждённые ошибки исходных данных до подбора коэффициентов калибровки.",
+            "images": [
+              {
+                "src": "media/results-20261209-comparison.png",
+                "caption": "Расчётные и измеренные значения в окне сверки",
+                "preview_src": "media/results-20261209-comparison-detail.png"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "faq-no-convergence",
+        "faq-required-flow",
+        "results-survey-compare"
+      ]
+    },
+    {
+      "id": "faq-zero-flow",
+      "title": "Почему в соединённой ветви нет расхода?",
+      "navigation_title": "Почему в соединённой ветви нет расхода?",
+      "navigation_group": "faq-topic-calculation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Нулевой расход не указывает причину остановки потока. Возможны ошибка соединения, большое сопротивление или отсутствие перепада давления между концами ветви. Тупиковая выработка с ВМП рассчитывается отдельно от сквозной сети."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-table.mp4",
+            "caption": "Просмотр результатов и экспорт CSV",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-zero-flow-1",
+            "title": "Проверьте расчёт и ветвь",
+            "navigation_title": "Проверить расчёт и ветвь",
+            "text": "На вкладке «Расчёты» повторно запустите расчёт после изменения схемы. В окне «Результаты воздухораспределения» проверьте сходимость и нажмите строку ветви. В панели «Свойства» проверьте расход и «Замечания».",
+            "images": [
+              {
+                "src": "media/results-20261209-table-branch.png",
+                "caption": "Выбор ветви в таблице результатов",
+                "preview_src": "media/results-20261209-table-branch-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-zero-flow-2",
+            "title": "Проверьте соединение и тип",
+            "navigation_title": "Проверить соединение и тип",
+            "text": "В панели «Свойства» выбранной ветви раскройте «Соединена с». Проверьте соседние ветви и выходы сети на поверхность. Проверьте признак «Тупиковая (ВМП)». Совпадение линий на плане не подтверждает соединение, а признак тупика не исправляет разрыв.",
+            "images": [
+              {
+                "src": "media/results-20261209-branch-selected.png",
+                "caption": "Выбранная ветвь и блок аэродинамических параметров",
+                "preview_src": ""
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-zero-flow-3",
+            "title": "Проверьте сопротивления и вентиляторы",
+            "navigation_title": "Проверить сопротивления и вентиляторы",
+            "text": "На вкладке «Модель» в панели «Свойства» проверьте ручное сопротивление, калибровку, состояние сооружений и вентиляторов. Сопоставьте параметры с исходными данными. После подтверждённых исправлений повторите расчёт на вкладке «Расчёты». Для тупика проверьте параметры ВМП и трубопровода.",
+            "images": [
+              {
+                "src": "media/results-20261209-branch-result.png",
+                "caption": "Результат последнего расчёта в свойствах ветви",
+                "preview_src": "media/results-20261209-branch-result-detail.png"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "faq-disconnected",
+        "faq-resistance-source",
+        "faq-vmp-deadend"
+      ]
+    },
+    {
+      "id": "faq-flow-sign",
+      "title": "Почему расход в свойствах отрицательный, а в таблице положительный?",
+      "navigation_title": "Почему расход в свойствах отрицательный, а в таблице положительный?",
+      "navigation_group": "faq-topic-calculation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "В свойствах ветви и сводном отчёте расход может иметь знак. Отрицательный расход означает движение воздуха против принятого направления ветви. В таблице результатов и CSV расход показан по модулю."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-branch.mp4",
+            "caption": "Просмотр результата по ветви и станции",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-flow-sign-1",
+            "title": "Сопоставьте одну ветвь",
+            "navigation_title": "Сопоставить одну ветвь",
+            "text": "На вкладке «Расчёты» откройте «Результаты» и нажмите строку проверяемой ветви. В панели «Свойства» раскройте «Аэродинамика и расчёты». Сравните модуль расхода Q с таблицей. Убедитесь, что сравниваете одну ветвь после одного расчёта.",
+            "images": [
+              {
+                "src": "media/results-20261209-branch-result.png",
+                "caption": "Результат последнего расчёта в свойствах ветви",
+                "preview_src": "media/results-20261209-branch-result-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-flow-sign-2",
+            "title": "Проверьте направление потока",
+            "navigation_title": "Проверить направление потока",
+            "text": "На вкладке «Расчёты» откройте «Другое», наведите курсор на «Параметры» и включите «Потоки». На схеме проверьте стрелки движения воздуха. При неожиданном направлении проверьте соединения и ориентацию вентиляторов в панели «Свойства». Не меняйте геометрию только ради положительного знака Q.",
+            "images": [
+              {
+                "src": "media/results-20261209-parameters.png",
+                "caption": "Слои и автоматический расчёт в параметрах",
+                "preview_src": "media/results-20261209-parameters-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-flow-sign-3",
+            "title": "Проверьте единицы и округление",
+            "navigation_title": "Проверить единицы и округление",
+            "text": "В таблице результатов и панели «Свойства» проверьте единицы. В меню учётной записи откройте «Настройки», затем «Единицы измерения», если требуется сменить единицы. Небольшое отличие последних разрядов может быть связано с округлением при отображении.",
+            "images": [
+              {
+                "src": "media/results-20261209-table.png",
+                "caption": "Таблица результатов воздухораспределения",
+                "preview_src": "media/results-20261209-table-detail.png"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "results-branch",
+        "results-table",
+        "results-units"
+      ]
+    },
+    {
+      "id": "faq-reliability-repeat",
+      "title": "Почему оценка надёжности меняется и появляется «мало m»?",
+      "navigation_title": "Почему оценка надёжности меняется и появляется «мало m»?",
+      "navigation_group": "faq-topic-calculation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Оценка надёжности использует случайные состояния сопротивлений. Результат зависит от схемы, числа состояний m и начального числа генератора. Отметка «мало m» относится к достаточности выборки. Отметка «ненадёжна» относится к устойчивости диагональной ветви."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-reliability.mp4",
+            "caption": "Оценка надёжности проветривания",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-reliability-repeat-1",
+            "title": "Сопоставьте условия оценки",
+            "navigation_title": "Сопоставить условия оценки",
+            "text": "На вкладке «Анализ» откройте «Надёжность». Для повторения оценки оставьте одинаковыми схему, «Число состояний m» и «Seed генератора». После изменения сопротивлений или режима вентилятора прежняя оценка относится к прежней модели.",
+            "images": [
+              {
+                "src": "media/results-20261209-reliability-input.png",
+                "caption": "Число состояний и начальное число для оценки надёжности",
+                "preview_src": "media/results-20261209-reliability-input-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-reliability-repeat-2",
+            "title": "Проверьте достаточность выборки",
+            "navigation_title": "Проверить достаточность выборки",
+            "text": "В окне «Надёжность» проверьте отметку у m и строки «мало m». Откройте пояснение в шапке окна. Если число состояний недостаточно, увеличьте m в параметрах «Надёжность» и повторите оценку. Несошедшиеся состояния в статистику расходов не входят.",
+            "images": [
+              {
+                "src": "media/results-20261209-reliability-result.png",
+                "caption": "Показатели надёжности по ветвям",
+                "preview_src": "media/results-20261209-reliability-result-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-reliability-repeat-3",
+            "title": "Отделите нехватку состояний от неустойчивости",
+            "navigation_title": "Отделить нехватку состояний от неустойчивости",
+            "text": "В таблице «Надёжность» проверьте J и отметку «ненадёжна». Для диагональной ветви J < 6 даёт отметку неустойчивости. Увеличение m уточняет выборку, но не изменяет соединения и сопротивления сети. Для перехода к отмеченной ветви нажмите строку.",
+            "images": [
+              {
+                "src": "media/results-20261209-reliability-result.png",
+                "caption": "Показатели надёжности по ветвям",
+                "preview_src": "media/results-20261209-reliability-result-detail.png"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "results-reliability",
+        "faq-no-convergence"
+      ]
+    },
+    {
+      "id": "faq-calibration-bounds",
+      "title": "Почему множитель калибровки достиг k min или k max?",
+      "navigation_title": "Почему множитель калибровки достиг k min или k max?",
+      "navigation_group": "faq-topic-surveys",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Подбор ограничен значениями «k min» и «k max». Если k достиг границы, проверьте замер и исходные параметры ветви. Ошибка сопротивления, неверная привязка замера или фактическое изменение выработки могут привести к граничному значению."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-calibration.mp4",
+            "caption": "Подбор и применение множителей сопротивления",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-calibration-bounds-1",
+            "title": "Найдите ветвь с граничным множителем",
+            "navigation_title": "Найти ветвь с граничным множителем",
+            "text": "На вкладке «Анализ» откройте «Калибровка» и «Мастер калибровки…». После команды «Прогнать» сопоставьте k с заданными «k min» и «k max». В результате подбора проверьте предупреждения, «R было», «R стало» и расхождения по замерам.",
+            "images": [
+              {
+                "src": "media/results-20261209-calibration-preview.png",
+                "caption": "Множители сопротивления и расхождения до и после калибровки",
+                "preview_src": "media/results-20261209-calibration-preview-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-calibration-bounds-2",
+            "title": "Проверьте замер и фактическое состояние",
+            "navigation_title": "Проверить замер и фактическое состояние",
+            "text": "В окне «Журнал съёмок» проверьте привязку, единицы, давление и температуру записи. В панели «Свойства» ветви проверьте сечение, крепь, ручное сопротивление и сооружения. По материалам обследования уточните состояние дверей и наличие перекрытий сечения.",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-record.png",
+                "caption": "Запись расхода на замерной станции",
+                "preview_src": "media/results-20261209-journal-record-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-calibration-bounds-3",
+            "title": "Повторите подбор после проверки",
+            "navigation_title": "Повторить подбор после проверки",
+            "text": "В окне «Мастер калибровки» повторите подбор после подтверждённых исправлений. Расширяйте диапазон только при обоснованном сопротивлении ветви. Перед нажатием «Применить» проверьте сходимость и предупреждения. После применения повторите расчёт и сверку.",
+            "images": [
+              {
+                "src": "media/results-20261209-calibration-bounds.png",
+                "caption": "Границы множителя сопротивления и веса замеров",
+                "preview_src": "media/results-20261209-calibration-bounds-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "text": "Уменьшение невязки при граничном k не доказывает правильность модели. Расширение диапазона может скрыть закрытую дверь, завал или ошибку замера."
+        }
+      ],
+      "links": [
+        "results-calibration",
+        "faq-calibration-underdetermined",
+        "faq-survey-mismatch"
+      ]
+    },
+    {
+      "id": "faq-calibration-underdetermined",
+      "title": "Почему калибровка снизила невязку, но часть расхождений осталась?",
+      "navigation_title": "Почему калибровка снизила невязку, но часть расхождений осталась?",
+      "navigation_group": "faq-topic-surveys",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Подбор уменьшает общую взвешенную невязку. Расхождение отдельного замера при этом может сохраниться или увеличиться. Если замеров меньше, чем калибруемых ветвей, данных недостаточно для однозначного определения всех сопротивлений."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-calibration.mp4",
+            "caption": "Подбор и применение множителей сопротивления",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-calibration-underdetermined-1",
+            "title": "Проверьте расхождения по каждой записи",
+            "navigation_title": "Проверить расхождения по каждой записи",
+            "text": "В результате окна «Мастер калибровки» сравните «Невязка Σw·ε²» и таблицу «По замерам: δ было → стало». Проверьте каждую запись. Снижение общего числа не означает улучшение по всем замерам. Прочитайте предупреждения о сходимости и недоопределённости.",
+            "images": [
+              {
+                "src": "media/results-20261209-calibration-preview.png",
+                "caption": "Множители сопротивления и расхождения до и после калибровки",
+                "preview_src": "media/results-20261209-calibration-preview-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-calibration-underdetermined-2",
+            "title": "Проверьте состав ветвей и веса",
+            "navigation_title": "Проверить состав ветвей и веса",
+            "text": "В окне «Мастер калибровки» кнопкой «Назад» вернитесь к списку «Калибровать». Проверьте число выбранных ветвей и наличие замеров. Нажмите «Далее». Проверьте «Множитель веса Q» и «Множитель веса Δp». Больший вес усиливает влияние замеров Q или Δp на подбор.",
+            "images": [
+              {
+                "src": "media/results-20261209-calibration-branches.png",
+                "caption": "Выбор ветвей для калибровки",
+                "preview_src": "media/results-20261209-calibration-branches-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-calibration-underdetermined-3",
+            "title": "Уточните данные для подбора",
+            "navigation_title": "Уточнить данные для подбора",
+            "text": "В окне «Журнал съёмок» проверьте противоречащие записи и условия замеров. Дополните съёмку подтверждёнными измерениями или сократите выбор калибруемых ветвей до обоснованного набора. Повторите подбор, затем расчёт и «Сверка» на вкладке «Анализ».",
+            "images": [
+              {
+                "src": "media/results-20261209-comparison.png",
+                "caption": "Расчётные и измеренные значения в окне сверки",
+                "preview_src": "media/results-20261209-comparison-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "note",
+          "text": "При недоопределённости подбор удерживает лишние множители ближе к 1. Полученный набор k нельзя считать доказательством фактических сопротивлений каждой ветви."
+        }
+      ],
+      "links": [
+        "results-calibration",
+        "faq-calibration-bounds",
+        "results-survey-compare"
+      ]
+    },
+    {
+      "id": "faq-comparison-marks",
+      "title": "Как читать предупреждения в сверке с замерами?",
+      "navigation_title": "Как читать предупреждения в сверке с замерами?",
+      "navigation_group": "faq-topic-surveys",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Звёздочка у факта, отметка «вне U_R» и прочерк в δ обозначают разные условия. Предупреждение помогает выбрать данные для проверки. Причину расхождения нужно устанавливать по записи съёмки и параметрам ветви."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-comparison.mp4",
+            "caption": "Сверка расчёта с замерами",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-comparison-marks-1",
+            "title": "Проверьте звёздочку у факта",
+            "navigation_title": "Проверить звёздочку у факта",
+            "text": "В окне «Сверка» наведите курсор на значение со звёздочкой в столбце «Факт». Подсказка «замер не приведён (нет p/T)» означает отсутствие давления или температуры. В окне «Журнал съёмок» заполните подтверждённые p в Па и T в К. Температуру вносите в кельвинах.",
+            "images": [
+              {
+                "src": "media/results-20261209-comparison.png",
+                "caption": "Расчётные и измеренные значения в окне сверки",
+                "preview_src": "media/results-20261209-comparison-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-comparison-marks-2",
+            "title": "Проверьте отметку «вне U_R»",
+            "navigation_title": "Проверить отметку «вне U_R»",
+            "text": "В окне «Сверка» наведите курсор на отметку «вне U_R» и прочитайте пояснение. Расхождение превысило используемый порог разброса. Нажмите строку для перехода к ветви. В панели «Свойства» проверьте параметры по материалам съёмки. Отметка сама по себе не подтверждает завал или закрытую дверь.",
+            "images": [
+              {
+                "src": "media/results-20261209-comparison.png",
+                "caption": "Расчётные и измеренные значения в окне сверки",
+                "preview_src": "media/results-20261209-comparison-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-comparison-marks-3",
+            "title": "Разберите большой процент или прочерк",
+            "navigation_title": "Разобрать большой процент или прочерк",
+            "text": "В окне «Сверка» сопоставьте «Расчёт» и «Факт». Значение δ вычисляется как (расчёт − факт) / факт · 100 %. Малый факт увеличивает процент даже при небольшом абсолютном расхождении. При нулевом факте процент не вычисляется и отображается прочерк. После исправления записи повторите «Проверить» в журнале и «Сверка» в меню «Калибровка».",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-validated.png",
+                "caption": "Результат проверки записей съёмки",
+                "preview_src": "media/results-20261209-journal-validated-detail.png"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "results-survey-compare",
+        "results-survey-records",
+        "faq-survey-aggregate"
+      ]
+    },
+    {
+      "id": "faq-csv-partial",
+      "title": "Почему из CSV загрузилась только часть замеров?",
+      "navigation_title": "Почему из CSV загрузилась только часть замеров?",
+      "navigation_group": "faq-topic-surveys",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Импорт добавляет корректные строки и пропускает строки с ошибками. Сообщения об ошибках не отменяют загрузку корректных строк. Повторный импорт добавляет записи к имеющимся, поэтому загрузка всего файла ещё раз может создать повторы."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-survey-csv.mp4",
+            "caption": "Импорт замеров из CSV и проверка записей",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-csv-partial-1",
+            "title": "Сверьте число записей и ошибки",
+            "navigation_title": "Сверить число записей и ошибки",
+            "text": "В окне «Журнал съёмок» после команды «Импорт CSV…» проверьте сообщение «Импортировано записей» и список «Ошибки импорта». Сопоставьте номера строк с исходным CSV. Убедитесь, что выбрана нужная съёмка.",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-import.png",
+                "caption": "Записи после импорта CSV",
+                "preview_src": "media/results-20261209-journal-import-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-csv-partial-2",
+            "title": "Исправьте пропущенные строки",
+            "navigation_title": "Исправить пропущенные строки",
+            "text": "В исходном CSV проверьте заголовки target и value. В target укажите существующее название станции или идентификатор ветви. Для десятичной запятой задайте разделитель полей точку с запятой. Для quantity используйте Q или dp. Расход Q задавайте в м³/с без отрицательного знака, Δp в даПа, p в Па и T в К.",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-import.png",
+                "caption": "Записи после импорта CSV",
+                "preview_src": "media/results-20261209-journal-import-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-csv-partial-3",
+            "title": "Загрузите исправленные записи без повторов",
+            "navigation_title": "Загрузить исправленные записи без повторов",
+            "text": "В исходном CSV оставьте для повторной загрузки только пропущенные строки. В окне «Журнал съёмок» импортируйте исправленный файл, проверьте привязки и нажмите «Проверить». Если полный файл уже импортирован повторно, проверьте строки журнала и удалите лишние записи кнопкой «Удалить запись» в нужной строке.",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-validated.png",
+                "caption": "Результат проверки записей съёмки",
+                "preview_src": "media/results-20261209-journal-validated-detail.png"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "results-survey-records",
+        "faq-survey-aggregate"
+      ]
+    },
+    {
+      "id": "faq-survey-cleared",
+      "title": "Почему после применения съёмки исчезли фактические показания станций?",
+      "navigation_title": "Почему после применения съёмки исчезли фактические показания станций?",
+      "navigation_group": "faq-topic-surveys",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Команда «Применить к датчикам» заменяет фактические показания станций данными активной съёмки. У станций без записей в активной съёмке прежние измеренные значения очищаются. Запись, привязанная только к ветви, не заполняет показания станции."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-survey-sensors.mp4",
+            "caption": "Перенос замеров и проверка фактического расхода",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-survey-cleared-1",
+            "title": "Проверьте активную съёмку",
+            "navigation_title": "Проверить активную съёмку",
+            "text": "На вкладке «Анализ» откройте «Калибровка» и проверьте «Активная съёмка». В окне «Журнал съёмок» проверьте дату и состав записей. Убедитесь, что для нужных станций выбрана привязка «станция» в столбце «Привязка».",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-record.png",
+                "caption": "Запись расхода на замерной станции",
+                "preview_src": "media/results-20261209-journal-record-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-survey-cleared-2",
+            "title": "Сопоставьте станцию и фактические показания",
+            "navigation_title": "Сопоставить станцию и фактические показания",
+            "text": "На вкладке «Расчёты» откройте «Другое» и «Датчики». При необходимости прокрутите таблицу вправо. Проверьте «Q факт» и «Δ расч−факт». Расчётный расход Q и фактическое показание хранят разные сведения. Отсутствие факта не означает исчезновение расчётного расхода.",
+            "images": [
+              {
+                "src": "media/results-20261209-survey-station.png",
+                "caption": "Фактический расход и разность расчёта с замером в таблице датчиков",
+                "preview_src": "media/results-20261209-survey-station-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-survey-cleared-3",
+            "title": "Верните нужный состав показаний",
+            "navigation_title": "Вернуть нужный состав показаний",
+            "text": "Для отмены последнего переноса в режиме «Редактирование» нажмите Ctrl+Z в окне проекта. Если после переноса выполнены другие действия, сначала проверьте порядок отмены. Либо выберите нужную съёмку в меню «Калибровка» и повторите «Применить к датчикам» после проверки всех привязок.",
+            "images": [
+              {
+                "src": "media/results-20261209-survey-applied.png",
+                "caption": "Сообщение о переносе замеров в датчики",
+                "preview_src": ""
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "results-survey-apply",
+        "results-survey-records",
+        "faq-survey-aggregate"
+      ]
+    },
+    {
+      "id": "faq-survey-aggregate",
+      "title": "Почему в сверке и датчиках показан не введённый замер?",
+      "navigation_title": "Почему в сверке и датчиках показан не введённый замер?",
+      "navigation_group": "faq-topic-surveys",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "При заданных p и T расход приводится к базовым условиям съёмки. Повторные замеры одной цели и одной величины объединяются медианой. В сверку и показания станции поступает итоговое значение серии."
+        },
+        {
+          "type": "video",
+          "video": {
+            "src": "media/results-20261209-journal.mp4",
+            "caption": "Создание съёмки и ручной ввод замера",
+            "tab": "",
+            "poster": ""
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-survey-aggregate-1",
+            "title": "Проверьте условия приведения",
+            "navigation_title": "Проверить условия приведения",
+            "text": "На вкладке «Анализ» откройте «Калибровка» и «Журнал съёмок…». В выбранной съёмке проверьте «Базовое p₀, Па» и «Базовая T₀, К». В строках записей проверьте p и T в пункте замера. Расход приводится по зависимости Qпр = Q · p · T₀ / (p₀ · T).",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-record.png",
+                "caption": "Запись расхода на замерной станции",
+                "preview_src": "media/results-20261209-journal-record-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-survey-aggregate-2",
+            "title": "Проверьте повторные записи",
+            "navigation_title": "Проверить повторные записи",
+            "text": "В таблице «Записи съёмки» окна «Журнал съёмок» найдите записи одной станции или ветви для одной величины. Проверьте, относятся ли записи к одной серии замеров. Медиана определяется после сортировки значений. При чётном числе записей усредняются два средних значения. Удалите только подтверждённые ошибочные повторы.",
+            "images": [
+              {
+                "src": "media/results-20261209-journal-import.png",
+                "caption": "Записи после импорта CSV",
+                "preview_src": "media/results-20261209-journal-import-detail.png"
+              }
+            ]
+          }
+        },
+        {
+          "type": "step",
+          "step": {
+            "id": "faq-survey-aggregate-3",
+            "title": "Обновите сверку и показания",
+            "navigation_title": "Обновить сверку и показания",
+            "text": "После правки в окне «Журнал съёмок» нажмите «Проверить». В меню «Калибровка» повторите «Сверка». Для обновления факта в станциях отдельно выполните «Применить к датчикам» и проверьте таблицу «Датчики» на вкладке «Расчёты».",
+            "images": [
+              {
+                "src": "media/results-20261209-comparison.png",
+                "caption": "Расчётные и измеренные значения в окне сверки",
+                "preview_src": "media/results-20261209-comparison-detail.png"
+              }
+            ]
+          }
+        }
+      ],
+      "links": [
+        "results-survey-records",
+        "results-survey-compare",
+        "faq-survey-cleared"
+      ]
+    }
+  ],
+  "requires": {
+    "authenticated": false,
+    "all": [],
+    "any": []
+  }
+}

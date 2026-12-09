@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-12-09T18:43:29.309Z",
+  "command": "scripts/test.ps1",
+  "exitCode": 0,
+  "serverChecks": 43,
+  "domSuites": 4
+}

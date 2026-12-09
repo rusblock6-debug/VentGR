@@ -1,0 +1,491 @@
+// Вкладка «Результаты воздухораспределения» (PLAN-015 §15.6, редизайн
+// PLAN-045-v.suchek §45.3 на кит @shared/ui): счётчики результатов и
+// итераций, экспорт CSV, таблица выработок (Q, h, v, светофор с поповером
+// нормативов) в выбранных единицах (PLAN-015 §15.4). В среде «Сценарии»
+// (PLAN-009 §9.8): Δ-колонки со стрелками, подсветка реверсов, фильтр
+// «только изменения», приоритет строк «зона под риском», Δ в CSV.
+// Выбор ветви на схеме подсвечивает её строку и прокручивает таблицу к ней
+// (PLAN-073-v.suchek). Тело таблицы — окно строк VirtualRows (PLAN-110-v.suchek):
+// в DOM только видимые строки с запасом, у каждой строки свой ark-поповер
+// светофора, и 2–3 тыс. строк целиком открывались ~2 с.
+import { memo, useEffect, useMemo, useRef, useState } from 'react'
+import cn from 'clsx'
+import { GaugeIcon } from 'lucide-react'
+import type { BranchDiff, SceneModel, SceneSolveResult, WorkingResult } from '@/api/client'
+import { csvFileName, csvNumber, downloadCsv } from '@shared/lib/csv'
+import { Button } from '@shared/ui/Button'
+import { Checkbox } from '@shared/ui/Checkbox'
+import { Table, TableCell, TableHeaderCell } from '@shared/ui/Table'
+import { Tooltip } from '@shared/ui/Tooltip'
+import { flyToObject } from '@/features/editor/flyTo'
+import { pluralRu } from '@/features/editor/profile'
+import { branchChanged, diffView, flowDelta, formatDelta, riskWorkingIds } from '@/features/scenarios/diffPrep'
+import { useScenariosStore, useScenarioView, type ScenarioView } from '@/features/scenarios/store'
+import { SCN } from '@/features/scenarios/strings'
+import { calibratedIds } from '@/features/surveys/calibrationPrep'
+import { SVY } from '@/features/surveys/strings'
+import { VirtualRows } from '@/features/wizards/WizardParts'
+import { useResultsStore } from '@/store/results'
+import { useSceneStore } from '@/store/scene'
+import {
+  convertFlow,
+  convertPressure,
+  FLOW_UNIT_LABELS,
+  PRESSURE_UNIT_LABELS,
+  useUnitsStore,
+  type FlowUnit,
+  type PressureUnit,
+} from '@/store/units'
+import { STR } from '@/shared/strings'
+import { useCan } from '@/auth/useCan'
+import { DeltaCell } from './DeltaCell'
+import { revealDelta } from './rowReveal'
+import { RES } from './strings'
+import { DockScroll } from './DockScroll'
+import styles from './ResultsTable.module.scss'
+
+// Высота строки xs-таблицы кита до первой отрисовки (как у VirtualRows)
+const FALLBACK_ROW_PX = 33
+
+// Ширины колонок, px (PLAN-164-v.suchek). Тело — окно строк VirtualRows, и при
+// автораскладке браузер пересчитывал ширины по видимым строкам — колонки
+// прыгали при прокрутке. Раскладка fixed: ширины задаёт шапка, с запасом под
+// длинные единицы («h, мм вод. ст.», «Q, м³/мин») и разрядности; статус в
+// сценарии — пара бейджей «до → после». Имя ветви — остаток, не уже NAME_MIN_PX
+const COL_PX = {
+  flow: 104,
+  dFlow: 120,
+  depression: 120,
+  dDepression: 120,
+  velocity: 80,
+  status: 110,
+  statusScenario: 160,
+} as const
+const NAME_MIN_PX = 240
+
+// Светофор — единственные «смысловые» цвета панели (UX-хартия п. 6);
+// статусы контракта — русские слова
+const STATUS_CLASS: Record<string, string> = {
+  'зелёный': styles.statusGreen,
+  'жёлтый': styles.statusYellow,
+  'красный': styles.statusRed,
+}
+
+export function StatusBadge({ status }: { status: string }) {
+  return <span className={cn(styles.badge, STATUS_CLASS[status])}>{status}</span>
+}
+
+// Задержка наведения до тултипа проверок — как у тултипа кита по умолчанию
+const STATUS_HINT_DELAY_MS = 300
+
+// Светофор с проверками нормативов (УХ-хартия п. 2): notes бэкенда — message и
+// провенанс норматива («… — [Г] стр. 22», checks.py). С PLAN-140-v.suchek —
+// светлый тултип кита по наведению вместо поповера по клику (решение
+// пользователя), общий для нижней панели и «Нашего расчёта» сверки.
+// Ark-тултип монтируется после задержки наведения (или по фокусу) и сразу
+// открыт: сверка не виртуализирована, машина zag на каждой из тысяч строк
+// тормозит открытие. data-hint="" — заслон: подсказки предков над статусом не
+// всплывают (подсказку строк «Показать на плане» сняли в PLAN-165-v.suchek)
+export function StatusTooltip({ status, notes }: { status: string; notes: string[] }) {
+  const [armed, setArmed] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+  if (!notes.length) return <StatusBadge status={status} />
+  // Источник норматива у красных не показываем — решение пользователя
+  // (PLAN-140-v.suchek); у остальных — приглушённой строкой
+  const showSource = status !== 'красный'
+  const trigger = armed ? (
+    <span className={cn(styles.statusTrigger)} data-hint="" tabIndex={0}>
+      <StatusBadge status={status} />
+    </span>
+  ) : (
+    <span
+      className={cn(styles.statusTrigger)}
+      data-hint=""
+      tabIndex={0}
+      onPointerEnter={() => {
+        window.clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => setArmed(true), STATUS_HINT_DELAY_MS)
+      }}
+      onPointerLeave={() => window.clearTimeout(timer.current)}
+      onFocus={() => setArmed(true)}
+    >
+      <StatusBadge status={status} />
+    </span>
+  )
+  if (!armed) return trigger
+  return (
+    <Tooltip
+      variant="light"
+      size="xs"
+      placement="top"
+      title={STR.checksTitle}
+      defaultOpen
+      content={
+        <ul className={cn(styles.notes)}>
+          {notes.map((note, i) => {
+            // Провенанс отделён « — »: источник — приглушённой строкой
+            const sep = note.lastIndexOf(' — ')
+            const message = sep > 0 ? note.slice(0, sep) : note
+            const source = sep > 0 && showSource ? note.slice(sep + 3) : null
+            return (
+              <li key={i} className={cn(styles.note)}>
+                {message}
+                {source && <span className={cn(styles.noteSource)}>{source}</span>}
+              </li>
+            )
+          })}
+        </ul>
+      }
+    >
+      {trigger}
+    </Tooltip>
+  )
+}
+
+// Модель строки: результат + необязательный дифф и признак риска (§9.8)
+interface RowModel {
+  row: WorkingResult
+  diff: BranchDiff | undefined
+  risk: boolean
+}
+
+// Экспорт таблицы в CSV: «;»-разделитель и BOM — для русского Excel;
+// значения и заголовки Q/h — в выбранных единицах; при активном сценарии
+// добавляются Δ-колонки (§9.8-Г); файл — «Результаты — Проект.csv»
+// (PLAN-185-v.suchek)
+function exportCsv(
+  rows: RowModel[],
+  nameById: Map<string, string>,
+  flow: FlowUnit,
+  pressure: PressureUnit,
+  scenarioActive: boolean,
+) {
+  const header = [
+    'id',
+    RES.colBranchName,
+    `${STR.colFlow}, ${FLOW_UNIT_LABELS[flow]}`,
+    ...(scenarioActive ? [`${SCN.colDq}, ${FLOW_UNIT_LABELS[flow]}`] : []),
+    `${STR.colDepression}, ${PRESSURE_UNIT_LABELS[pressure]}`,
+    ...(scenarioActive ? [`${SCN.colDh}, ${PRESSURE_UNIT_LABELS[pressure]}`] : []),
+    STR.colVelocity,
+    STR.colStatus,
+  ]
+  const csvRows = rows.map(({ row, diff }) => [
+    row.working_id,
+    nameById.get(row.working_id) || row.working_id,
+    csvNumber(convertFlow(Math.abs(row.flow_m3s), flow), 2),
+    // ΔQ — по модулю расхода (|стало| − |было|), как в колонке таблицы
+    ...(scenarioActive ? [diff ? csvNumber(convertFlow(flowDelta(diff), flow), 2) : ''] : []),
+    csvNumber(convertPressure(row.depression_dapa, pressure), 2),
+    ...(scenarioActive ? [diff ? csvNumber(convertPressure(diff.dh, pressure), 2) : ''] : []),
+    row.velocity_ms != null ? csvNumber(row.velocity_ms, 2) : '',
+    diff && diff.status_base !== diff.status_scenario
+      ? `${diff.status_base} → ${diff.status_scenario}`
+      : row.status,
+  ])
+  downloadCsv(csvFileName(RES.csvFile, useSceneStore.getState().scene.name), [header, ...csvRows])
+}
+
+// memo: смена выбора на схеме перерисовывает только затронутые строки
+const ResultRow = memo(function ResultRow({
+  model,
+  name,
+  flow,
+  pressure,
+  scenarioActive,
+  calibrated,
+  selected,
+}: {
+  model: RowModel
+  name: string
+  flow: FlowUnit
+  pressure: PressureUnit
+  scenarioActive: boolean
+  calibrated: boolean
+  selected: boolean
+}) {
+  const { row, diff, risk } = model
+  return (
+    // Клик по строке — перелёт к выработке с выбором и раскрытием свойств
+    // (PLAN-021 §21.10, общий помощник flyToObject; работает и в 3D)
+    <tr
+      className={cn(styles.dataRow, {
+        [styles.reversedRow]: diff?.reversed_flow,
+        [styles.selectedRow]: selected,
+      })}
+      aria-selected={selected}
+      onClick={() => flyToObject(row.working_id)}
+    >
+      <TableCell>
+        <span className={cn(styles.nameWrap)}>
+          {/* Полное имя — подсказкой кита, только когда не влезло */}
+          <span className={cn(styles.name)} data-hint={name} data-hint-overflow>
+            {name}
+          </span>
+          {/* Значок «R калибровано по съёмке» (Ф10, 12.4б) — дёшево, тултипом */}
+          {calibrated && (
+            <span
+              role="img"
+              aria-label={SVY.rCalibratedMark}
+              data-hint={SVY.rCalibratedMark}
+              className={cn(styles.calibrated)}
+            >
+              <GaugeIcon size={12} strokeWidth={1.75} />
+            </span>
+          )}
+          {/* Приоритетная строка: рабочая зона под риском (§9.8-Г) */}
+          {risk && <span className={cn(styles.badge, styles.statusRed)}>{SCN.riskBadge}</span>}
+          {diff?.reversed_flow && (
+            <span className={cn(styles.badge, styles.reversedBadge)}>{SCN.reversedBadge}</span>
+          )}
+          {diff?.stagnant && (
+            <span className={cn(styles.badge, styles.mutedBadge)}>{SCN.stagnantShort}</span>
+          )}
+        </span>
+      </TableCell>
+      <TableCell align="right">
+        <span className={cn(styles.num)}>{convertFlow(Math.abs(row.flow_m3s), flow).toFixed(1)}</span>
+      </TableCell>
+      {scenarioActive && (
+        <DeltaCell
+          value={diff ? flowDelta(diff) : undefined}
+          format={(v) => formatDelta(convertFlow(v, flow))}
+        />
+      )}
+      <TableCell align="right">
+        <span className={cn(styles.num)}>
+          {convertPressure(row.depression_dapa, pressure).toFixed(1)}
+        </span>
+      </TableCell>
+      {scenarioActive && (
+        <DeltaCell value={diff?.dh} format={(v) => formatDelta(convertPressure(v, pressure))} />
+      )}
+      <TableCell align="right">
+        <span className={cn(styles.num)}>
+          {row.velocity_ms != null ? row.velocity_ms.toFixed(2) : '—'}
+        </span>
+      </TableCell>
+      {/* Проверки нормативов — тултипом при наведении на светофор; клик по
+          нему, как по всей строке, — перелёт (PLAN-140-v.suchek) */}
+      <TableCell className={cn(styles.statusCell)}>
+        {/* Статус до → после при смене (§9.8-В) */}
+        {diff && diff.status_base !== diff.status_scenario ? (
+          <span className={cn(styles.statusFlow)}>
+            <StatusBadge status={diff.status_base} />
+            <span className={cn(styles.statusArrow)}>{SCN.statusArrow}</span>
+            <StatusTooltip status={row.status} notes={row.notes ?? []} />
+          </span>
+        ) : (
+          <StatusTooltip status={row.status} notes={row.notes ?? []} />
+        )}
+      </TableCell>
+    </tr>
+  )
+})
+
+// Модели строк: сортировка (риски первыми при сценарии), фильтр «только изменения»
+export function buildRowModels(
+  result: SceneSolveResult | null,
+  scn: ScenarioView,
+  scene: SceneModel,
+  onlyChanges: boolean,
+): RowModel[] {
+  if (!result) return []
+  const dv = scn.active ? diffView(scn.diff) : null
+  const risks = scn.active
+    ? riskWorkingIds(scene, scn.diff, scn.result?.unventilated_dead_ends ?? [])
+    : new Set<string>()
+  const threshold = scn.diff?.summary.stagnant_threshold_m3s ?? 0.01
+  let models: RowModel[] = result.workings.map((row) => ({
+    row,
+    diff: dv?.byWorking.get(row.working_id),
+    risk: risks.has(row.working_id),
+  }))
+  if (scn.active && onlyChanges) {
+    models = models.filter((m) => m.risk || (m.diff && branchChanged(m.diff, threshold)))
+  }
+  return models.sort(
+    (a, b) =>
+      Number(b.risk) - Number(a.risk) ||
+      a.row.working_id.localeCompare(b.row.working_id, undefined, { numeric: true }),
+  )
+}
+
+// Таблица результатов: шапка со счётчиками ТЗ и CSV фиксирована, тело
+// скроллится внутри дока (высота ограничена родителем)
+export function ResultsTable() {
+  const canCsv = useCan('results.dock.export_csv')
+  const baseResult = useResultsStore((s) => s.result)
+  const scene: SceneModel = useSceneStore((s) => s.scene)
+  const flowUnit = useUnitsStore((s) => s.flow)
+  const pressureUnit = useUnitsStore((s) => s.pressure)
+  // Сценарный режим: строки — сценарное состояние, Δ — против baseline (§9.8)
+  const scn = useScenarioView()
+  const onlyChanges = useScenariosStore((s) => s.onlyChanges)
+  const setOnlyChanges = useScenariosStore((s) => s.setOnlyChanges)
+  const result = scn.active ? scn.solution : baseResult
+
+  // Имена строк: ветки сцены (единый тип, PLAN-026)
+  const nameById = useMemo(
+    () => new Map((scene.workings ?? []).map((w) => [w.id, w.name])),
+    [scene.workings],
+  )
+
+  const rows = useMemo(
+    () => buildRowModels(result, scn, scene, onlyChanges),
+    [result, scn, scene, onlyChanges],
+  )
+
+  // Калиброванные ветви (Ф10, 12.4б) — маленький значок у имени строки
+  const calibrated = useMemo(() => calibratedIds(scene), [scene])
+
+  // --- Выбор на схеме → строка таблицы (PLAN-073-v.suchek): подсвечены строки
+  // выбранных ветвей (клик по ветви, её сегменту или внутреннему узлу в 2D и
+  // 3D, выбор в дереве, рамка) ---
+  const selectedIds = useSceneStore((s) => s.selectedIds)
+  const selectionRevision = useSceneStore((s) => s.selectionRevision)
+  const selectedSet = useMemo(() => new Set(selectedIds), [selectedIds])
+  const scrollRef = useRef<HTMLDivElement>(null)
+  // Последние строки и выбор — для прокрутки по индексу без перезапуска эффекта
+  const rowsRef = useRef(rows)
+  rowsRef.current = rows
+  const selectedRef = useRef(selectedSet)
+  selectedRef.current = selectedSet
+  // Прокрутка к первой выбранной строке — на смену выбора (и при открытии
+  // вкладки с уже выбранной ветвью), а не на каждую пересборку строк: иначе
+  // авторасчёт во время просмотра возвращал бы таблицу к выбранной ветви
+  useEffect(() => {
+    const box = scrollRef.current
+    if (!box) return
+    const view = box.getBoundingClientRect()
+    // Липкая шапка перекрывает верх области прокрутки
+    const headHeight = box.querySelector('thead')?.getBoundingClientRect().height ?? 0
+    const viewport = { top: view.top + headHeight, bottom: view.bottom }
+    const row = box.querySelector('tr[aria-selected="true"]')
+    if (row) {
+      box.scrollTop += revealDelta(row.getBoundingClientRect(), viewport)
+      return
+    }
+    // Строки нет в окне виртуализации — целимся по её индексу: верх строки i
+    // в координатах экрана = верх содержимого + шапка + i·h, h — по любой
+    // отрисованной строке (высота у кита одинаковая)
+    const index = rowsRef.current.findIndex((m) => selectedRef.current.has(m.row.working_id))
+    if (index < 0) return
+    const sample = box.querySelector('tbody tr:not([data-spacer])')
+    const rowHeight = sample?.getBoundingClientRect().height || FALLBACK_ROW_PX
+    const top = view.top - box.scrollTop + headHeight + index * rowHeight
+    box.scrollTop += revealDelta({ top, bottom: top + rowHeight }, viewport)
+  }, [selectionRevision])
+
+  // Не уже суммы фиксированных колонок и минимума имени: на узкой панели —
+  // прокрутка вбок, а не имя в ноль (PLAN-133-v.suchek)
+  const tableMinWidth =
+    NAME_MIN_PX +
+    COL_PX.flow +
+    COL_PX.depression +
+    COL_PX.velocity +
+    (scn.active ? COL_PX.dFlow + COL_PX.dDepression + COL_PX.statusScenario : COL_PX.status)
+
+  if (!result) {
+    return (
+      <p className={cn(styles.placeholder)}>
+        {scn.active ? SCN.scenarioEmptyResults : STR.emptyResults}
+      </p>
+    )
+  }
+
+  return (
+    <div className={cn(styles.wrap)}>
+      {/* Шапка вкладки: счётчики ТЗ (результаты, итерации) + фильтр + CSV */}
+      <div className={cn(styles.toolbar)}>
+        <span className={cn(styles.counter)}>
+          {RES.resultsCountLabel}: {rows.length}
+        </span>
+        <span className={cn(styles.counter)}>
+          {result.converged ? RES.convergedIn : RES.notConverged} {result.iterations}{' '}
+          {pluralRu(result.iterations, RES.iterationForms)}
+        </span>
+        <span className={cn(styles.toolbarRight)}>
+          {/* Фильтр «только изменения» — при активном сценарии (§9.8-Г) */}
+          {scn.active && (
+            <Checkbox
+              size="sm"
+              label={SCN.onlyChanges}
+              checked={onlyChanges}
+              dataTestid="only-changes"
+              onChange={setOnlyChanges}
+            />
+          )}
+          {canCsv && (
+            <Button
+              size="xs"
+              variant="clear"
+              onClick={() => exportCsv(rows, nameById, flowUnit, pressureUnit, scn.active)}
+            >
+              {STR.exportCsv}
+            </Button>
+          )}
+        </span>
+      </div>
+      {/* Скролл — внутри таблицы; заголовки прилипают к верху области */}
+      <DockScroll orientation="both" viewportRef={scrollRef} className={cn(styles.scroll)}>
+        <Table size="xs" darkHeader minWidth={tableMinWidth} className={cn(styles.table)}>
+          <thead className={cn(styles.thead)}>
+            <tr>
+              <TableHeaderCell title={RES.colBranchName} />
+              {/* Заголовки Q/h с текущими единицами (стор units, §15.4) */}
+              <TableHeaderCell
+                title={`${STR.colFlow}, ${FLOW_UNIT_LABELS[flowUnit]}`}
+                width={COL_PX.flow}
+              />
+              {scn.active && (
+                <TableHeaderCell
+                  title={`${SCN.colDq}, ${FLOW_UNIT_LABELS[flowUnit]}`}
+                  width={COL_PX.dFlow}
+                />
+              )}
+              <TableHeaderCell
+                title={`${STR.colDepression}, ${PRESSURE_UNIT_LABELS[pressureUnit]}`}
+                width={COL_PX.depression}
+              />
+              {scn.active && (
+                <TableHeaderCell
+                  title={`${SCN.colDh}, ${PRESSURE_UNIT_LABELS[pressureUnit]}`}
+                  width={COL_PX.dDepression}
+                />
+              )}
+              <TableHeaderCell title={STR.colVelocity} width={COL_PX.velocity} />
+              <TableHeaderCell
+                title={STR.colStatus}
+                width={scn.active ? COL_PX.statusScenario : COL_PX.status}
+              />
+            </tr>
+          </thead>
+          <tbody>
+            <VirtualRows
+              count={rows.length}
+              colSpan={scn.active ? 7 : 5}
+              frameRef={scrollRef}
+              renderRow={(i) => {
+                const model = rows[i]
+                return (
+                  <ResultRow
+                    key={model.row.working_id}
+                    model={model}
+                    name={nameById.get(model.row.working_id) || model.row.working_id}
+                    flow={flowUnit}
+                    pressure={pressureUnit}
+                    scenarioActive={scn.active}
+                    calibrated={calibrated.has(model.row.working_id)}
+                    selected={selectedSet.has(model.row.working_id)}
+                  />
+                )
+              }}
+            />
+          </tbody>
+        </Table>
+      </DockScroll>
+    </div>
+  )
+}

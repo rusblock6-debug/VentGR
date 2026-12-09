@@ -1,0 +1,3609 @@
+[
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "До построения подготовьте план выработок с координатами сопряжений и высотными отметками, размеры сечений и данные о крепи. Для расчёта подготовьте характеристики вентиляторов, сопротивления сооружений, число людей и мощности машин с двигателями внутреннего сгорания."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ветвь соответствует выработке или части выработки между двумя внешними узлами. Внешний узел находится на конце ветви или в месте соединения ветвей. Внутренний узел задаёт излом ветви. Горизонт объединяет выработки по высотной отметке, участок объединяет ветви одного горизонта."
+      },
+      {
+        "type": "video",
+        "video": {
+          "src": "media/general-20261208-views.mp4",
+          "caption": "Выбор проекции схемы",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-prepare-s1",
+          "title": "Откройте проект",
+          "navigation_title": "Открыть проект",
+          "text": "На странице «Мои проекты» откройте проект. В окне проекта выберите вкладку «Модель».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-prepare-s2",
+          "title": "Включите редактирование",
+          "navigation_title": "Включить редактирование",
+          "text": "В строке состояния окна проекта нажмите «Просмотр». На кнопке появится «Редактирование».",
+          "images": [
+            {
+              "src": "media/model-20261209-t01_empty.png",
+              "caption": "Окно проекта в режиме редактирования",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-prepare-s3",
+          "title": "Выберите проекцию",
+          "navigation_title": "Выбрать проекцию",
+          "text": "На вкладке «Модель» откройте меню кнопки текущего вида в группе «Вид» и выберите «Техплан». В панели «Структура рудника» выберите горизонт для построения.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-prepare",
+    "id": "model-prepare",
+    "title": "Подготовка исходных данных",
+    "navigation_title": "Подготовить исходные данные",
+    "description": "",
+    "links": [
+      "model-levels",
+      "project-create"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-levels.mp4",
+          "caption": "Горизонты",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-levels-s1",
+          "title": "Создайте горизонт",
+          "navigation_title": "Создать горизонт",
+          "text": "В панели «Структура рудника» нажмите «Создать» и выберите «Горизонт». В структуре появятся горизонт и участок.",
+          "images": [
+            {
+              "src": "media/model-20261209-level-menu.png",
+              "caption": "Меню создания горизонта и участка",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-levels-1",
+          "title": "Выберите горизонт",
+          "navigation_title": "Выбрать горизонт",
+          "text": "В панели «Структура рудника» нажмите название созданного горизонта. После создания горизонта выбран участок, поэтому для изменения отметки нужно выбрать строку горизонта.",
+          "images": [
+            {
+              "src": "media/model-20261209-t03_new_level.png",
+              "caption": "Свойства нового горизонта",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-levels-s3",
+          "title": "Задайте название и отметку",
+          "navigation_title": "Задать название и отметку",
+          "text": "В блоке «Общие» панели «Свойства» заполните «Наименование» и «Высотная отметка, м». Подтвердите каждое значение клавишей Enter.",
+          "images": [
+            {
+              "src": "media/model-20261209-t02_level_props.png",
+              "caption": "Наименование и высотная отметка горизонта",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-prepare",
+    "id": "model-levels",
+    "title": "Горизонты",
+    "navigation_title": "Создать и изменить горизонт",
+    "description": "",
+    "links": [
+      "model-districts"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-districts.mp4",
+          "caption": "Участки и принадлежность ветвей",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-districts-s1",
+          "title": "Выберите горизонт",
+          "navigation_title": "Выбрать горизонт",
+          "text": "В панели «Структура рудника» выберите горизонт для нового участка.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-districts-s2",
+          "title": "Создайте участок",
+          "navigation_title": "Создать участок",
+          "text": "В панели «Структура рудника» нажмите «Создать» и выберите «Участок».",
+          "images": [
+            {
+              "src": "media/model-20261209-district-video.png",
+              "caption": "Новый участок в структуре рудника",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-districts-s3",
+          "title": "Задайте название",
+          "navigation_title": "Задать название участка",
+          "text": "Выберите участок в панели «Структура рудника». В блоке «Общие» панели «Свойства» заполните «Наименование» и нажмите Enter.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-districts-s4",
+          "title": "Привяжите ветви",
+          "navigation_title": "Привязать ветви к участку",
+          "text": "В рабочей области выделите ветви нужного горизонта. В панели «Структура рудника» нажмите правой кнопкой мыши участок того же горизонта и выберите «Привязать выделенные элементы». Проверьте ветви в составе участка.",
+          "images": [
+            {
+              "src": "media/model-20261209-district-bind.png",
+              "caption": "Команда привязки выделенных ветвей к участку",
+              "preview_src": ""
+            },
+            {
+              "src": "media/model-20261209-district-bound.png",
+              "caption": "Ветвь в составе выбранного участка",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-prepare",
+    "id": "model-districts",
+    "title": "Участки и принадлежность ветвей",
+    "navigation_title": "Создать участок и привязать ветви",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-profile.mp4",
+          "caption": "Сечение ветви из справочника",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-profile-s1",
+          "title": "Выберите ветвь",
+          "navigation_title": "Выбрать ветвь",
+          "text": "Выберите ветвь на схеме или в панели «Структура рудника».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-profile-s2",
+          "title": "Откройте сечение",
+          "navigation_title": "Открыть сечение ветви",
+          "text": "В панели «Свойства» раскройте «Сечение и крепь». У поля «Поперечное сечение» нажмите кнопку выбора из справочника.",
+          "images": [
+            {
+              "src": "media/model-20261209-t19_section.png",
+              "caption": "Выбор сечения в свойствах ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-profile-s3",
+          "title": "Выберите запись",
+          "navigation_title": "Выбрать запись сечения",
+          "text": "В открывшемся справочнике дважды нажмите строку сечения. В блоке «Сечение и крепь» проверьте форму и размеры выбранного сечения.",
+          "images": [
+            {
+              "src": "media/model-20261209-profile-picked.png",
+              "caption": "Сечение после выбора записи справочника",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-properties",
+    "id": "model-profile",
+    "title": "Сечение ветви из справочника",
+    "navigation_title": "Выбрать сечение ветви из справочника",
+    "description": "",
+    "links": [
+      "model-properties",
+      "project-refbooks"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-branch.mp4",
+          "caption": "Построение ветви",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-branch-1",
+          "title": "Выберите участок",
+          "navigation_title": "Выбрать участок",
+          "text": "В панели «Структура рудника» выберите участок нужного горизонта. В группе «Вид» вкладки «Модель» выберите «Техплан».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-branch-2",
+          "title": "Включите построение",
+          "navigation_title": "Включить построение ветви",
+          "text": "На вкладке «Модель» нажмите «Добавить ветвь».",
+          "images": [
+            {
+              "src": "media/model-20261209-t13_add_branch.png",
+              "caption": "Кнопка добавления ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-branch-3",
+          "title": "Поставьте точки",
+          "navigation_title": "Поставить точки ветви",
+          "text": "В рабочей области нажмите в начале выработки, затем в каждой точке излома. Длина и направление нового отрезка видны у курсора.",
+          "images": [
+            {
+              "src": "media/model-20261209-t14_draft.png",
+              "caption": "Построение ветви на плане",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-branch-s4",
+          "title": "Завершите ветвь",
+          "navigation_title": "Завершить построение ветви",
+          "text": "В рабочей области дважды нажмите в конечной точке или нажмите Enter после установки последней точки. Для отмены незавершённого построения нажмите Esc.",
+          "images": [
+            {
+              "src": "media/model-20261209-branch-video.png",
+              "caption": "Ветвь после завершения построения",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-branch-s5",
+          "title": "Задайте название",
+          "navigation_title": "Задать название ветви",
+          "text": "Выберите ветвь на схеме. В блоке «Общие» панели «Свойства» заполните «Наименование» и нажмите Enter.",
+          "images": [
+            {
+              "src": "media/model-20261209-t15_rename.png",
+              "caption": "Наименование ветви в свойствах",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-create",
+    "id": "model-branch",
+    "title": "Построение ветви",
+    "navigation_title": "Построить ветвь мышью",
+    "description": "",
+    "links": [
+      "model-chain",
+      "model-coordinates"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-chain.mp4",
+          "caption": "Последовательное построение ветвей",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-chain-s1",
+          "title": "Включите построение нескольких ветвей",
+          "navigation_title": "Включить построение нескольких ветвей",
+          "text": "На вкладке «Модель» нажмите стрелку у «Добавить ветвь» и выберите «Добавить несколько ветвей».",
+          "images": [
+            {
+              "src": "media/model-20261209-branch-menu.png",
+              "caption": "Режимы добавления ветвей",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-chain-s2",
+          "title": "Постройте ветви",
+          "navigation_title": "Построить ветви",
+          "text": "В рабочей области поставьте точки первой ветви и завершите ветвь клавишей Enter. Продолжите построение следующей ветви.",
+          "images": [
+            {
+              "src": "media/model-20261209-chain-final.png",
+              "caption": "Результат последовательного построения ветвей",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-chain-s3",
+          "title": "Завершите режим",
+          "navigation_title": "Завершить режим построения",
+          "text": "В рабочей области нажмите Esc. Выберите созданные ветви и проверьте наименования в панели «Свойства».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-create",
+    "id": "model-chain",
+    "title": "Последовательное построение ветвей",
+    "navigation_title": "Построить несколько ветвей",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-coordinates.mp4",
+          "caption": "Ветвь по координатам",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-coordinates-s1",
+          "title": "Откройте окно координат",
+          "navigation_title": "Открыть окно координат",
+          "text": "На вкладке «Модель» нажмите стрелку у «Добавить ветвь» и выберите «Добавить по координатам».",
+          "images": [
+            {
+              "src": "media/model-20261209-coords-empty.png",
+              "caption": "Окно создания ветви по координатам",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-coordinates-s2",
+          "title": "Введите точки",
+          "navigation_title": "Ввести координаты узлов",
+          "text": "В окне «Создание ветви по координатам» заполните наименование ветви, координаты X и Y и отметку Z начального и следующего узлов в метрах.",
+          "images": [
+            {
+              "src": "media/model-20261209-t04_coords.png",
+              "caption": "Наименование и координаты узлов ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-coordinates-s3",
+          "title": "Добавьте точки или ветви",
+          "navigation_title": "Добавить точки или ветви",
+          "text": "В окне «Создание ветви по координатам» нажмите Tab в поле Z последнего узла, чтобы добавить строку. Для новой точки заполните X, Y и Z. Для добавления ещё одной ветви нажмите «Новая ветвь».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-coordinates-s4",
+          "title": "Создайте ветвь",
+          "navigation_title": "Создать ветвь",
+          "text": "В окне «Создание ветви по координатам» нажмите «Сохранить». В рабочей области проверьте положение ветви.",
+          "images": [
+            {
+              "src": "media/model-20261209-t05_drift680.png",
+              "caption": "Ветвь, созданная по координатам",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-create",
+    "id": "model-coordinates",
+    "title": "Ветвь по координатам",
+    "navigation_title": "Создать ветвь по координатам",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Для построения ствола в проекте нужны два горизонта с разными высотными отметками."
+      },
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-shaft.mp4",
+          "caption": "Ствол между горизонтами",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-shafts-s1",
+          "title": "Выберите исходный горизонт",
+          "navigation_title": "Выбрать исходный горизонт",
+          "text": "В панели «Структура рудника» выберите горизонт начала ствола. В группе «Вид» вкладки «Модель» выберите «Техплан».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-shafts-s2",
+          "title": "Включите инструмент",
+          "navigation_title": "Включить инструмент ствола",
+          "text": "На вкладке «Модель» откройте «Другое» и выберите «Ствол».",
+          "images": [
+            {
+              "src": "media/model-20261209-t10a_shaft_tool.png",
+              "caption": "Инструмент ствола в меню",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-shafts-s3",
+          "title": "Укажите положение ствола",
+          "navigation_title": "Указать положение ствола",
+          "text": "В рабочей области нажмите в точке ствола. В списке у курсора выберите второй горизонт и нажмите Enter.",
+          "images": [
+            {
+              "src": "media/model-20261209-t10_shaft.png",
+              "caption": "Выбор второго горизонта ствола",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-levels-2",
+          "title": "Проверьте ствол",
+          "navigation_title": "Проверить ствол",
+          "text": "В панели «Структура рудника» раскройте «Стволы» и выберите созданный ствол. В панели «Свойства» проверьте наименование, горизонты и сечение.",
+          "images": [
+            {
+              "src": "media/model-20261209-shaft-properties.png",
+              "caption": "Свойства ствола между горизонтами",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-create",
+    "id": "model-shafts",
+    "title": "Ствол между горизонтами",
+    "navigation_title": "Построить ствол между горизонтами",
+    "description": "",
+    "links": [
+      "model-surface"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-surface.mp4",
+          "caption": "Выход на поверхность",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-surface-s1",
+          "title": "Постройте ветвь до поверхности",
+          "navigation_title": "Построить ветвь до поверхности",
+          "text": "Через «Добавить по координатам» на вкладке «Модель» создайте ветвь с отметками подземного конца и выхода на поверхность. В окне координат нажмите «Сохранить».",
+          "images": [
+            {
+              "src": "media/model-20261209-t11_coords_shafts.png",
+              "caption": "Координаты ветвей до поверхности",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-surface-s2",
+          "title": "Отметьте выход",
+          "navigation_title": "Отметить выход на поверхность",
+          "text": "Выберите ветвь в панели «Структура рудника». В блоке «Вентиляция» панели «Свойства» установите флажок «Начало — на поверхности» или «Конец — на поверхности» по порядку узлов ветви.",
+          "images": [
+            {
+              "src": "media/model-20261209-surface-video.png",
+              "caption": "Флажки выхода ветви на поверхность",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-surface-s3",
+          "title": "Проверьте соседние ветви",
+          "navigation_title": "Проверить соседние ветви",
+          "text": "Если в точке выхода сходятся несколько ветвей, проверьте флажок выхода на поверхность у каждой ветви в панели «Свойства».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-create",
+    "id": "model-surface",
+    "title": "Выход на поверхность",
+    "navigation_title": "Обозначить выход на поверхность",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-junction.mp4",
+          "caption": "Примыкание к существующей ветви",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-junction-s1",
+          "title": "Начните ветвь в точке примыкания",
+          "navigation_title": "Начать ветвь в точке примыкания",
+          "text": "На вкладке «Модель» нажмите «Добавить ветвь». В рабочей области нажмите на конец или середину существующей ветви.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-junction-s2",
+          "title": "Завершите новую ветвь",
+          "navigation_title": "Завершить новую ветвь",
+          "text": "В рабочей области поставьте остальные точки и нажмите Enter. При примыкании к середине существующая ветвь разделится в общем узле.",
+          "images": [
+            {
+              "src": "media/model-20261209-junction-video.png",
+              "caption": "Примыкание выработки к штреку",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-junction-s3",
+          "title": "Проверьте соединение",
+          "navigation_title": "Проверить соединение",
+          "text": "Выберите ветвь на схеме. В панели «Свойства» раскройте «Соединена с» и проверьте соседние ветви. После деления задайте частям разные наименования в блоке «Общие».",
+          "images": [
+            {
+              "src": "media/model-20261209-t16_connected.png",
+              "caption": "Соседние ветви в свойствах",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-create",
+    "id": "model-junction",
+    "title": "Примыкание к существующей ветви",
+    "navigation_title": "Построить примыкание ветви",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-move.mp4",
+          "caption": "Перемещение ветвей и узлов",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-move-s1",
+          "title": "Выберите элемент",
+          "navigation_title": "Выбрать элемент",
+          "text": "В рабочей области выберите ветвь или узел при включённом инструменте «Выделить» вкладки «Модель».",
+          "images": [
+            {
+              "src": "media/model-20261209-geometry-points.png",
+              "caption": "Узлы выбранной ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-move-s2",
+          "title": "Переместите элемент",
+          "navigation_title": "Переместить элемент",
+          "text": "В рабочей области перетащите узел в новое положение. Для переноса ветви целиком включите «Переместить» на вкладке «Модель» и перетащите ветвь.",
+          "images": [
+            {
+              "src": "media/model-20261209-move-video.png",
+              "caption": "Ветвь после перемещения",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-move-s3",
+          "title": "Проверьте соединённые ветви",
+          "navigation_title": "Проверить соединённые ветви",
+          "text": "В рабочей области проверьте положение соседних ветвей. При перемещении общего узла изменяются все ветви в узле. Для отмены нажмите Ctrl+Z.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-move",
+    "title": "Перемещение ветвей и узлов",
+    "navigation_title": "Переместить ветвь или узел",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-nodes.mp4",
+          "caption": "Координаты и внутренние узлы",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-nodes-s1",
+          "title": "Откройте геометрию",
+          "navigation_title": "Открыть геометрию ветви",
+          "text": "Выберите ветвь в рабочей области. В панели «Свойства» раскройте «Геометрия» и найдите таблицу точек.",
+          "images": [
+            {
+              "src": "media/model-20261209-geometry-points.png",
+              "caption": "Координаты точек ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-nodes-s2",
+          "title": "Измените координаты",
+          "navigation_title": "Изменить координаты узла",
+          "text": "В таблице точек блока «Геометрия» измените координаты узла и подтвердите ввод клавишей Enter. В рабочей области проверьте новое положение узла. При прочерке в столбце Z высота внутреннего узла неизвестна. При изменении координат внешнего узла перемещаются все соединённые ветви.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-nodes-s3",
+          "title": "Добавьте внутренний узел",
+          "navigation_title": "Добавить внутренний узел",
+          "text": "На вкладке «Модель» нажмите стрелку у «Разделить ветвь» и выберите «Добавить внутренний узел». В рабочей области нажмите на ветвь в месте нового узла. Для добавления нескольких узлов нажмите в каждой точке. Нажмите Enter для завершения добавления узлов. Нажатие Esc отменяет добавление.",
+          "images": [
+            {
+              "src": "media/model-20261209-nodes-video.png",
+              "caption": "Внутренний узел ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-nodes-s4",
+          "title": "Удалите внутренний узел",
+          "navigation_title": "Удалить внутренний узел",
+          "text": "В рабочей области выберите внутренний узел ветви и нажмите Delete. Проверьте форму ветви на схеме.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-nodes",
+    "title": "Координаты и внутренние узлы",
+    "navigation_title": "Изменить координаты и внутренние узлы",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-split.mp4",
+          "caption": "Деление ветви",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-split-s1",
+          "title": "Включите деление",
+          "navigation_title": "Включить деление ветви",
+          "text": "На вкладке «Модель» нажмите «Разделить ветвь».",
+          "images": [
+            {
+              "src": "media/model-20261209-split-tool.png",
+              "caption": "Кнопка деления ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-split-s2",
+          "title": "Укажите точку деления",
+          "navigation_title": "Указать точку деления",
+          "text": "В рабочей области нажмите на ветвь в точке деления. На месте одной ветви появятся две ветви с общим внешним узлом.",
+          "images": [
+            {
+              "src": "media/model-20261209-split-video.png",
+              "caption": "Две части разделённой ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-split-s3",
+          "title": "Завершите деление",
+          "navigation_title": "Завершить деление ветви",
+          "text": "В рабочей области нажмите Esc. Выберите каждую часть ветви и задайте наименования в блоке «Общие» панели «Свойства».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-split",
+    "title": "Деление ветви",
+    "navigation_title": "Разделить ветвь",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Для объединения нужны соприкасающиеся ветви одного участка с одинаковой площадью сечения и согласованным направлением. В общем узле не должно быть третьей ветви."
+      },
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-merge.mp4",
+          "caption": "Объединение ветвей",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-merge-s1",
+          "title": "Выделите ветви",
+          "navigation_title": "Выделить ветви",
+          "text": "В рабочей области нажмите первую ветвь, затем нажмите вторую ветвь с нажатой клавишей Ctrl. Объединённая ветвь получит свойства первой выделенной ветви.",
+          "images": [
+            {
+              "src": "media/model-20261209-branches-context.png",
+              "caption": "Команды вкладки «Ветви»",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-merge-s2",
+          "title": "Объедините ветви",
+          "navigation_title": "Объединить ветви",
+          "text": "В окне проекта откройте вкладку «Ветви» и нажмите «Объединить ветви».",
+          "images": [
+            {
+              "src": "media/model-20261209-merge-video.png",
+              "caption": "Ветвь после объединения",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-merge-s3",
+          "title": "Проверьте свойства",
+          "navigation_title": "Проверить свойства объединённой ветви",
+          "text": "Выберите объединённую ветвь на схеме. В панели «Свойства» проверьте наименование, геометрию и компоненты.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-merge",
+    "title": "Объединение ветвей",
+    "navigation_title": "Объединить ветви",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-connect.mp4",
+          "caption": "Соединение и отсоединение ветвей",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-connect-s1",
+          "title": "Выделите ветви",
+          "navigation_title": "Выделить ветви для соединения",
+          "text": "В рабочей области выделите ветви с нажатой клавишей Ctrl. Концы соединяемых ветвей должны находиться в одной точке или в пределах допуска соединения.",
+          "images": [
+            {
+              "src": "media/model-20261209-branches-context.png",
+              "caption": "Выделение ветвей и команды соединения",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-connect-s2",
+          "title": "Соедините ветви",
+          "navigation_title": "Соединить ветви",
+          "text": "В окне проекта откройте вкладку «Ветви» и нажмите «Соединить ветви». В блоке «Соединена с» панели «Свойства» проверьте соседние ветви.",
+          "images": [
+            {
+              "src": "media/model-20261209-connect-video.png",
+              "caption": "Сведения о соединении ветвей",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-connect-s3",
+          "title": "Отсоедините ветвь",
+          "navigation_title": "Отсоединить ветвь",
+          "text": "Для разрыва связи выберите ветвь на схеме. На вкладке «Ветви» нажмите «Отсоединить ветви». В панели «Свойства» проверьте изменение связей.",
+          "images": [
+            {
+              "src": "media/model-20261209-detach-result.png",
+              "caption": "Сведения после отсоединения ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-connect",
+    "title": "Соединение и отсоединение ветвей",
+    "navigation_title": "Соединить и отсоединить ветви",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-reverse.mp4",
+          "caption": "Направление ветви",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-reverse-s1",
+          "title": "Выберите ветвь",
+          "navigation_title": "Выбрать ветвь",
+          "text": "В рабочей области выберите ветвь. В панели «Свойства» проверьте начало и конец ветви.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-reverse-s2",
+          "title": "Смените направление",
+          "navigation_title": "Сменить направление ветви",
+          "text": "В окне проекта откройте вкладку «Ветви» и нажмите «Сменить направление».",
+          "images": [
+            {
+              "src": "media/model-20261209-reverse-video.png",
+              "caption": "Направление выбранной ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-reverse-s3",
+          "title": "Проверьте оборудование",
+          "navigation_title": "Проверить направление оборудования",
+          "text": "В панели «Свойства» проверьте направление вентиляторов и флажки выхода на поверхность. Для вентилятора проверьте «Дует против направления ветви».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-reverse",
+    "title": "Направление ветви",
+    "navigation_title": "Сменить направление ветви",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-clipboard.mp4",
+          "caption": "Копирование и удаление",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-clipboard-s1",
+          "title": "Выделите элементы",
+          "navigation_title": "Выделить элементы",
+          "text": "В рабочей области выберите ветви и объекты для копирования. Для добавления элементов к выделению удерживайте Ctrl.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-clipboard-s2",
+          "title": "Скопируйте элементы",
+          "navigation_title": "Скопировать элементы",
+          "text": "На вкладке «Модель» нажмите «Копировать», затем «Вставить». В рабочей области укажите положение копии. Для отмены вставки нажмите Esc.",
+          "images": [
+            {
+              "src": "media/model-20261209-clipboard-video.png",
+              "caption": "Размещение копии ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-clipboard-s3",
+          "title": "Удалите элементы",
+          "navigation_title": "Удалить элементы",
+          "text": "В рабочей области выделите ненужные элементы и нажмите Delete. В окне «Подтверждение удаления» проверьте названия элементов и нажмите «Да».",
+          "images": [
+            {
+              "src": "media/model-20261209-delete-confirm.png",
+              "caption": "Подтверждение удаления выбранной копии",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-clipboard-s4",
+          "title": "Проверьте результат",
+          "navigation_title": "Проверить результат удаления",
+          "text": "В рабочей области проверьте оставшиеся ветви и объекты. Ошибочное действие отмените клавишами Ctrl+Z.",
+          "images": [
+            {
+              "src": "media/model-20261209-delete-result.png",
+              "caption": "Результат удаления выбранной копии",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-clipboard",
+    "title": "Копирование и удаление",
+    "navigation_title": "Скопировать или удалить элементы",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-measure.mp4",
+          "caption": "Измерение расстояния",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-measure-s1",
+          "title": "Включите измерение",
+          "navigation_title": "Включить измерение расстояния",
+          "text": "На вкладке «Модель» откройте «Другое» и выберите «Измерить».",
+          "images": [
+            {
+              "src": "media/model-20261209-measure-tool.png",
+              "caption": "Инструмент измерения расстояния",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-measure-s2",
+          "title": "Укажите точки",
+          "navigation_title": "Указать точки измерения",
+          "text": "В рабочей области нажмите в начальной и конечной точках. Расстояние появится у измерительной линии.",
+          "images": [
+            {
+              "src": "media/model-20261209-measure-video.png",
+              "caption": "Расстояние между точками на плане",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-measure-s3",
+          "title": "Завершите измерение",
+          "navigation_title": "Завершить измерение",
+          "text": "В рабочей области нажмите Esc.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-geometry",
+    "id": "model-measure",
+    "title": "Измерение расстояния",
+    "navigation_title": "Измерить расстояние на плане",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-properties.mp4",
+          "caption": "Параметры ветви",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-branch-4",
+          "title": "Выберите ветвь",
+          "navigation_title": "Выбрать ветвь",
+          "text": "Выберите ветвь на схеме или в панели «Структура рудника». В блоке «Общие» панели «Свойства» проверьте наименование и тип ветви.",
+          "images": [
+            {
+              "src": "media/model-20261209-branch-general.png",
+              "caption": "Общие свойства ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-properties-s2",
+          "title": "Задайте сечение",
+          "navigation_title": "Задать сечение и крепь",
+          "text": "В панели «Свойства» раскройте «Сечение и крепь». Выберите форму, введите размеры сечения и коэффициент аэродинамического сопротивления трения по данным о крепи.",
+          "images": [
+            {
+              "src": "media/model-20261209-profile-video.png",
+              "caption": "Форма, размеры и коэффициент сопротивления трения",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-properties-s3",
+          "title": "Проверьте длину и сопротивление",
+          "navigation_title": "Проверить длину и сопротивление",
+          "text": "В блоке «Геометрия» панели «Свойства» проверьте длину ветви. В блоке «Аэродинамика и расчёты» проверьте площадь, периметр и сопротивление. Ручное сопротивление вводите, если значение задано в исходных данных.",
+          "images": [
+            {
+              "src": "media/model-20261209-aero-properties.png",
+              "caption": "Аэродинамические параметры ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-properties",
+    "id": "model-properties",
+    "title": "Параметры ветви",
+    "navigation_title": "Задать параметры ветви",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-ventilation.mp4",
+          "caption": "Вентиляционные параметры ветви",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-ventilation-s1",
+          "title": "Откройте параметры",
+          "navigation_title": "Открыть вентиляционные параметры",
+          "text": "Выберите ветвь на схеме. В панели «Свойства» раскройте «Вентиляция».",
+          "images": [
+            {
+              "src": "media/model-20261209-ventilation-video.png",
+              "caption": "Блок вентиляционных параметров ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-ventilation-s2",
+          "title": "Задайте состояние и ограничения",
+          "navigation_title": "Задать состояние и ограничения",
+          "text": "В блоке «Вентиляция» панели «Свойства» задайте выход на поверхность, состояние ветви и допустимую скорость по исходным данным. Флажок «Тупиковая (ВМП)» устанавливайте для тупиковой выработки с местным проветриванием.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-properties",
+    "id": "model-ventilation",
+    "title": "Вентиляционные параметры ветви",
+    "navigation_title": "Задать вентиляционные параметры ветви",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-consumers.mp4",
+          "caption": "Потребители воздуха",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-consumers-s1",
+          "title": "Откройте параметры потребителей",
+          "navigation_title": "Открыть параметры потребителей",
+          "text": "Выберите ветвь в рабочей области. В блоке «Компоненты» панели «Свойства» найдите «Потребители воздуха».",
+          "images": [
+            {
+              "src": "media/model-20261209-consumers-video.png",
+              "caption": "Поля потребителей воздуха",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-consumers-s2",
+          "title": "Введите исходные данные",
+          "navigation_title": "Ввести данные потребителей",
+          "text": "В разделе «Потребители воздуха» панели «Свойства» укажите число людей и мощности машин с двигателями внутреннего сгорания. Для расхода, рассчитанного вне ВентГРАФа, заполните «Свой потребный расход».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-properties",
+    "id": "model-consumers",
+    "title": "Потребители воздуха",
+    "navigation_title": "Задать потребителей воздуха",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-deadend.mp4",
+          "caption": "Тупиковая выработка и труба ВМП",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-deadend-s1",
+          "title": "Отметьте тупиковую выработку",
+          "navigation_title": "Отметить тупиковую выработку",
+          "text": "Выберите ветвь на схеме. В блоке «Вентиляция» панели «Свойства» установите «Тупиковая (ВМП)».",
+          "images": [
+            {
+              "src": "media/model-20261209-deadend-flag.png",
+              "caption": "Флажок тупиковой выработки",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-deadend-s2",
+          "title": "Выберите магистральную ветвь",
+          "navigation_title": "Выбрать магистральную ветвь",
+          "text": "В поле «Магистральная ветвь (всас ВМП)» блока «Тупик и ВМП» панели «Свойства» выберите выработку, из которой ВМП забирает воздух.",
+          "images": [
+            {
+              "src": "media/model-20261209-deadend-video.png",
+              "caption": "Магистральная ветвь и параметры трубы ВМП",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-deadend-s3",
+          "title": "Задайте трубопровод",
+          "navigation_title": "Задать параметры трубопровода",
+          "text": "В блоке «Тупик и ВМП» панели «Свойства» заполните «Диаметр трубы, м». Заполните «Длина трубы, м», если длина трубопровода отличается от длины выработки.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-properties",
+    "id": "model-deadend",
+    "title": "Тупиковая выработка и труба ВМП",
+    "navigation_title": "Задать тупиковую выработку и трубу ВМП",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-fan.mp4",
+          "caption": "Вентилятор на ветви",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-fan-s1",
+          "title": "Выберите ветвь",
+          "navigation_title": "Выбрать ветвь для вентилятора",
+          "text": "Выберите ветвь или ствол на схеме. В блоке «Компоненты» панели «Свойства» найдите раздел вентиляторов.",
+          "images": [
+            {
+              "src": "media/model-20261209-fan-section.png",
+              "caption": "Раздел вентиляторов в свойствах ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-fan-s2",
+          "title": "Добавьте вентилятор",
+          "navigation_title": "Добавить вентилятор",
+          "text": "В разделе «Вентиляторы» панели «Свойства» нажмите «Добавить вентилятор». Нажмите «Кривая не выбрана» в карточке вентилятора. В блоке «Вентилятор» выберите «Вентилятор и режим из справочника». Если список пуст, заполните справочник проекта «Вентиляторы» на вкладке «Справочники».",
+          "images": [
+            {
+              "src": "media/model-20261209-fan-video.png",
+              "caption": "Вентилятор и режим в свойствах",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-fan-s3",
+          "title": "Проверьте направление",
+          "navigation_title": "Проверить направление вентилятора",
+          "text": "В блоке «Положение» панели «Свойства» проверьте направление вентилятора. Установите «Развёрнут по оси», если подача противоположна направлению ветви.",
+          "images": [
+            {
+              "src": "media/model-20261209-fan-position.png",
+              "caption": "Положение и направление вентилятора",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-equipment",
+    "id": "model-fan",
+    "title": "Вентилятор на ветви",
+    "navigation_title": "Добавить и настроить вентилятор",
+    "description": "",
+    "links": [
+      "project-refbooks"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-obstruction.mp4",
+          "caption": "Вентиляционное сооружение",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-obstruction-s1",
+          "title": "Выберите ветвь",
+          "navigation_title": "Выбрать ветвь для сооружения",
+          "text": "Выберите ветвь в рабочей области. В блоке «Компоненты» панели «Свойства» найдите «Сооружения».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-obstruction-s2",
+          "title": "Добавьте сооружение",
+          "navigation_title": "Добавить сооружение",
+          "text": "В разделе «Сооружения» панели «Свойства» нажмите «Добавить сооружение». Выберите тип сооружения и введите добавочное сопротивление.",
+          "images": [
+            {
+              "src": "media/model-20261209-obstruction-video.png",
+              "caption": "Тип и сопротивление сооружения",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-obstruction-s3",
+          "title": "Проверьте положение",
+          "navigation_title": "Проверить положение сооружения",
+          "text": "В рабочей области проверьте значок сооружения. Для перемещения вдоль ветви включите «Переместить» на вкладке «Модель» и перетащите значок.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-equipment",
+    "id": "model-obstruction",
+    "title": "Вентиляционное сооружение",
+    "navigation_title": "Добавить вентиляционное сооружение",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-sensor.mp4",
+          "caption": "Замерная станция",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-sensor-s1",
+          "title": "Включите добавление станции",
+          "navigation_title": "Включить добавление станции",
+          "text": "На вкладке «Модель» откройте «Другое» и выберите «Датчик».",
+          "images": [
+            {
+              "src": "media/model-20261209-sensor-tool.png",
+              "caption": "Команда добавления датчика",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-sensor-s2",
+          "title": "Разместите станцию",
+          "navigation_title": "Разместить станцию",
+          "text": "В рабочей области нажмите на ветвь в месте установки станции. Нажмите Esc для завершения добавления.",
+          "images": [
+            {
+              "src": "media/model-20261209-sensor-video.png",
+              "caption": "Станция на ветви и свойства станции",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-sensor-s3",
+          "title": "Задайте параметры",
+          "navigation_title": "Задать параметры станции",
+          "text": "Выберите значок станции в рабочей области. В блоке «Станция» панели «Свойства» задайте наименование. В блоке «Величины» выберите контролируемые величины.",
+          "images": [
+            {
+              "src": "media/model-20261209-sensor-quantities.png",
+              "caption": "Контролируемые величины замерной станции",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-equipment",
+    "id": "model-sensor",
+    "title": "Замерная станция",
+    "navigation_title": "Добавить и настроить замерную станцию",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-equipment.mp4",
+          "caption": "Перемещение и удаление оборудования",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-equipment-edit-s1",
+          "title": "Выберите оборудование",
+          "navigation_title": "Выбрать оборудование",
+          "text": "В рабочей области нажмите значок вентилятора, сооружения или станции. В панели «Свойства» проверьте тип выбранного элемента.",
+          "images": [
+            {
+              "src": "media/model-20261209-equipment-selected.png",
+              "caption": "Свойства выбранного оборудования",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-equipment-edit-s2",
+          "title": "Переместите оборудование",
+          "navigation_title": "Переместить оборудование",
+          "text": "В блоке «Положение» панели «Свойства» передвиньте ползунок положения вдоль ветви. Проверьте место установки в рабочей области.",
+          "images": [
+            {
+              "src": "media/model-20261209-equipment-position.png",
+              "caption": "Положение оборудования вдоль ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-equipment-edit-s3",
+          "title": "Удалите оборудование",
+          "navigation_title": "Удалить оборудование",
+          "text": "Для удаления выбранного оборудования нажмите кнопку удаления в блоке «Общие» панели «Свойства». Значок исчезнет из рабочей области.",
+          "images": [
+            {
+              "src": "media/model-20261209-equipment-delete.png",
+              "caption": "Кнопка удаления оборудования в свойствах",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-equipment",
+    "id": "model-equipment-edit",
+    "title": "Перемещение и удаление оборудования",
+    "navigation_title": "Переместить или удалить оборудование",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "Расчётный вентилятор и сооружение добавляются в блоке «Компоненты» панели «Свойства». Перед добавлением обозначения проверьте назначение выбранного объекта по подписи и свойствам."
+      },
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-objects.mp4",
+          "caption": "Условные обозначения оборудования",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-symbols-s1",
+          "title": "Откройте список объектов",
+          "navigation_title": "Открыть список объектов",
+          "text": "На вкладке «Модель» в группе «Оформление и объекты» нажмите «Все объекты».",
+          "images": [
+            {
+              "src": "media/model-20261209-objects.png",
+              "caption": "Список объектов для размещения на ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-symbols-s2",
+          "title": "Найдите обозначение",
+          "navigation_title": "Найти обозначение",
+          "text": "В списке объектов заполните «Поиск объекта» или выберите группу. Наведите курсор на значок и прочитайте название.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-symbols-s3",
+          "title": "Разместите обозначение",
+          "navigation_title": "Разместить обозначение",
+          "text": "Нажмите значок в списке объектов, затем нажмите на ветвь в рабочей области. Для завершения размещения нажмите Esc.",
+          "images": [
+            {
+              "src": "media/model-20261209-object-video.png",
+              "caption": "Условное обозначение на ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-design",
+    "id": "model-symbols",
+    "title": "Условные обозначения оборудования",
+    "navigation_title": "Разместить условное обозначение",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-annotation.mp4",
+          "caption": "Надписи на схеме",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-annotation-s1",
+          "title": "Включите добавление надписи",
+          "navigation_title": "Включить добавление надписи",
+          "text": "На вкладке «Модель» в группе «Оформление и объекты» нажмите значок T с подсказкой «Аннотация».",
+          "images": [
+            {
+              "src": "media/model-20261209-annotation-tool.png",
+              "caption": "Инструмент добавления надписи",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-annotation-s2",
+          "title": "Разместите надпись",
+          "navigation_title": "Разместить надпись",
+          "text": "В рабочей области нажмите в месте размещения надписи.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-annotation-s3",
+          "title": "Введите текст",
+          "navigation_title": "Ввести текст надписи",
+          "text": "В поле «Текст» панели «Свойства» введите надпись. Для новой строки нажмите Enter. Проверьте текст в рабочей области.",
+          "images": [
+            {
+              "src": "media/model-20261209-annotation-video.png",
+              "caption": "Текст и положение надписи",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-annotation-s4",
+          "title": "Переместите надпись",
+          "navigation_title": "Переместить надпись",
+          "text": "На вкладке «Модель» включите «Переместить» и перетащите надпись в рабочей области. Для удаления выберите надпись в рабочей области и нажмите Delete. В окне «Подтверждение удаления» нажмите «Да».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-design",
+    "id": "model-annotation",
+    "title": "Надписи на схеме",
+    "navigation_title": "Добавить и изменить надпись",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-supplies.mp4",
+          "caption": "Водоснабжение и электроснабжение",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-supplies-s1",
+          "title": "Включите слои",
+          "navigation_title": "Включить слои водоснабжения и электроснабжения",
+          "text": "На вкладке «Модель» откройте меню текущего вида. Включите «Водопровод» и «Электроснабжение».",
+          "images": [
+            {
+              "src": "media/model-20261209-supplies-menu.png",
+              "caption": "Слои водоснабжения и электроснабжения",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-supplies-s2",
+          "title": "Проверьте данные ветви",
+          "navigation_title": "Проверить данные ветви",
+          "text": "Выберите ветвь на схеме. В блоке «Вентиляция» панели «Свойства» проверьте раздел «Электроснабжение». Блок «Водоснабжение» появляется у ветвей с данными водопровода, загруженными из файла ERP. Данные водопровода доступны для просмотра.",
+          "images": [
+            {
+              "src": "media/model-20261209-supplies-video.png",
+              "caption": "Данные водоснабжения и электроснабжения ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-design",
+    "id": "model-supplies",
+    "title": "Водоснабжение и электроснабжение",
+    "navigation_title": "Просмотреть водоснабжение и электроснабжение",
+    "description": "",
+    "links": [],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-diagnostics.mp4",
+          "caption": "Проверка построенной схемы",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-check-s1",
+          "title": "Откройте диагностику",
+          "navigation_title": "Открыть диагностику",
+          "text": "В строке состояния окна проекта нажмите «Диагностика».",
+          "images": [
+            {
+              "src": "media/model-20261209-diagnostics-open.png",
+              "caption": "Окно диагностики схемы",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-check-s2",
+          "title": "Просмотрите замечания",
+          "navigation_title": "Просмотреть замечания диагностики",
+          "text": "В окне «Диагностика» раскройте «Висячие внешние узлы» и «Наложения». Нажмите запись висячего узла или наложения, чтобы найти ветвь или объект в рабочей области.",
+          "images": [
+            {
+              "src": "media/model-20261209-diagnostics-details.png",
+              "caption": "Замечания диагностики и переход к ветви",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-check-s3",
+          "title": "Исправьте схему",
+          "navigation_title": "Исправить схему",
+          "text": "В рабочей области соедините свободный конец ветви с соседней ветвью или отметьте предусмотренный выход на поверхность в панели «Свойства». Для тупиковой выработки задайте «Тупиковая (ВМП)». Удалите лишние наложенные элементы или исправьте положение элементов.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-check-s4",
+          "title": "Повторите проверку",
+          "navigation_title": "Повторить проверку",
+          "text": "Откройте «Диагностика» в строке состояния окна проекта повторно. Проверьте, что исправленные замечания исчезли.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-check",
+    "id": "model-check",
+    "title": "Проверка построенной схемы",
+    "navigation_title": "Проверить построенную схему",
+    "description": "",
+    "links": [
+      "model-connect",
+      "model-surface",
+      "model-deadend"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  },
+  {
+    "paragraphs": [],
+    "steps": [],
+    "warnings": [],
+    "note": null,
+    "table": null,
+    "images": [],
+    "images_export_only": false,
+    "videos": [],
+    "items": [],
+    "ordered": false,
+    "blocks": [
+      {
+        "type": "video",
+        "video": {
+          "src": "media/model-20261209-ready.mp4",
+          "caption": "Сохранение схемы перед расчётом",
+          "tab": "",
+          "poster": ""
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-ready-s1",
+          "title": "Проверьте исходные параметры",
+          "navigation_title": "Проверить исходные параметры",
+          "text": "Выберите ветви на схеме. В панели «Свойства» проверьте сечения, крепь, выходы на поверхность, потребителей, вентиляторы и сооружения по исходным данным.",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-ready-s2",
+          "title": "Сохраните проект",
+          "navigation_title": "Сохранить проект",
+          "text": "В меню «Проект» выберите «Сохранить». После сохранения оранжевая точка перед названием проекта исчезнет.",
+          "images": [
+            {
+              "src": "media/general-20261208-project-save.png",
+              "caption": "Сохранение проекта через меню «Проект»",
+              "preview_src": ""
+            }
+          ],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      },
+      {
+        "type": "step",
+        "step": {
+          "id": "model-ready-s3",
+          "title": "Перейдите к расчёту",
+          "navigation_title": "Перейти к расчёту",
+          "text": "В окне проекта откройте вкладку «Расчёты». Порядок запуска и просмотра результатов приведён в разделе справки «Расчёт и анализ».",
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": true,
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "steps": [],
+          "blocks": [],
+          "reference_ids": []
+        }
+      }
+    ],
+    "navigation_group": "model-topic-check",
+    "id": "model-ready",
+    "title": "Сохранение схемы перед расчётом",
+    "navigation_title": "Сохранить схему перед расчётом",
+    "description": "",
+    "links": [
+      "results-solve",
+      "project-save"
+    ],
+    "requires": {
+      "authenticated": false,
+      "all": [],
+      "any": []
+    },
+    "variants": {},
+    "audiences": [],
+    "offline_allowed": true,
+    "reference_ids": []
+  }
+]

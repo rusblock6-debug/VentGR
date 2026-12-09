@@ -1,0 +1,217 @@
+{
+  "articles": [
+    {
+      "id": "model-prepare",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-levels",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-districts",
+      "steps": 4,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-profile",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-branch",
+      "steps": 5,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-chain",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-coordinates",
+      "steps": 4,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-shafts",
+      "steps": 4,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-surface",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-junction",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-move",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-nodes",
+      "steps": 4,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-split",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-merge",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-connect",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-reverse",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-clipboard",
+      "steps": 4,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-measure",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-properties",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-ventilation",
+      "steps": 2,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-consumers",
+      "steps": 2,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-deadend",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-fan",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-obstruction",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-sensor",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-equipment-edit",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-symbols",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-annotation",
+      "steps": 4,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-supplies",
+      "steps": 2,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-check",
+      "steps": 4,
+      "texts": true,
+      "navigation": true
+    },
+    {
+      "id": "model-ready",
+      "steps": 3,
+      "texts": true,
+      "navigation": true
+    }
+  ],
+  "errors": [],
+  "totalArticles": 31,
+  "totalSteps": 99,
+  "removedSaveSteps": 27,
+  "legacyAddresses": 6,
+  "mediaHashes": 95,
+  "otherSectionsUnchanged": true,
+  "mobileOverflow": false,
+  "checkedAt": "2026-12-09T15:33:02.588Z",
+  "revision": "58e9d56fd20fa1aa524a544858c662fd78b2d1fedba69c8dc9dd3d5af09e095e",
+  "textReviewArticles": 31,
+  "textCheck": "doc-text signs.py --strong: замечаний нет",
+  "visualReview": [
+    {
+      "file": "authoring/model/proofread-20261209-branch.png",
+      "sha256": "dace8365c5ac4e8c0c2e8340f38e277bf248576e09045ad37829f30ad94abc91"
+    },
+    {
+      "file": "authoring/model/proofread-20261209-consumers.png",
+      "sha256": "7c8c4eaa2cef357d165c18dcb8fc19304047df864442054c6cffa93743bed554"
+    },
+    {
+      "file": "authoring/model/proofread-20261209-mobile.png",
+      "sha256": "44632627025307b057e961674e21f328f16309b693d16cd61431a9f8688d058d"
+    }
+  ],
+  "mobileMenuVisible": true
+}

@@ -1,0 +1,19 @@
+{
+  "standalonePages": 35,
+  "titlesDescriptionsParagraphsAndStepTitlesPreserved": true,
+  "headingHierarchy": "H1/H2/H3",
+  "articleWidth": 720,
+  "firstLineIndent": 24,
+  "previewWidth": 848,
+  "fullImageWidth": 1920,
+  "mobileOverflow": false,
+  "stepJumpAndReturn": true,
+  "instructionListMatchesApprovedPreview": true,
+  "otherSectionCardsPreserved": true,
+  "serverTests": 43,
+  "domSuitesPassed": 4,
+  "jsErrors": [],
+  "offlineCropAndOriginal": true,
+  "sourceContentPreserved": true,
+  "originalMediaChecksumsVerified": 113
+}
