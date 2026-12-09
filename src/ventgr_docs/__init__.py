@@ -1,0 +1,1 @@
+"""Standalone VentGR documentation service."""

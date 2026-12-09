@@ -1,0 +1,2 @@
+FROM node:22-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+RUN npm install --prefix /tmp/dom --no-audit --no-fund --silent jsdom@26.1.0

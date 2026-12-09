@@ -1,0 +1,37 @@
+name: ventgr-docs
+
+services:
+  docs:
+    image: ventgr-docs:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${VENTGR_PORT:-18080}:8000"
+    environment:
+      VENTGR_CONTENT_DIR: /var/lib/ventgr/content
+      VENTGR_LOCAL_AUTHORING: "${VENTGR_LOCAL_AUTHORING:-true}"
+      VENTGR_AUTH_URL: "${VENTGR_AUTH_URL:-}"
+      VENTGR_EDIT_PERMISSION: "${VENTGR_EDIT_PERMISSION:-documentation.edit}"
+      VENTGR_PUBLIC_ORIGIN: "${VENTGR_PUBLIC_ORIGIN:-}"
+      VENTGR_BASE_PATH: "${VENTGR_BASE_PATH:-}"
+    volumes:
+      - ./content:/var/lib/ventgr/content
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 1.0
+    pids_limit: 64
+    restart: "no"
+    stop_grace_period: 10s
+    logging:
+      driver: local
+      options:
+        max-size: "5m"
+        max-file: "2"
+
