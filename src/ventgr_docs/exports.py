@@ -265,6 +265,12 @@ def export_docx(documentation):
     for name in ("Title", "Heading 1", "Heading 2", "Heading 3"):
         doc.styles[name].font.name = "Arial"
         doc.styles[name].font.color.rgb = RGBColor(0x10, 0x18, 0x28)
+    def add_review_text(value):
+        paragraph = doc.add_paragraph()
+        for i, part in enumerate(re.split(r"!!([^!]+)!!", value)):
+            run = paragraph.add_run(part)
+            if i % 2:
+                run.font.color.rgb = RGBColor(0xB9, 0x1C, 0x1C)
     def add_list(items, ordered):
         numbering = doc.part.numbering_part.element
         abstract_id = max([int(n.get(qn("w:abstractNumId"))) for n in numbering.findall(qn("w:abstractNum"))]+[-1])+1
@@ -289,7 +295,7 @@ def export_docx(documentation):
             if article.description:
                 doc.add_paragraph(article.description)
             for kind, value in blocks(article):
-                if kind=="text":doc.add_paragraph(value)
+                if kind=="text":add_review_text(value)
                 elif kind=="step":doc.add_heading(value, 3)
                 elif kind=="list":add_list(*value)
                 elif kind=="table":
@@ -346,7 +352,7 @@ def export_pdf(documentation, *, count_pages=False):
             styles[name].keepWithNext = True
             styles[name].fontName = "VentgrBold"
         styles.add(ParagraphStyle("Cell", parent=styles["Normal"], fontSize=8, leading=11))
-        escape = lambda value: html.escape(str(value)).replace("\n", "<br/>")
+        escape = lambda value: re.sub(r"!!([^!]+)!!", r'<font color="#b91c1c">\1</font>', html.escape(str(value)).replace("\n", "<br/>"))
         output = io.BytesIO()
         class PDF(BaseDocTemplate):
             def afterFlowable(self, flowable):

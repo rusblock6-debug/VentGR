@@ -9,7 +9,7 @@ function allSteps(body){return [...array(body.steps).flatMap(s=>[s,...allSteps(s
 function mediaHtml(body,inStep=false){const images=array(body.images),still=body.images_export_only?[]:images.filter(i=>!i.src.endsWith('.gif')),demos=[...images.filter(i=>i.src.endsWith('.gif')),...array(body.videos)];return renderShotGrid(still,inStep)+renderDemos(demos);}
 function tableHtml(table){return '<div class="doc-table-scroll"'+(table.id?' id="'+table.id+'"':'')+'><table class="doc-table"><thead><tr>'+table.columns.map(c=>'<th scope="col">'+escapeHtml(c)+'</th>').join('')+'</tr></thead><tbody>'+table.rows.map(row=>'<tr>'+row.map(c=>'<td>'+escapeHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';}
 function readerText(text,enhanced=false,introduction=false){
- const escaped=escapeHtml(text);
+ const escaped=escapeHtml(text).replace(/!!([^!]+)!!/g,'<span class="review-correction" style="color:#b91c1c">$1</span>');
  if(!enhanced)return escaped;
  const inline=value=>value.replace(/«[^»]+»/g,m=>'<strong>'+m+'</strong>').replace(/\bCtrl\+F\b/g,m=>'<kbd>'+m+'</kbd>');
  const lines=escaped.split('\n');

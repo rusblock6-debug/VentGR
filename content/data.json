@@ -464,7 +464,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-create.mp4",
+              "src": "media/general-20261210-create.mp4",
               "caption": "Создание проекта",
               "tab": "Создание",
               "poster": ""
@@ -757,7 +757,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-delete.mp4",
+              "src": "media/general-20261210-delete.mp4",
               "caption": "Удаление и восстановление проекта",
               "tab": "",
               "poster": ""
@@ -1017,7 +1017,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-drafts.mp4",
+              "src": "media/general-20261210-drafts.mp4",
               "caption": "Черновик, повторное открытие и сохранение",
               "tab": "",
               "poster": ""
@@ -1552,7 +1552,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-report-documents.mp4",
+              "src": "media/general-20261210-report-documents.mp4",
               "caption": "Отчёт импорта и документы проекта",
               "tab": "",
               "poster": ""
@@ -3097,7 +3097,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-catalog.mp4",
+              "src": "media/general-20261210-catalog.mp4",
               "caption": "Выбор каталога и поиск записи",
               "tab": "",
               "poster": ""
@@ -3351,7 +3351,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-report-documents.mp4",
+              "src": "media/general-20261210-report-documents.mp4",
               "caption": "Просмотр документов проекта и скачивание архива",
               "tab": "",
               "poster": ""
@@ -3625,7 +3625,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-print.mp4",
+              "src": "media/general-20261210-print.mp4",
               "caption": "Размещение схемы на листе и сохранение PDF",
               "tab": "",
               "poster": ""
@@ -3727,7 +3727,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-png.mp4",
+              "src": "media/general-20261210-png.mp4",
               "caption": "Настройка вида и выгрузка PNG",
               "tab": "",
               "poster": ""
@@ -5058,7 +5058,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-levels.mp4",
+                "src": "media/model-20261210-levels.mp4",
                 "caption": "Горизонты",
                 "tab": "",
                 "poster": ""
@@ -5365,7 +5365,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-profile.mp4",
+                "src": "media/model-20261210-profile.mp4",
                 "caption": "Сечение ветви из справочника",
                 "tab": "",
                 "poster": ""
@@ -5502,7 +5502,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-branch.mp4",
+                "src": "media/model-20261210-branch.mp4",
                 "caption": "Построение ветви",
                 "tab": "",
                 "poster": ""
@@ -5703,7 +5703,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-chain.mp4",
+                "src": "media/model-20261210-chain.mp4",
                 "caption": "Последовательное построение ветвей",
                 "tab": "",
                 "poster": ""
@@ -6013,7 +6013,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-shaft.mp4",
+                "src": "media/model-20261210-shaft.mp4",
                 "caption": "Ствол между горизонтами",
                 "tab": "",
                 "poster": ""
@@ -6181,7 +6181,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-surface.mp4",
+                "src": "media/model-20261210-surface.mp4",
                 "caption": "Выход на поверхность",
                 "tab": "",
                 "poster": ""
@@ -6315,7 +6315,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-junction.mp4",
+                "src": "media/model-20261210-junction.mp4",
                 "caption": "Примыкание к существующей ветви",
                 "tab": "",
                 "poster": ""
@@ -6449,7 +6449,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-move.mp4",
+                "src": "media/model-20261210-move.mp4",
                 "caption": "Перемещение ветвей и узлов",
                 "tab": "",
                 "poster": ""
@@ -6583,7 +6583,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-nodes.mp4",
+                "src": "media/model-20261210-nodes.mp4",
                 "caption": "Координаты и внутренние узлы",
                 "tab": "",
                 "poster": ""
@@ -6743,7 +6743,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-split.mp4",
+                "src": "media/model-20261210-split.mp4",
                 "caption": "Деление ветви",
                 "tab": "",
                 "poster": ""
@@ -6871,7 +6871,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Для объединения нужны соприкасающиеся ветви одного участка с одинаковой площадью сечения и согласованным направлением. В общем узле не должно быть третьей ветви.",
+              "text": "Для объединения нужны соприкасающиеся ветви одного участка с одинаковой площадью сечения и согласованным направлением. В общем узле не должно быть третьей ветви, а на объединяемых ветвях не должно быть вентиляторов.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -6887,7 +6887,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-merge.mp4",
+                "src": "media/model-20261210-merge.mp4",
                 "caption": "Объединение ветвей",
                 "tab": "",
                 "poster": ""
@@ -7021,7 +7021,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-connect.mp4",
+                "src": "media/model-20261210-connect.mp4",
                 "caption": "Соединение и отсоединение ветвей",
                 "tab": "",
                 "poster": ""
@@ -7161,7 +7161,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-reverse.mp4",
+                "src": "media/model-20261210-reverse.mp4",
                 "caption": "Направление ветви",
                 "tab": "",
                 "poster": ""
@@ -7455,7 +7455,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-measure.mp4",
+                "src": "media/model-20261210-measure.mp4",
                 "caption": "Измерение расстояния",
                 "tab": "",
                 "poster": ""
@@ -7729,7 +7729,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-ventilation.mp4",
+                "src": "media/model-20261210-ventilation.mp4",
                 "caption": "Вентиляционные параметры ветви",
                 "tab": "",
                 "poster": ""
@@ -7831,7 +7831,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-consumers.mp4",
+                "src": "media/model-20261210-consumers.mp4",
                 "caption": "Потребители воздуха",
                 "tab": "",
                 "poster": ""
@@ -7933,7 +7933,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-deadend.mp4",
+                "src": "media/model-20261210-deadend.mp4",
                 "caption": "Тупиковая выработка и труба ВМП",
                 "tab": "",
                 "poster": ""
@@ -8209,7 +8209,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-obstruction.mp4",
+                "src": "media/model-20261210-obstruction.mp4",
                 "caption": "Вентиляционное сооружение",
                 "tab": "",
                 "poster": ""
@@ -8337,7 +8337,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-sensor.mp4",
+                "src": "media/model-20261210-sensor.mp4",
                 "caption": "Замерная станция",
                 "tab": "",
                 "poster": ""
@@ -8627,7 +8627,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-objects.mp4",
+                "src": "media/model-20261210-objects.mp4",
                 "caption": "Условные обозначения оборудования",
                 "tab": "",
                 "poster": ""
@@ -8761,7 +8761,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-annotation.mp4",
+                "src": "media/model-20261210-annotation.mp4",
                 "caption": "Надписи на схеме",
                 "tab": "",
                 "poster": ""
@@ -8921,7 +8921,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-supplies.mp4",
+                "src": "media/model-20261210-supplies.mp4",
                 "caption": "Водоснабжение и электроснабжение",
                 "tab": "",
                 "poster": ""
@@ -9029,7 +9029,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-diagnostics.mp4",
+                "src": "media/model-20261210-diagnostics.mp4",
                 "caption": "Проверка построенной схемы",
                 "tab": "",
                 "poster": ""
@@ -9193,7 +9193,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-ready.mp4",
+                "src": "media/model-20261210-ready.mp4",
                 "caption": "Сохранение схемы перед расчётом",
                 "tab": "",
                 "poster": ""
@@ -9370,7 +9370,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-solve.mp4",
+                "src": "media/results-20261210-solve.mp4",
                 "caption": "Запуск расчёта и проверка сходимости",
                 "tab": "",
                 "poster": ""
@@ -9533,7 +9533,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-branch.mp4",
+                "src": "media/results-20261210-branch.mp4",
                 "caption": "Просмотр результата по ветви и станции",
                 "tab": "",
                 "poster": ""
@@ -9654,7 +9654,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-table.mp4",
+                "src": "media/results-20261210-table.mp4",
                 "caption": "Просмотр результатов и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -9817,7 +9817,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-parameters.mp4",
+                "src": "media/results-20261210-parameters.mp4",
                 "caption": "Параметры отображения результатов",
                 "tab": "",
                 "poster": ""
@@ -10123,7 +10123,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-charts.mp4",
+                "src": "media/results-20261210-charts.mp4",
                 "caption": "Графики рабочей точки и сходимости",
                 "tab": "",
                 "poster": ""
@@ -10286,7 +10286,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-sensors.mp4",
+                "src": "media/results-20261210-sensors.mp4",
                 "caption": "Показания станций и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -10592,7 +10592,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-diagnostics.mp4",
+                "src": "media/results-20261210-diagnostics.mp4",
                 "caption": "Разделы диагностики модели",
                 "tab": "",
                 "poster": ""
@@ -10755,7 +10755,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-reliability.mp4",
+                "src": "media/results-20261210-reliability.mp4",
                 "caption": "Оценка надёжности проветривания",
                 "tab": "",
                 "poster": ""
@@ -10943,7 +10943,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-optimization.mp4",
+                "src": "media/results-20261210-optimization.mp4",
                 "caption": "Подбор регулирующих окон и проверка сходимости",
                 "tab": "",
                 "poster": ""
@@ -11291,7 +11291,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-journal.mp4",
+                "src": "media/results-20261210-journal.mp4",
                 "caption": "Создание съёмки и ручной ввод замера",
                 "tab": "",
                 "poster": ""
@@ -11454,7 +11454,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-journal.mp4",
+                "src": "media/results-20261210-journal.mp4",
                 "caption": "Создание съёмки и ручной ввод замера",
                 "tab": "",
                 "poster": ""
@@ -11469,7 +11469,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-survey-csv.mp4",
+                "src": "media/results-20261210-survey-csv.mp4",
                 "caption": "Импорт замеров из CSV и проверка записей",
                 "tab": "",
                 "poster": ""
@@ -11707,7 +11707,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-comparison.mp4",
+                "src": "media/results-20261210-comparison.mp4",
                 "caption": "Сверка расчёта с замерами",
                 "tab": "",
                 "poster": ""
@@ -11870,7 +11870,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-survey-sensors.mp4",
+                "src": "media/results-20261210-survey-sensors.mp4",
                 "caption": "Перенос замеров и проверка фактического расхода",
                 "tab": "",
                 "poster": ""
@@ -12228,7 +12228,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-reset.mp4",
+                "src": "media/results-20261210-reset.mp4",
                 "caption": "Сброс калибровки и повторный расчёт",
                 "tab": "",
                 "poster": ""
@@ -12615,7 +12615,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-connect.mp4",
+                "src": "media/model-20261210-connect.mp4",
                 "caption": "Соединение и отсоединение ветвей",
                 "tab": "",
                 "poster": ""
@@ -12757,7 +12757,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-diagnostics.mp4",
+                "src": "media/model-20261210-diagnostics.mp4",
                 "caption": "Проверка построенной схемы",
                 "tab": "",
                 "poster": ""
@@ -12899,7 +12899,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-merge.mp4",
+                "src": "media/model-20261210-merge.mp4",
                 "caption": "Объединение ветвей",
                 "tab": "",
                 "poster": ""
@@ -13183,7 +13183,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-diagnostics.mp4",
+                "src": "media/model-20261210-diagnostics.mp4",
                 "caption": "Проверка построенной схемы",
                 "tab": "",
                 "poster": ""
@@ -13758,7 +13758,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-deadend.mp4",
+                "src": "media/model-20261210-deadend.mp4",
                 "caption": "Тупиковая выработка и труба ВМП",
                 "tab": "",
                 "poster": ""
@@ -13900,7 +13900,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-obstruction.mp4",
+                "src": "media/model-20261210-obstruction.mp4",
                 "caption": "Вентиляционное сооружение",
                 "tab": "",
                 "poster": ""
@@ -14042,7 +14042,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-consumers.mp4",
+                "src": "media/model-20261210-consumers.mp4",
                 "caption": "Потребители воздуха",
                 "tab": "",
                 "poster": ""
@@ -14185,7 +14185,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-solve.mp4",
+                "src": "media/results-20261210-solve.mp4",
                 "caption": "Запуск расчёта и проверка сходимости",
                 "tab": "",
                 "poster": ""
@@ -14339,7 +14339,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-table.mp4",
+                "src": "media/results-20261210-table.mp4",
                 "caption": "Просмотр результатов и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -14493,7 +14493,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-branch.mp4",
+                "src": "media/results-20261210-branch.mp4",
                 "caption": "Просмотр результата по ветви и станции",
                 "tab": "",
                 "poster": ""
@@ -14647,7 +14647,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-reliability.mp4",
+                "src": "media/results-20261210-reliability.mp4",
                 "caption": "Оценка надёжности проветривания",
                 "tab": "",
                 "poster": ""
@@ -15128,7 +15128,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-comparison.mp4",
+                "src": "media/results-20261210-comparison.mp4",
                 "caption": "Сверка расчёта с замерами",
                 "tab": "",
                 "poster": ""
@@ -15282,7 +15282,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-survey-csv.mp4",
+                "src": "media/results-20261210-survey-csv.mp4",
                 "caption": "Импорт замеров из CSV и проверка записей",
                 "tab": "",
                 "poster": ""
@@ -15435,7 +15435,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-survey-sensors.mp4",
+                "src": "media/results-20261210-survey-sensors.mp4",
                 "caption": "Перенос замеров и проверка фактического расхода",
                 "tab": "",
                 "poster": ""
@@ -15589,7 +15589,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261209-journal.mp4",
+                "src": "media/results-20261210-journal.mp4",
                 "caption": "Создание съёмки и ручной ввод замера",
                 "tab": "",
                 "poster": ""
