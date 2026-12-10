@@ -1,0 +1,137 @@
+[
+  {
+    "key": "gvu",
+    "file": "media/tasks-20261210-gvu.mp4",
+    "duration": 12.23,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 609153,
+    "trimmedEnd": false
+  },
+  {
+    "key": "vmp",
+    "file": "media/tasks-20261210-vmp.mp4",
+    "duration": 20.27,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 833075,
+    "trimmedEnd": false
+  },
+  {
+    "key": "vmp-distributed",
+    "file": "media/tasks-20261210-vmp-distributed.mp4",
+    "duration": 20.9,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 838534,
+    "trimmedEnd": true
+  },
+  {
+    "key": "scenario-create",
+    "file": "media/tasks-20261210-scenario-create.mp4",
+    "duration": 12.8,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 459998,
+    "trimmedEnd": true
+  },
+  {
+    "key": "scenario-manage",
+    "file": "media/tasks-20261210-scenario-manage.mp4",
+    "duration": 7.0,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 194627,
+    "trimmedEnd": true
+  },
+  {
+    "key": "door",
+    "file": "media/tasks-20261210-door.mp4",
+    "duration": 6.8,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 210190,
+    "trimmedEnd": true
+  },
+  {
+    "key": "fire",
+    "file": "media/tasks-20261210-fire.mp4",
+    "duration": 9.73,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 350320,
+    "trimmedEnd": false
+  },
+  {
+    "key": "diesel",
+    "file": "media/tasks-20261210-diesel.mp4",
+    "duration": 10.4,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 362695,
+    "trimmedEnd": false
+  },
+  {
+    "key": "stop",
+    "file": "media/tasks-20261210-stop.mp4",
+    "duration": 5.0,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 156820,
+    "trimmedEnd": true
+  },
+  {
+    "key": "mine-reverse",
+    "file": "media/tasks-20261210-mine-reverse.mp4",
+    "duration": 4.9,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 163052,
+    "trimmedEnd": true
+  },
+  {
+    "key": "blast",
+    "file": "media/tasks-20261210-blast.mp4",
+    "duration": 10.13,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 400166,
+    "trimmedEnd": false
+  },
+  {
+    "key": "gas",
+    "file": "media/tasks-20261210-gas.mp4",
+    "duration": 10.23,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 383743,
+    "trimmedEnd": false
+  },
+  {
+    "key": "reversal",
+    "file": "media/tasks-20261210-reversal.mp4",
+    "duration": 8.8,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 509899,
+    "trimmedEnd": true
+  },
+  {
+    "key": "degassing",
+    "file": "media/tasks-20261210-degassing.mp4",
+    "duration": 9.97,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 673889,
+    "trimmedEnd": false
+  },
+  {
+    "key": "scenario-results",
+    "file": "media/tasks-20261210-scenario-results.mp4",
+    "duration": 12.93,
+    "width": 1920,
+    "height": 1064,
+    "bytes": 455568,
+    "trimmedEnd": true
+  }
+]

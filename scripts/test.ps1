@@ -29,3 +29,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Проверки тематического о
 
 Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/src:/app/src:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-tests:local', 'python', '-B', '/tests/test_image_preview.py')
 if ($LASTEXITCODE -ne 0) { throw 'Проверки фрагментов изображений не пройдены.' }
+
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/editor-entry.test.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки скрытого входа не пройдены.' }
+
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/editor-workspace.test.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки редактора шагов не пройдены.' }

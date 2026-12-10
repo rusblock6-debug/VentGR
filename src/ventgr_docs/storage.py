@@ -13,6 +13,7 @@ from .schema import Documentation
 
 ROOT = Path(os.environ.get("VENTGR_CONTENT_DIR", "/var/lib/ventgr/content"))
 MAX_CONTENT = 2 * 1024 * 1024
+KEEP_HISTORY = os.environ.get("VENTGR_KEEP_HISTORY", "false").lower() == "true"
 
 def revision(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -114,21 +115,26 @@ def save(data, expected):
         old = target.read_bytes()
         if not expected or expected.strip('"') != revision(old):
             raise HTTPException(409, "Материалы изменились. Загрузите текущую версию перед сохранением")
-        history = ROOT / ".history"
-        history.mkdir(mode=0o700, exist_ok=True)
-        backup = history / (revision(old) + ".json")
-        if not backup.exists():
-            atomic(backup, old)
+        if KEEP_HISTORY:
+            history = ROOT / ".history"
+            history.mkdir(mode=0o700, exist_ok=True)
+            backup = history / (revision(old) + ".json")
+            if not backup.exists():
+                atomic(backup, old)
         atomic(target, raw)
     return revision(raw)
 
 def history():
+    if not KEEP_HISTORY:
+        return []
     directory = ROOT / ".history"
     if not directory.exists():
         return []
     return [{"revision": p.stem, "modified": p.stat().st_mtime, "bytes": p.stat().st_size} for p in sorted(directory.glob("*.json"), key=lambda p:p.stat().st_mtime, reverse=True)]
 
 def restore(key, expected):
+    if not KEEP_HISTORY:
+        raise HTTPException(404)
     if len(key) != 64 or any(c not in "0123456789abcdef" for c in key):
         raise HTTPException(404)
     path = ROOT / ".history" / (key + ".json")

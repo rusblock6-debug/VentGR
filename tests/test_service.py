@@ -1,6 +1,7 @@
 """Integration checks run on temporary content, never on the working Docker volume."""
 import copy, io, json, os, shutil, tempfile, threading, time, unittest, zipfile
 from pathlib import Path
+from unittest.mock import patch
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sandbox = tempfile.TemporaryDirectory()
@@ -68,6 +69,37 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(sum(len(s.articles) for s in model.sections),14)
         self.assertEqual(sum(len(a.steps) for s in model.sections for a in s.articles),18)
         self.assertEqual(model.introduction,[])
+    def test_page_counts_do_not_block_downloads(self):
+        started,release=threading.Event(),threading.Event()
+        def count(documentation,*,count_pages=False):
+            self.assertTrue(count_pages)
+            started.set()
+            self.assertTrue(release.wait(10))
+            return 1
+        results=[]
+        with patch.object(exports,'export_pdf',side_effect=count):
+            worker=threading.Thread(target=lambda:results.append(self.get('/api/export/pages')))
+            worker.start()
+            try:
+                self.assertTrue(started.wait(5))
+                for format in ('word','html'):
+                    response=self.get('/api/export/'+format)
+                    self.assertEqual(response.status_code,200,response.text[:200] if not response.is_success else '')
+                    self.assertIn('attachment',response.headers['content-disposition'])
+            finally:
+                release.set();worker.join(10)
+        self.assertFalse(worker.is_alive())
+        self.assertEqual(results[0].status_code,200)
+    def test_large_html_is_streamed_with_all_media(self):
+        path=storage.ROOT/'media'/'large.mp4'
+        with path.open('wb') as file:file.truncate(49*1024*1024)
+        model=storage.validate(self.data,files=True)
+        from ventgr_docs.schema import Video
+        model.sections[0].articles[0].videos.append(Video(src='media/large.mp4',caption='Large recording'))
+        from ventgr_docs.main import WEB_ROOT
+        sizes=[len(chunk) for chunk in exports.export_html_chunks(model,WEB_ROOT)]
+        self.assertGreater(sum(sizes),49*1024*1024*4//3)
+        self.assertLess(max(sizes),4*1024*1024)
     def test_same_visible_set_json_files_export(self):
         response=self.get('/data.json');self.assertEqual(response.status_code,200)
         raw=response.text
@@ -141,6 +173,7 @@ class DocumentationTests(unittest.TestCase):
         for data in tests:
             result=self.client.post('/api/editor/validate',headers=self.headers,json=data)
             self.assertEqual(result.status_code,422,result.text)
+    @patch("ventgr_docs.storage.KEEP_HISTORY", True)
     def test_atomic_conflict_and_restore(self):
         first=self.get('/api/editor',self.key).json();self.data['version']='changed'
         saved=self.client.put('/api/editor',headers={**self.headers,'If-Match':first['revision']},json=self.data)
@@ -151,6 +184,21 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(restored.status_code,200,restored.text)
         self.assertEqual(self.get('/api/editor',self.key).json()['data']['version'],self.example['version'])
         self.assertEqual(len(self.get('/api/history',self.key).json()),2)
+    @patch("ventgr_docs.storage.KEEP_HISTORY", False)
+    def test_save_without_local_history(self):
+        first=self.get('/api/editor',self.key).json()
+        self.data['version']='without-local-history'
+        saved=self.client.put('/api/editor',headers={**self.headers,'If-Match':first['revision']},json=self.data)
+        self.assertEqual(saved.status_code,200,saved.text)
+        self.assertEqual(self.get('/api/editor',self.key).json()['data']['version'],self.data['version'])
+        self.assertFalse((storage.ROOT/'.history').exists())
+        self.assertEqual(self.get('/api/history',self.key).json(),[])
+        directory=storage.ROOT/'.history';directory.mkdir()
+        (directory/(first['revision']+'.json')).write_text(json.dumps(self.example))
+        self.assertEqual(self.get('/api/history',self.key).json(),[])
+        response=self.client.post('/api/history/'+first['revision'],headers={**self.headers,'If-Match':saved.json()['revision']})
+        self.assertEqual(response.status_code,404)
+        self.assertEqual(self.get('/api/editor',self.key).json()['data']['version'],self.data['version'])
     def test_concurrent_writers_only_one_wins(self):
         from concurrent.futures import ThreadPoolExecutor
         _,revision=storage.load()

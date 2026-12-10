@@ -30,11 +30,11 @@ def field(st,l,v):
 def finish(st):st.move((1150,150));st.pause(1.5)
 def gvu(st):
  p=st.page;click(st,p.get_by_test_id('results-other'));click(st,p.get_by_role('menuitem',name='Подбор ГВУ',exact=True));d=bc.dlg(p,'Подбор ГВУ');pic(st,'input')
- click(st,btn(d,'Подобрать'));p.get_by_test_id('gvu-assign').wait_for();pic(st,'result');click(st,p.get_by_test_id('gvu-assign'));p.get_by_test_id('gvu-wizard').wait_for(state='hidden');pic(st,'assigned');finish(st)
+ click(st,btn(d,'Подобрать'));p.get_by_test_id('gvu-assign').wait_for();pic(st,'result');click(st,p.get_by_test_id('gvu-assign'));p.get_by_test_id('gvu-wizard').wait_for(state='hidden');bc.find_tree(p,'Ствол Южный, гор. -680 – поверхность');p.get_by_text('Общие',exact=True).last.click();bc.open_block(p,'Компоненты');pic(st,'assigned');finish(st)
 def vmp(st,distributed=False):
  p=st.page;click(st,p.get_by_test_id('results-other'));click(st,p.get_by_role('menuitem',name='Каскад/рассредоточение ВМП',exact=True));d=bc.dlg(p,'Каскад/рассредоточение ВМП');field(st,d.locator('input').first,'23.32');pic(st,'input');click(st,btn(d,'Далее'));field(st,d.locator('input').first,'1')
  if distributed:click(st,p.get_by_text('Рассредоточение вдоль трубопровода',exact=True))
- pic(st,'pipe');click(st,btn(d,'Рассчитать'));p.get_by_test_id('vmp-apply').wait_for();pic(st,'result');click(st,p.get_by_test_id('vmp-apply'));p.get_by_test_id('vmp-wizard').wait_for(state='hidden');pic(st,'applied');finish(st)
+ click(st,d.get_by_text('авто — наименьший подходящий',exact=True));click(st,p.get_by_role('option',name='ВМЭ-2-10А · 20° · 1480 об/мин',exact=True));pic(st,'pipe');click(st,btn(d,'Рассчитать'));p.get_by_test_id('vmp-apply').wait_for();pic(st,'result');click(st,p.get_by_test_id('vmp-apply'));p.get_by_test_id('vmp-wizard').wait_for(state='hidden');bc.find_tree(p,'Орт №2 гор. -740 (Забой 740-2)');p.get_by_text('Общие',exact=True).last.click();bc.open_block(p,'Тупик и ВМП');pic(st,'applied');finish(st)
 def create(st):
  menu(st,'Создать');pic(st,'created');menu(st,'Переименовать');d=bc.dlg(st.page,'Переименовать сценарий');field(st,d.locator('input').first,'Проверка проветривания');pic(st,'name');click(st,btn(d,'Применить'));pic(st,'renamed');finish(st)
 def manage(st):
@@ -44,12 +44,22 @@ def effect(st,kind,point,label=None,value=None):
  if label:field(st,bc.field_under(p,label),value)
  pic(st,'effect');p.keyboard.press('F9');st.pause(.8);pic(st,'result');finish(st)
 def preset(st,name):
- menu(st,name);pic(st,'effect');st.page.keyboard.press('F9');st.pause(.8);pic(st,'result');finish(st)
+ menu(st,name)
+ if name in ['Загазирование','ВВ в забое']:
+  click(st,st.page.get_by_test_id('scenario-effect-0'))
+  field(st,bc.field_under(st.page,'ВВ, кг' if name=='ВВ в забое' else 'I газовыделения, м³/мин'),'12' if name=='ВВ в забое' else '1.2')
+ pic(st,'effect');st.page.keyboard.press('F9');st.pause(.8);pic(st,'result');finish(st)
 def reverse(st):
  p=st.page;click(st,btn(p,'Проверка реверса'));d=bc.dlg(p,'Проверка реверса');field(st,p.get_by_test_id('rev-fraction').locator('input') if p.get_by_test_id('rev-fraction').locator('input').count() else p.get_by_test_id('rev-fraction'),'0.8');pic(st,'input');click(st,p.get_by_test_id('rev-run'));p.get_by_test_id('rev-make-scenario').wait_for(state='visible');p.wait_for_function("!document.querySelector('[data-testid=rev-make-scenario]').disabled");pic(st,'result');click(st,p.get_by_test_id('rev-make-scenario'));pic(st,'scenario');finish(st)
 def degas(st):
  p=st.page;click(st,btn(p,'Разгазирование'));d=bc.dlg(p,'Разгазирование');field(st,d.locator('input').nth(1),'23.32');pic(st,'input');click(st,btn(d,'Посчитать время'));p.wait_for_function("!document.querySelector('[data-testid=deg-make-effect]').disabled");pic(st,'result');click(st,p.get_by_test_id('deg-make-effect'));pic(st,'effect');finish(st)
+def scenario_results(st):
+ p=st.page
+ click(st,btn(p,'Очаг'));plan=bc.Plan(p);click(st,plan.scr(60,-1));p.keyboard.press('Escape');field(st,bc.field_under(p,'h_т, даПа (знаковое)'),'20');pic(st,'effect')
+ click(st,p.get_by_test_id('scenario-run-solve'));st.pause(.8);pic(st,'result')
+ click(st,p.get_by_test_id('scenario-view-group'));p.get_by_role('menuitem',name='К отчёту',exact=True).click();p.get_by_test_id('window-table').wait_for(timeout=5000);st.pause(.5);pic(st,'table');finish(st)
 scenes={
+ 'scenario-results':(scenario_results,dict(create=True)),
  'gvu':(gvu,dict(sc=False)),
  'vmp':(vmp,dict(sc=False)),
  'vmp-distributed':(lambda s:vmp(s,True),dict(sc=False)),

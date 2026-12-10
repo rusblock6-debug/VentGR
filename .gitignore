@@ -21,3 +21,6 @@ Thumbs.db
 
 # Локальный ключ автора и блокировка записи
 /content/.state/
+
+# История редакций хранится в GitLab
+/content/.history/

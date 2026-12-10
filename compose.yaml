@@ -10,6 +10,7 @@ services:
       - "127.0.0.1:${VENTGR_PORT:-18080}:8000"
     environment:
       VENTGR_CONTENT_DIR: /var/lib/ventgr/content
+      VENTGR_KEEP_HISTORY: "false"
       VENTGR_LOCAL_AUTHORING: "${VENTGR_LOCAL_AUTHORING:-true}"
       VENTGR_AUTH_URL: "${VENTGR_AUTH_URL:-}"
       VENTGR_EDIT_PERMISSION: "${VENTGR_EDIT_PERMISSION:-documentation.edit}"

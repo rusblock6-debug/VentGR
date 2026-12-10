@@ -1,0 +1,17 @@
+task-gvu OK
+task-vmp OK
+task-vmp-distributed OK
+task-scenario-create OK
+task-scenario-manage OK
+task-door OK
+task-fire OK
+task-diesel OK
+task-stop OK
+task-mine-reverse OK
+task-blast OK
+task-gas OK
+task-reversal OK
+task-degassing OK
+task-scenario-results OK
+{"articles":15,"steps":48,"searchable":15,"errors":[]}
+

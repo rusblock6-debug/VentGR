@@ -39,6 +39,30 @@ body { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 1
 .glass-card:hover { border-color: var(--color-neutral-100); box-shadow: none; transform: none; }
 .role-btn.active { color: var(--color-base-orange); background: var(--color-neutral-00); border-color: var(--color-neutral-100); font-weight: 700; }
 .role-btn:hover { background: var(--color-neutral-50); }
+.section-tabs {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: stretch;
+  gap: 1px;
+  padding: 0 14px;
+  background: transparent;
+}
+.section-tabs .role-btn {
+  display: flex;
+  align-items: center;
+  padding: 17px 14px;
+  border: 0;
+  border-top: 3px solid transparent;
+  border-radius: 0;
+}
+.section-tabs .role-btn:hover { color: var(--color-base-orange); }
+.section-tabs .role-btn.active {
+  background: var(--color-neutral-00);
+  color: var(--color-base-orange);
+  border-top-color: var(--color-base-orange);
+  font-weight: 500;
+}
 .nav-active, .nav-active.sidebar-link-child { background: var(--color-orange-25) !important; color: var(--color-text-primary) !important; }
 .doc-section-icon { color: var(--color-base-orange); background: var(--color-orange-25); border-color: var(--color-orange-50); }
 .search-dropdown { border-radius: var(--radius-s); box-shadow: 0 4px 16px rgb(16 24 40 / 12%); }

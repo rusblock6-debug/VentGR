@@ -1,0 +1,38 @@
+{
+  "revision": "49d4d6a68a927d4031218d3ab0d1e253b704936229c13410cb9bf6e24a861efd",
+  "sectionArticles": 15,
+  "sectionSteps": 48,
+  "newMedia": 82,
+  "currentMediaFiles": 374,
+  "mediaIndexEntries": 401,
+  "mediaMismatches": [],
+  "historyExists": false,
+  "otherSectionsUnchanged": [
+    "projects",
+    "model",
+    "results",
+    "faq"
+  ],
+  "counts": [
+    {
+      "id": "projects",
+      "articles": 35
+    },
+    {
+      "id": "model",
+      "articles": 31
+    },
+    {
+      "id": "results",
+      "articles": 20
+    },
+    {
+      "id": "calculation-tasks",
+      "articles": 15
+    },
+    {
+      "id": "faq",
+      "articles": 21
+    }
+  ]
+}

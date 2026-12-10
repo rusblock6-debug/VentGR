@@ -149,7 +149,7 @@ class Section(ContentModel):
     id: Identifier
     title: Text
     description: str = Field(default="", max_length=10000)
-    icon: Literal["folder", "model", "results", "settings", "book"] = "book"
+    icon: Literal["folder", "model", "results", "settings", "book", "file-text", "workflow", "gauge", "sigma", "messages-square"] = "book"
     articles: list[Article] = Field(default_factory=list, max_length=300)
     requires: Access = Field(default_factory=Access)
 

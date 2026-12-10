@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from . import access, exports, storage
 
@@ -268,7 +268,7 @@ def documents_zip(ids:str="", user=Depends(access.principal)):
     return Response(output.getvalue(), media_type="application/zip", headers={"Content-Disposition":"attachment; filename=documents.zip"})
 
 @pages.get("/api/export/pages")
-@exports.one_job
+@exports.page_count_job
 def export_page_counts(user=Depends(access.principal)):
     doc,_=readable(user)
     sections={}
@@ -289,7 +289,7 @@ def export(format:str, section:str="", articles:str="", user=Depends(access.prin
     elif format=="word":
         data, mime, ext = exports.export_docx(doc), "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "docx"
     elif format=="html":
-        data, mime, ext = exports.export_html(doc, WEB_ROOT), "text/html", "html"
+        return StreamingResponse(exports.export_html_chunks(doc, WEB_ROOT), media_type="text/html", headers={"Content-Disposition":"attachment; filename=ventgr.html; filename*=UTF-8''"+quote(doc.product+".html")})
     else:
         raise HTTPException(404)
     return Response(data, media_type=mime, headers={"Content-Disposition":"attachment; filename=ventgr."+ext+"; filename*=UTF-8''"+quote(doc.product+"."+ext)})

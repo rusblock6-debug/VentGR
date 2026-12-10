@@ -14,17 +14,24 @@ from . import storage
 
 _export_lock = threading.Lock()
 _job_lock = threading.RLock()
+_page_count_lock = threading.Lock()
 
-def one_job(function):
+def _one_job(function, lock):
     @wraps(function)
     def run(*args, **kwargs):
-        if not _job_lock.acquire(blocking=False):
+        if not lock.acquire(blocking=False):
             raise HTTPException(429, "Выполняется обработка другого файла. Повторите запрос")
         try:
             return function(*args, **kwargs)
         finally:
-            _job_lock.release()
+            lock.release()
     return run
+
+def one_job(function):
+    return _one_job(function, _job_lock)
+
+def page_count_job(function):
+    return _one_job(function, _page_count_lock)
 
 def selected(documentation, section="", articles=""):
     result = documentation.model_copy(deep=True)
@@ -206,11 +213,11 @@ def preview_file(path):
         raise HTTPException(415)
     return "".join(parts)
 
-def blocks(article, prefix=""):
+def blocks(article, prefix="", *, styled=False):
     def explicit(values):
         step_index=0
         for block in values:
-            if block.type in {"paragraph","warning","note"}:yield "text",block.text
+            if block.type in {"paragraph","warning","note"}:yield block.type if styled and block.type!="paragraph" else "text",block.text
             elif block.type=="list":yield "list",(block.items,block.ordered)
             elif block.step:
                 step_index+=1
@@ -219,12 +226,12 @@ def blocks(article, prefix=""):
     def step_blocks(step, number):
         yield "step",number+" "+step.title
         if step.text:yield "text",step.text
-        if step.blocks:yield from blocks(step,number)
+        if step.blocks:yield from blocks(step,number,styled=styled)
         else:
             if step.items:yield "list",(step.items,step.ordered)
             for i,child in enumerate(step.steps):yield from step_blocks(child,number+str(i+1)+".")
-            for warning in step.warnings:yield "text",warning
-            if step.note:yield "text",step.note
+            for warning in step.warnings:yield "warning" if styled else "text",warning
+            if step.note:yield "note" if styled else "text",step.note
             if step.table:yield "table",step.table
             for image in step.images:yield "image",image
             for video in step.videos:yield "video",video
@@ -234,8 +241,8 @@ def blocks(article, prefix=""):
     for text in getattr(article,"paragraphs",[]):yield "text",text
     if article.items:yield "list",(article.items,article.ordered)
     for i,step in enumerate(article.steps):yield from step_blocks(step,prefix+str(i+1)+".")
-    for warning in article.warnings:yield "text",warning
-    if article.note:yield "text",article.note
+    for warning in article.warnings:yield "warning" if styled else "text",warning
+    if article.note:yield "note" if styled else "text",article.note
     if article.table:yield "table",article.table
     for image in article.images:yield "image",image
     for video in article.videos:yield "video",video
@@ -253,24 +260,63 @@ def appendices(documentation):
         result.append(("Библиотека документов", [(d.title, [d.category]) for d in documentation.documents]))
     return result
 
+def inline_runs(value):
+    for index, part in enumerate(re.split(r"!!([^!]+)!!", value)):
+        for token in re.split(r"(«[^»]+»|\bCtrl\+F\b)", part):
+            if token:
+                yield token, token.startswith("«") or token == "Ctrl+F", bool(index % 2)
+
 def export_docx(documentation):
     from docx import Document
-    from docx.shared import Inches, Pt, RGBColor
+    from docx.shared import Inches, Pt, RGBColor, Mm
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
     from PIL import Image
     doc = Document()
+    page = doc.sections[0]
+    page.page_width, page.page_height = Mm(210), Mm(297)
+    page.top_margin, page.bottom_margin = Mm(21), Mm(19)
+    page.left_margin = page.right_margin = Mm(17)
     doc.styles["Normal"].font.name = "Arial"
-    doc.styles["Normal"].font.size = Pt(11)
-    for name in ("Title", "Heading 1", "Heading 2", "Heading 3"):
+    doc.styles["Normal"].font.size = Pt(10.5)
+    doc.styles["Normal"].font.color.rgb = RGBColor.from_string("4F525D")
+    doc.styles["Normal"].paragraph_format.line_spacing = 1.5
+    doc.styles["Normal"].paragraph_format.space_after = Pt(7)
+    doc.styles["Normal"].paragraph_format.widow_control = True
+    for name in ("Title", "Heading 1", "Heading 2", "Heading 3", "Heading 4", "Heading 5", "Heading 6"):
         doc.styles[name].font.name = "Arial"
         doc.styles[name].font.color.rgb = RGBColor(0x10, 0x18, 0x28)
+        doc.styles[name].font.bold = True
+        doc.styles[name].paragraph_format.keep_with_next = True
+        doc.styles[name].paragraph_format.keep_together = True
+    for name, size in (("Title",28),("Heading 1",20),("Heading 2",16),("Heading 3",12),("Heading 4",11),("Heading 5",11),("Heading 6",11)):
+        doc.styles[name].font.size = Pt(size)
+        doc.styles[name].paragraph_format.space_before = Pt(14)
+        doc.styles[name].paragraph_format.space_after = Pt(8)
+    doc.styles["Caption"].font.name = "Arial"
+    doc.styles["Caption"].font.size = Pt(9)
+    doc.styles["Caption"].font.italic = False
+    doc.styles["Caption"].font.color.rgb = RGBColor.from_string("4F525D")
+    doc.styles["Caption"].paragraph_format.keep_together = True
+    footer = page.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    footer.add_run("Стр. ")
+    field=OxmlElement("w:fldSimple");field.set(qn("w:instr"),"PAGE");footer._p.append(field)
+    for run in footer.runs:run.font.size=Pt(8)
+    def rule(paragraph):
+        borders=OxmlElement("w:pBdr");border=OxmlElement("w:bottom")
+        for key,value in (("val","single"),("sz","12"),("space","6"),("color","FF6F31")):border.set(qn("w:"+key),value)
+        borders.append(border);paragraph._p.get_or_add_pPr().append(borders)
+    def rich(paragraph, value):
+        for text, bold, red in inline_runs(value):
+            run=paragraph.add_run(text);run.bold=bold
+            if red:run.font.color.rgb=RGBColor.from_string("B91C1C")
     def add_review_text(value):
         paragraph = doc.add_paragraph()
-        for i, part in enumerate(re.split(r"!!([^!]+)!!", value)):
-            run = paragraph.add_run(part)
-            if i % 2:
-                run.font.color.rgb = RGBColor(0xB9, 0x1C, 0x1C)
+        rich(paragraph,value)
+        return paragraph
     def add_list(items, ordered):
         numbering = doc.part.numbering_part.element
         abstract_id = max([int(n.get(qn("w:abstractNumId"))) for n in numbering.findall(qn("w:abstractNum"))]+[-1])+1
@@ -281,38 +327,68 @@ def export_docx(documentation):
         abstract.append(lvl); numbering.append(abstract)
         num=numbering.add_num(abstract_id)
         for text in items:
-            p=doc.add_paragraph(text, "List Number" if ordered else "List Bullet")
+            p=doc.add_paragraph(style="List Number" if ordered else "List Bullet");rich(p,text)
             props=p._p.get_or_add_pPr().get_or_add_numPr()
             props.get_or_add_ilvl().val=0; props.get_or_add_numId().val=num.numId
-    doc.add_heading(documentation.title, 0)
-    doc.add_paragraph(documentation.product + " | " + documentation.version + " | " + str(documentation.updated))
+    compact=sum(len(s.articles) for s in documentation.sections)==1
+    if not compact:
+        title=doc.add_heading(documentation.title, 0);title.alignment=WD_ALIGN_PARAGRAPH.CENTER
+        title.paragraph_format.space_before=Pt(100)
+        meta=doc.add_paragraph(documentation.product + " | " + documentation.version + " | " + str(documentation.updated));meta.alignment=WD_ALIGN_PARAGRAPH.CENTER
     for text in documentation.introduction:
         doc.add_paragraph(text)
     for section in documentation.sections:
-        doc.add_heading(section.title, 1)
+        if not compact:
+            heading=doc.add_heading(section.title, 1);heading.paragraph_format.page_break_before=True;rule(heading)
         for article in section.articles:
-            doc.add_heading(article.title, 2)
+            heading=doc.add_heading(article.title, 1 if compact else 2);rule(heading)
             if article.description:
                 doc.add_paragraph(article.description)
-            for kind, value in blocks(article):
+            for kind, value in blocks(article,styled=True):
                 if kind=="text":add_review_text(value)
-                elif kind=="step":doc.add_heading(value, 3)
+                elif kind in {"warning","note"}:
+                    paragraph=add_review_text(value)
+                    paragraph.paragraph_format.keep_together=True
+                    paragraph.paragraph_format.left_indent=Pt(12)
+                    props=paragraph._p.get_or_add_pPr()
+                    shade=OxmlElement("w:shd");shade.set(qn("w:fill"),"F3F4F6");props.append(shade)
+                    borders=OxmlElement("w:pBdr");border=OxmlElement("w:left")
+                    for key,text in (("val","single"),("sz","16"),("space","8"),("color","FF6F31")):border.set(qn("w:"+key),text)
+                    borders.append(border);props.append(borders)
+                elif kind=="step":
+                    number=re.match(r"[\d.]+",value).group()
+                    doc.add_heading(value,min(6,2+number.count(".")))
                 elif kind=="list":add_list(*value)
                 elif kind=="table":
                     table=doc.add_table(rows=1, cols=len(value.columns)); table.style="Table Grid"
+                    table.alignment=WD_TABLE_ALIGNMENT.CENTER
+                    table.autofit=False
+                    widths=[(page.page_width-page.left_margin-page.right_margin)//len(value.columns)]*len(value.columns)
+                    for column,width in zip(table.columns,widths):column.width=width
                     for cell,text in zip(table.rows[0].cells,value.columns):cell.text=text
                     for row in value.rows:
                         for cell,text in zip(table.add_row().cells,row):cell.text=text
+                    repeat=OxmlElement("w:tblHeader");table.rows[0]._tr.get_or_add_trPr().append(repeat)
+                    for ri,row in enumerate(table.rows):
+                        for ci,cell in enumerate(row.cells):
+                            cell.width=widths[ci];cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP
+                            if ri==0:
+                                shade=OxmlElement("w:shd");shade.set(qn("w:fill"),"F3F4F6");cell._tc.get_or_add_tcPr().append(shade)
+                            for paragraph in cell.paragraphs:
+                                text=paragraph.text;paragraph.clear();rich(paragraph,text)
+                                paragraph.paragraph_format.space_after=Pt(4)
+                                for run in paragraph.runs:run.font.size=Pt(9);run.bold=run.bold or ri==0
                 elif kind=="image":
                     path=storage.safe_path(value.src)
                     with Image.open(path) as image:w,h=image.size
-                    factor=min(6/w,8/h)
+                    factor=min((page.page_width-page.left_margin-page.right_margin)/914400/w,7.3/h)
                     if path.suffix.lower()==".gif":
                         with Image.open(path) as image:
                             picture=io.BytesIO();image.convert("RGBA").save(picture,format="PNG");picture.seek(0)
                         doc.add_picture(picture,width=Inches(w*factor),height=Inches(h*factor))
                     else:doc.add_picture(str(path),width=Inches(w*factor),height=Inches(h*factor))
-                    doc.add_paragraph(value.caption,"Caption")
+                    picture=doc.paragraphs[-1];picture.alignment=WD_ALIGN_PARAGRAPH.CENTER;picture.paragraph_format.keep_with_next=True
+                    caption=doc.add_paragraph(value.caption,"Caption");caption.alignment=WD_ALIGN_PARAGRAPH.CENTER
                 elif kind=="video":doc.add_paragraph(value.caption+" ("+value.src+")")
     for title, entries in appendices(documentation):
         doc.add_heading(title,1)
@@ -329,7 +405,7 @@ def export_pdf(documentation, *, count_pages=False):
     from reportlab.lib.units import mm
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
-    from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate, Paragraph, Spacer, Table, TableStyle, Image, PageBreak
+    from reportlab.platypus import BaseDocTemplate, Frame, PageTemplate, Paragraph, Spacer, Table, TableStyle, Image, PageBreak, HRFlowable, KeepTogether
     from reportlab.platypus.tableofcontents import TableOfContents
     fonts = Path("/usr/share/fonts/truetype/liberation2")
     if not (fonts / "LiberationSans-Regular.ttf").is_file():
@@ -342,17 +418,37 @@ def export_pdf(documentation, *, count_pages=False):
         styles = getSampleStyleSheet()
         for style in styles.byName.values():
             style.fontName = "Ventgr"
-            style.fontSize = 10
-            style.leading = 14
+            style.fontSize = 10.5
+            style.leading = 15.75
+            style.textColor = colors.HexColor("#4f525d")
+            style.spaceAfter = 7
         for name in ("Title", "Heading1", "Heading2"):
             styles[name].fontName = "VentgrBold"
             styles[name].fontSize = {"Title":22, "Heading1":16, "Heading2":13}[name]
             styles[name].leading = styles[name].fontSize + 5
-        for name in ("Heading1", "Heading2", "Heading3"):
+        for name in ("Heading1", "Heading2", "Heading3", "Heading4", "Heading5", "Heading6"):
             styles[name].keepWithNext = True
             styles[name].fontName = "VentgrBold"
+            styles[name].textColor=colors.HexColor("#101828")
+        styles["Heading3"].fontSize=12
+        styles["Heading3"].leading=16.8
+        styles.add(ParagraphStyle("Caption",parent=styles["Normal"],fontSize=9,leading=12,alignment=1,spaceAfter=12))
+        styles.add(ParagraphStyle("Cover",parent=styles["Title"],fontSize=28,leading=34,alignment=1))
+        styles.add(ParagraphStyle("Metadata",parent=styles["Normal"],alignment=1))
         styles.add(ParagraphStyle("Cell", parent=styles["Normal"], fontSize=8, leading=11))
-        escape = lambda value: re.sub(r"!!([^!]+)!!", r'<font color="#b91c1c">\1</font>', html.escape(str(value)).replace("\n", "<br/>"))
+        styles.add(ParagraphStyle("Callout",parent=styles["Normal"],leftIndent=10,rightIndent=8))
+        def title_rule(thickness):
+            rule=HRFlowable(width="100%",thickness=thickness,color=colors.HexColor("#ff6f31"),spaceAfter=12)
+            rule.keepWithNext=True
+            return rule
+        def escape(value):
+            result=[]
+            for text,bold,red in inline_runs(str(value)):
+                text=html.escape(text).replace("\n","<br/>")
+                if bold:text="<b>"+text+"</b>"
+                if red:text='<font color="#b91c1c">'+text+'</font>'
+                result.append(text)
+            return "".join(result)
         output = io.BytesIO()
         class PDF(BaseDocTemplate):
             def afterFlowable(self, flowable):
@@ -362,32 +458,43 @@ def export_pdf(documentation, *, count_pages=False):
                     self.canv.addOutlineEntry(flowable.getPlainText(), key, level, False)
                     self.notify("TOCEntry", (level, flowable.getPlainText(), self.page, key))
         def page_number(canvas, doc):
+            canvas.setStrokeColor(colors.HexColor("#d0d5dd"))
+            canvas.line(doc.leftMargin,16*mm,A4[0]-doc.rightMargin,16*mm)
             canvas.setFont("Ventgr", 9)
-            canvas.drawRightString(A4[0] - 18*mm, 12*mm, str(doc.page))
-        doc = PDF(output, pagesize=A4, leftMargin=18*mm, rightMargin=18*mm, topMargin=18*mm, bottomMargin=20*mm, title=documentation.title, author=documentation.product)
-        doc.addPageTemplates(PageTemplate(id="normal", frames=[Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body")], onPage=page_number))
-        story = [Paragraph(escape(documentation.title), styles["Title"]), Spacer(1, 8*mm), Paragraph(escape(documentation.product+" | "+documentation.version+" | "+str(documentation.updated)), styles["Normal"])]
+            canvas.setFillColor(colors.HexColor("#717681"))
+            canvas.drawRightString(A4[0] - doc.rightMargin, 11*mm, "Стр. "+str(doc.page))
+        doc = PDF(output, pagesize=A4, leftMargin=48, rightMargin=48, topMargin=60, bottomMargin=54, title=documentation.title, author=documentation.product)
+        doc.addPageTemplates(PageTemplate(id="normal", frames=[Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body",leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0)], onPageEnd=page_number))
+        compact=False
+        story = [] if compact else [Spacer(1,150),Paragraph(escape(documentation.title), styles["Cover"]), Spacer(1, 8*mm), Paragraph(escape(documentation.product+" | "+documentation.version+" | "+str(documentation.updated)), styles["Metadata"])]
         for p in documentation.introduction:
             story += [Spacer(1, 3*mm), Paragraph(escape(p), styles["Normal"])]
-        story += [PageBreak(), Paragraph("Оглавление", styles["Heading1"])]
+        if not compact:story += [PageBreak(), Paragraph("Оглавление", styles["Heading1"])]
         toc = TableOfContents()
         toc.levelStyles = [ParagraphStyle("toc0", fontName="VentgrBold", fontSize=11, leading=16), ParagraphStyle("toc1", fontName="Ventgr", fontSize=10, leading=14, leftIndent=12)]
-        story += [toc, PageBreak()]
-        for section in documentation.sections:
+        if not compact:story += [toc, PageBreak()]
+        for section_index,section in enumerate(documentation.sections):
             title = Paragraph(escape(section.title), styles["Heading1"])
             title.bookmark = (0, section.id)
-            story.append(title)
+            if not compact:
+                if section_index:story.append(PageBreak())
+                story += [title,title_rule(2)]
             for article in section.articles:
-                title = Paragraph(escape(article.title), styles["Heading2"])
-                title.bookmark = (1, article.id)
-                story.append(title)
+                title = Paragraph(escape(article.title), styles["Heading1" if compact else "Heading2"])
+                title.bookmark = (0 if compact else 1, article.id)
+                story += [title,title_rule(1)]
                 if article.description:
                     story.append(Paragraph(escape(article.description), styles["Normal"]))
-                for kind, value in blocks(article):
+                for kind, value in blocks(article,styled=True):
                     if kind in {"text","step"}:
-                        story.append(Paragraph(escape(value), styles["Heading3" if kind=="step" else "Normal"]))
+                        level=min(6,2+re.match(r"[\d.]+",value).group().count(".")) if kind=="step" else 0
+                        story.append(Paragraph(escape(value), styles["Heading"+str(level) if level else "Normal"]))
                         if kind != "step":
                             story.append(Spacer(1,2*mm))
+                    elif kind in {"warning","note"}:
+                        callout=Table([[Paragraph(escape(value),styles["Callout"])]],colWidths=[doc.width],splitInRow=1)
+                        callout.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,-1),colors.HexColor("#f3f4f6")),("LINEBEFORE",(0,0),(0,-1),2,colors.HexColor("#ff6f31")),("TOPPADDING",(0,0),(-1,-1),8),("BOTTOMPADDING",(0,0),(-1,-1),8)]))
+                        story += [KeepTogether([callout]),Spacer(1,8)]
                     elif kind=="list":
                         items,ordered=value
                         for i,text in enumerate(items):
@@ -398,11 +505,21 @@ def export_pdf(documentation, *, count_pages=False):
                         table.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#f3f4f6")),("GRID",(0,0),(-1,-1),.4,colors.HexColor("#d0d5dd")),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6)]))
                         story += [Spacer(1,3*mm),table,Spacer(1,3*mm)]
                     elif kind=="image":
-                        obj=Image(str(storage.safe_path(value.src)), lazy=2)
-                        ratio=min(doc.width/obj.imageWidth,170*mm/obj.imageHeight,1)
+                        path=storage.safe_path(value.src)
+                        if path.suffix.lower()==".gif":
+                            from PIL import Image as PILImage
+                            with PILImage.open(path) as source:
+                                picture=io.BytesIO();source.convert("RGBA").save(picture,format="PNG");picture.seek(0)
+                            obj=Image(picture)
+                        else:obj=Image(str(path), lazy=2)
+                        caption=Paragraph(escape(value.caption),styles["Caption"])
+                        _,caption_height=caption.wrap(doc.width,doc.height)
+                        ratio=min(doc.width/obj.imageWidth,(doc.height-caption_height-30)/obj.imageHeight,1)
                         obj.drawWidth,obj.drawHeight=obj.imageWidth*ratio,obj.imageHeight*ratio
+                        obj.hAlign="CENTER"
                         obj.keepWithNext = True
-                        story += [obj,Paragraph(escape(value.caption),styles["Normal"]),Spacer(1,3*mm)]
+                        gap=Spacer(1,6);gap.keepWithNext=True
+                        story += [Spacer(1,4),obj,gap,caption]
                     elif kind=="video":story.append(Paragraph(escape(value.caption+" ("+value.src+")"),styles["Normal"]))
         for appendix_index,(heading,entries) in enumerate(appendices(documentation)):
             title=Paragraph(escape(heading),styles["Heading1"]);title.bookmark=(0,"appendix-"+str(appendix_index));story.append(title)
@@ -414,6 +531,9 @@ def export_pdf(documentation, *, count_pages=False):
         return doc.page if count_pages else output.getvalue()
 
 def export_html(documentation, web_root):
+    return b"".join(export_html_chunks(documentation, web_root))
+
+def export_html_chunks(documentation, web_root):
     for section in documentation.sections:
         if any(not a.offline_allowed for a in section.articles):
             raise HTTPException(403, "Автономная выдача выбранного материала запрещена")
@@ -421,15 +541,10 @@ def export_html(documentation, web_root):
         raise HTTPException(403, "Автономная выдача документа запрещена")
     data = documentation.model_dump(mode="json")
     assets = []
-    total = 0
     import mimetypes
     previews = {}
     for relative in storage.assets(documentation):
         path = storage.safe_path(relative)
-        size = path.stat().st_size
-        total += size
-        if total > 48*1024*1024:
-            raise HTTPException(413, "Комплект превышает предел одного HTML-файла")
         assets.append((relative, path, mimetypes.guess_type(path.name)[0] or "application/octet-stream"))
     for document in documentation.documents:
         if Path(document.src).suffix in {".csv", ".txt"}:
@@ -443,26 +558,26 @@ def export_html(documentation, web_root):
     source = re.sub(r'<script src="(assets/[^"]+)"></script>', script, source)
     before, marker, after = source.partition("<head>")
     if not marker:
-        return source.encode()
-    output = io.BytesIO()
+        return iter([source.encode()])
     def write_json(value):
         encoded = json.dumps(value, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-        output.write(encoded.encode())
-    output.write(before.encode())
-    output.write(b'<head><script>window.__VENTGR_OFFLINE__={"data":')
-    write_json(data)
-    output.write(b',"media":{')
-    for index, (relative, path, mime) in enumerate(assets):
-        if index:
-            output.write(b',')
-        write_json(relative)
-        output.write(b':"data:' + mime.encode() + b';base64,')
-        with path.open("rb") as asset:
-            while chunk := asset.read(48 * 1024):
-                output.write(base64.b64encode(chunk))
-        output.write(b'"')
-    output.write(b'},"previews":')
-    write_json(previews)
-    output.write(b'};</script>')
-    output.write(after.encode())
-    return output.getvalue()
+        return encoded.encode()
+    def chunks():
+        yield before.encode()
+        yield b'<head><script>window.__VENTGR_OFFLINE__={"data":'
+        yield write_json(data)
+        yield b',"media":{'
+        for index, (relative, path, mime) in enumerate(assets):
+            if index:
+                yield b','
+            yield write_json(relative)
+            yield b':"data:' + mime.encode() + b';base64,'
+            with path.open("rb") as asset:
+                while chunk := asset.read(48 * 1024):
+                    yield base64.b64encode(chunk)
+            yield b'"'
+        yield b'},"previews":'
+        yield write_json(previews)
+        yield b'};</script>'
+        yield after.encode()
+    return chunks()

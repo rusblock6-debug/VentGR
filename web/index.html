@@ -222,7 +222,7 @@
   <button id="sidebar-show-btn" class="fixed left-0 -translate-y-1/2 z-[160] p-2 bg-pgr-sidebar border border-pgr-border border-l-0 rounded-r-lg text-pgr-muted hover:text-pgr-link transition-all hidden" title="Показать навигацию" aria-label="Показать навигацию"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 17 5-5-5-5"/><path d="m6 17 5-5-5-5"/></svg></button>
   <main class="flex-1 flex flex-col overflow-hidden min-w-0 relative">
     <header class="reader-header h-16 bg-pgr-sidebar px-8 flex items-center justify-between shrink-0 relative z-[100] gap-4">
-      <nav id="section-tabs" class="section-tabs flex items-center gap-1.5 bg-pgr-dark p-1 rounded-lg" aria-label="Разделы документации"></nav>
+      <nav id="section-tabs" class="section-tabs" aria-label="Разделы документации"></nav>
       <div id="reader-tools" class="reader-tools"></div>
     </header>
     <div id="findbar" class="find-bar" hidden>
@@ -371,6 +371,11 @@
     const escapeHtml = function(value) { return String(value == null ? '' : value).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
     const normalize = function(value) { return String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е'); };
     const iconPaths = {
+      'file-text':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+      workflow:'<rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+      gauge:'<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0Z"/>',
+      sigma:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+      'messages-square':'<path d="M16 3H5a2 2 0 0 0-2 2v16l4-4h9a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/><path d="M21 7v14l-4-4"/>',
       folder:'<path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
       model:'<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8M12 13v9"/>',
       results:'<path d="M4 20V4m0 16h16M8 16v-4m5 4V8m5 8V5"/>',
@@ -413,7 +418,7 @@
       const parts=hash.split('/');
       const section=appData.sections.find(function(s) { return s.id===parts[0]; });
       currentSection=section?section.id:'home';
-      byId('section-tabs').innerHTML=[{id:'home',title:'Главная'}].concat(appData.sections).map(function(s) { return '<a href="#'+s.id+'" class="role-btn px-4 py-1.5 rounded-md text-sm font-medium text-pgr-gray'+(s.id===currentSection?' active':'')+'"'+(s.id===currentSection?' aria-current="page"':'')+'>'+escapeHtml(s.title)+'</a>'; }).join('');
+      byId('section-tabs').innerHTML=[{id:'home',title:'Главная'}].concat(appData.sections).map(function(s) { return '<a href="#'+s.id+'" class="role-btn text-sm font-medium text-pgr-gray'+(s.id===currentSection?' active':'')+'"'+(s.id===currentSection?' aria-current="page"':'')+'>'+escapeHtml(s.title)+'</a>'; }).join('');
       byId('sidebar-nav').innerHTML=renderSidebar(section);
       byId('dynamic-content').innerHTML=section?sectionHeader(section.title,section.description,section.icon)+section.articles.map(renderArticle).join(''):renderHome();
       byId('content-view').scrollTop=0;
