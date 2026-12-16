@@ -118,7 +118,7 @@ def visible(documentation, user, variant=None):
     result = documentation.model_copy(deep=True)
     empty_sections = {s.id for s in result.sections if not s.articles}
     for section in result.sections:
-        section.articles = [a for a in section.articles if allowed(a.requires, user)]
+        section.articles = [a for a in section.articles if not a.hidden and allowed(a.requires, user)]
         group_ids = {a.navigation_group for a in section.articles}
         section.navigation_groups = [group for group in section.navigation_groups if group.id in group_ids]
         for article in section.articles:
@@ -127,7 +127,7 @@ def visible(documentation, user, variant=None):
                 for key in type(chosen).model_fields:
                     setattr(article, key, getattr(chosen, key))
             article.variants = {}
-    result.sections = [s for s in result.sections if (s.articles or s.id in empty_sections) and allowed(s.requires, user)]
+    result.sections = [s for s in result.sections if not s.hidden and (s.articles or s.id in empty_sections) and allowed(s.requires, user)]
     ids = {a.id for s in result.sections for a in s.articles}
     for section in result.sections:
         for article in section.articles:

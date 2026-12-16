@@ -15,6 +15,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Не удалось собрать прове�
 Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/reader.test.cjs')
 if ($LASTEXITCODE -ne 0) { throw 'Проверки интерфейса не пройдены.' }
 
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/keyboard.test.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки обозначений клавиш не пройдены.' }
+
 Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/migration.test.cjs')
 if ($LASTEXITCODE -ne 0) { throw 'Проверки восстановленного поведения не пройдены.' }
 

@@ -26,7 +26,7 @@ def menu(st,name):
     st.click(st.page.get_by_role('button',name=name,exact=True),after=1.3)
 def pic(st,name,loc=None,hover=False):
     p=st.page
-    if not hover:p.mouse.move(1100,14)
+    if not hover:st.move((1100,150))
     p.wait_for_timeout(350)
     frames=[loc.bounding_box()] if loc else []
     bc.mark(p,frames,[]);camera.screenshot(p,W/'raw'/f'v-{name}.png');bc.unmark(p)

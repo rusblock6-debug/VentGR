@@ -127,6 +127,7 @@ class Body(ContentModel):
     blocks: list[Block] = Field(default_factory=list, max_length=300)
 
 class Article(Body):
+    hidden: bool = False
     navigation_group: str = Field(default="", pattern=r"^(?:[a-z][a-z0-9-]{0,79})?$")
     id: Identifier
     title: Text
@@ -144,6 +145,7 @@ class NavigationGroup(ContentModel):
     title: Text
 
 class Section(ContentModel):
+    hidden: bool = False
     navigation_groups: list[NavigationGroup] = Field(default_factory=list, max_length=100)
     layout: Literal["continuous", "articles"] = "continuous"
     id: Identifier

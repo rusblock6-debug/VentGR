@@ -121,12 +121,12 @@ function editorAddContent(path,nested=false){
  return '<div class="editor-add-content">'+stepButton+blockButton+'</div>';
 }
 function editorSectionProperties(section,path){
- return field('Идентификатор',path+'/id')+field('Заголовок',path+'/title')+field('Описание',path+'/description','area')+field('Отображение раздела',path+'/layout','select',{values:[['continuous','Все статьи подряд'],['articles','Список инструкций и отдельные статьи']]})+
+ return field('Скрыть раздел для читателей',path+'/hidden','checkbox')+field('Идентификатор',path+'/id')+field('Заголовок',path+'/title')+field('Описание',path+'/description','area')+field('Отображение раздела',path+'/layout','select',{values:[['continuous','Все статьи подряд'],['articles','Список инструкций и отдельные статьи']]})+
  '<fieldset><legend>Темы навигации</legend>'+array(section.navigation_groups).map((g,i)=>'<div class="editor-row">'+field('Идентификатор',path+'/navigation_groups/'+i+'/id')+field('Название',path+'/navigation_groups/'+i+'/title')+controls(path+'/navigation_groups',i)+'</div>').join('')+'<button type="button" data-add="navigation-group" data-path="'+path+'/navigation_groups">Добавить тему</button></fieldset>'+
  field('Значок',path+'/icon','select',{values:['folder','model','results','settings','book','file-text','workflow','gauge','sigma','messages-square'].map(x=>[x,x])})+accessForm(path+'/requires');
 }
 function editorArticleProperties(section,article,path){
- return field('Заголовок',path+'/title')+field('Название в навигации',path+'/navigation_title')+
+ return field('Скрыть статью для читателей',path+'/hidden','checkbox')+field('Заголовок',path+'/title')+field('Название в навигации',path+'/navigation_title')+
  (section.navigation_groups?.length?field('Тема навигации',path+'/navigation_group','select',{values:[['','Без темы'],...section.navigation_groups.map(g=>[g.id,g.title])]}):'')+
  field('Описание',path+'/description','area')+'<details><summary>Ссылки и идентификаторы</summary>'+field('Постоянный идентификатор',path+'/id')+field('Ссылки на статьи (идентификаторы через запятую)',path+'/links','csv')+field('Справочники (идентификаторы)',path+'/reference_ids','csv')+'</details>'+
  field('Аудитории (идентификаторы через запятую)',path+'/audiences','csv')+field('Разрешить автономный HTML',path+'/offline_allowed','checkbox')+accessForm(path+'/requires');

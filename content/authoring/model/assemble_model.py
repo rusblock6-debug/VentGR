@@ -30,6 +30,9 @@ for a in ARTICLES:
    i['src']='media/'+PREFIX+REPLACE.get(name,name)+'.png'
  if a['id'] in CLIPS:
   clip=CLIPS[a['id']];a['videos']=[{'src':'media/'+PREFIX+clip+'.mp4','caption':a['title']}]
+ if a['id']=='model-shafts':
+  # 16.12.2026: исходный дубль не завершает создание ствола; не возвращать его в показ при сборке.
+  a['videos']=[]
  if a['id']=='model-profile':a['steps'][2]['images']=[{'src':'media/'+PREFIX+'profile-picked.png','caption':'Сечение после выбора записи справочника'}]
  if a['id']=='model-properties':a['steps'][1]['images']=[{'src':'media/'+PREFIX+'profile-video.png','caption':'Форма, размеры и коэффициент сопротивления трения'}]
  if a['id']=='model-fan':a['steps'][2]['images']=[{'src':'media/'+PREFIX+'fan-position.png','caption':'Положение и направление вентилятора'}]

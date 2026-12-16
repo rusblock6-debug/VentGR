@@ -69,6 +69,41 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(sum(len(s.articles) for s in model.sections),14)
         self.assertEqual(sum(len(a.steps) for s in model.sections for a in s.articles),18)
         self.assertEqual(model.introduction,[])
+    def test_hidden_articles_keep_source_and_filter_every_reader_surface(self):
+        article=self.data['sections'][0]['articles'][0]
+        article.update(hidden=True, title='HIDDEN_DRAFT_ARTICLE', paragraphs=['HIDDEN_DRAFT_BODY'])
+        article['images']=[{'src':'media/private.png','caption':'Hidden image'}]
+        article['steps']=[]
+        article['blocks']=[]
+        self.data['sections'][0]['articles'][1]['links']=[article['id']]
+        self.publish(self.data)
+        visible=self.get('/data.json').json()
+        self.assertNotIn(article['id'],[a['id'] for s in visible['sections'] for a in s['articles']])
+        self.assertNotIn(article['id'],[key for s in visible['sections'] for a in s['articles'] for key in a['links']])
+        self.assertEqual(self.get('/media/private.png').status_code,404)
+        for kind in ('html','word','pdf'):
+            response=self.get('/api/export/'+kind)
+            self.assertEqual(response.status_code,200)
+            if kind=='html':self.assertNotIn(b'HIDDEN_DRAFT_BODY',response.content)
+            if kind=='word':
+                with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+                    self.assertNotIn(b'HIDDEN_DRAFT_BODY',archive.read('word/document.xml'))
+            if kind=='pdf':self.assertNotIn('HIDDEN_DRAFT_BODY',''.join(p.extract_text() or '' for p in PdfReader(io.BytesIO(response.content)).pages))
+        source=self.get('/api/editor',self.key).json()['data']
+        self.assertTrue(source['sections'][0]['articles'][0]['hidden'])
+        self.assertEqual(source['sections'][0]['articles'][0]['paragraphs'],['HIDDEN_DRAFT_BODY'])
+        self.data['sections'][0]['articles'][0]['hidden']=False
+        self.publish(self.data)
+        self.assertIn(article['id'],[a['id'] for s in self.get('/data.json').json()['sections'] for a in s['articles']])
+        self.assertEqual(self.get('/media/private.png').status_code,200)
+    def test_hidden_section_is_reversible_and_empty_groups_disappear(self):
+        self.data['sections'][0]['hidden']=True
+        self.publish(self.data)
+        self.assertNotIn(self.data['sections'][0]['id'],[s['id'] for s in self.get('/data.json').json()['sections']])
+        self.assertTrue(self.get('/api/editor',self.key).json()['data']['sections'][0]['hidden'])
+        self.data['sections'][0]['hidden']=False
+        self.publish(self.data)
+        self.assertIn(self.data['sections'][0]['id'],[s['id'] for s in self.get('/data.json').json()['sections']])
     def test_page_counts_do_not_block_downloads(self):
         started,release=threading.Event(),threading.Event()
         def count(documentation,*,count_pages=False):

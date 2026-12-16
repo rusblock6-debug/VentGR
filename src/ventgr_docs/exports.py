@@ -9,6 +9,7 @@ import threading
 import zipfile
 from functools import wraps
 from pathlib import Path
+from urllib.parse import urlsplit
 from fastapi import HTTPException
 from . import storage
 
@@ -551,9 +552,9 @@ def export_html_chunks(documentation, web_root):
             previews[document.id] = preview_file(storage.safe_path(document.src))
     source = (web_root / "index.html").read_text()
     def stylesheet(match):
-        return "<style>"+(web_root / match[1]).read_text()+"</style>"
+        return "<style>"+(web_root / urlsplit(match[1]).path).read_text()+"</style>"
     def script(match):
-        return "<script>"+(web_root / match[1]).read_text().replace("</script", "<\\/script")+"</script>"
+        return "<script>"+(web_root / urlsplit(match[1]).path).read_text().replace("</script", "<\\/script")+"</script>"
     source = re.sub(r'<link rel="stylesheet" href="(assets/[^"]+)">', stylesheet, source)
     source = re.sub(r'<script src="(assets/[^"]+)"></script>', script, source)
     before, marker, after = source.partition("<head>")

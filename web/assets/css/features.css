@@ -25,7 +25,8 @@
 .reader-article-page .shot-cap{font-size:13px;line-height:1.5;padding:8px 12px;color:var(--doc-muted)}
 
 .reader-article-page>.reader-paragraph .prerequisite{display:block;margin-top:8px;font-weight:600;color:var(--doc-heading)}
-.reader-article-page kbd{font-family:Arial,sans-serif;font-size:14px;line-height:1.4;padding:2px 5px;border:1px solid var(--doc-border);border-radius:3px;background:var(--doc-panel-alt);color:var(--doc-heading);white-space:nowrap}
+.reader-article-page kbd,.reader-paragraph kbd,.reader-list kbd,.doc-table kbd,.reader-warning kbd,.reader-note kbd{font-family:Arial,sans-serif;font-size:.875em;line-height:1.4;padding:2px 5px;border:1px solid var(--doc-border);border-radius:3px;background:var(--doc-panel-alt);color:var(--doc-heading);white-space:nowrap}
+.key-combination{white-space:nowrap}
 .reader-article-page .shot-tile img.shot-preview{aspect-ratio:auto}
 .reader-article-page .reader-step .reader-step>h3{font-size:18px;line-height:1.4;margin:0 0 16px}
 @media(max-width:600px){.reader-article-page .shot-grid{grid-template-columns:minmax(0,1fr)}}
