@@ -12,24 +12,19 @@
 /* Standalone guide articles use the page layout rather than a section card. */
 
 .reader-article-page{max-width:720px;margin-bottom:24px}
-.reader-article-page>h1{font-size:32px;line-height:1.2;margin:0 0 24px}
+.reader-article-page>h1,.reader-article-page>.reference-title-row>h1{font-size:32px;line-height:1.2;margin:0 0 24px}
 .reader-article-summary{display:none}
 .reader-article-page>.reader-paragraph{font-size:14px;line-height:1.6;max-width:none;text-indent:0;padding:16px 20px;margin:0 0 32px;background:var(--doc-panel-alt);border-left:3px solid var(--doc-accent);border-radius:0 4px 4px 0}
 .reader-article-page>.reader-step{margin:36px 0 0}
-.reader-article-page .reader-step>h2{font-size:22px;line-height:1.3;font-weight:600;color:var(--doc-heading);padding:0 0 12px;border-bottom:1px solid var(--doc-border);margin:0 0 16px}
-.reader-article-page .reader-step>h2>span{color:var(--doc-accent);margin-right:6px}
+.reader-article-page .reader-step>h2,.reader-article-page .reader-step>.reference-title-row>h2{font-size:22px;line-height:1.3;font-weight:600;color:var(--doc-heading);padding:0 0 12px;border-bottom:1px solid var(--doc-border);margin:0 0 16px}
+.reader-article-page .reader-step>h2>span,.reader-article-page .reader-step>.reference-title-row>h2>span{color:var(--doc-accent);margin-right:6px}
 .reader-article-page .reader-step>.reader-paragraph{font-size:16px;line-height:1.625;text-indent:48px;margin:0 0 20px;max-width:none}
 .reader-article-page .reader-paragraph strong{font-weight:600;color:var(--doc-heading)}
-.reader-article-page .shot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
-.reader-article-page .shot-grid:has(>.shot-tile:only-child){grid-template-columns:minmax(0,1fr)}
-.reader-article-page .shot-cap{font-size:13px;line-height:1.5;padding:8px 12px;color:var(--doc-muted)}
 
 .reader-article-page>.reader-paragraph .prerequisite{display:block;margin-top:8px;font-weight:600;color:var(--doc-heading)}
 .reader-article-page kbd,.reader-paragraph kbd,.reader-list kbd,.doc-table kbd,.reader-warning kbd,.reader-note kbd{font-family:Arial,sans-serif;font-size:.875em;line-height:1.4;padding:2px 5px;border:1px solid var(--doc-border);border-radius:3px;background:var(--doc-panel-alt);color:var(--doc-heading);white-space:nowrap}
 .key-combination{white-space:nowrap}
-.reader-article-page .shot-tile img.shot-preview{aspect-ratio:auto}
-.reader-article-page .reader-step .reader-step>h3{font-size:18px;line-height:1.4;margin:0 0 16px}
-@media(max-width:600px){.reader-article-page .shot-grid{grid-template-columns:minmax(0,1fr)}}
+.reader-article-page .reader-step .reader-step>h3,.reader-article-page .reader-step .reader-step>.reference-title-row>h3{font-size:18px;line-height:1.4;margin:0 0 16px}
 .editor { max-width: none; font: 14px/1.5 Arial, sans-serif; }
 body:has(#editor-form) #sidebar-wrapper,
 body:has(#editor-form) #sidebar-show-btn { display: none; }
@@ -109,3 +104,11 @@ body:has(#editor-form) #sidebar-show-btn { display: none; }
   .editor-detail { padding: 20px 16px; }
   .editor .editor-options > div { right: 0; max-width: calc(100vw - 32px); }
 }
+
+/* Orange markers for lists in the guide. */
+.reader-callout-list > li::marker, ul.reader-list > li::marker, .dir-cell-list > li::marker { color: var(--doc-accent); }
+
+.reader-callout[aria-label]{position:relative;padding:20px 20px 20px 28px}
+.reader-callout-icon{position:absolute;left:-15px;top:18px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;border:1px solid var(--doc-accent);border-radius:50%;background:color-mix(in srgb,var(--doc-accent) 5%,var(--doc-bg));color:var(--doc-accent)}
+.reader-callout-icon>svg{display:block;width:20px;height:20px;flex-shrink:0}
+.reader-callout>.reader-callout-list{margin-top:0}

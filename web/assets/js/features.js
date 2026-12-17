@@ -120,27 +120,30 @@ function readerText(text, enhanced = false, introduction = false, keyColumn = fa
     )
     .join('\n');
 }
+function referenceTitle(heading, ids, title) {
+  const reference = referenceCorner(ids, title);
+  return reference ? '<div class="reference-title-row">' + heading + reference + '</div>' : heading;
+}
 function renderStep(s, number, level = 0) {
   const heading = 'h' + (level || 3);
+  const title = '<' + heading + '><span>' + number + '.</span> ' + escapeHtml(s.title) + '</' + heading + '>';
   return (
-    '<section id="' +
-    s.id +
-    '" class="reader-step' +
-    (s.reference_ids?.length ? ' has-reference' : '') +
-    '">' +
-    referenceCorner(s.reference_ids, s.title) +
-    '<' +
-    heading +
-    '><span>' +
-    number +
-    '.</span> ' +
-    escapeHtml(s.title) +
-    '</' +
-    heading +
-    '>' +
+    '<section id="' + s.id + '" class="reader-step' +
+    (s.reference_ids?.length ? ' has-reference' : '') + '">' +
+    referenceTitle(title, s.reference_ids, s.title) +
     (s.text ? '<p class="reader-paragraph">' + readerText(s.text, !!level) + '</p>' : '') +
     renderBody(s, number + '.', level ? Math.min(level + 1, 6) : 0) +
     '</section>'
+  );
+}
+function noteHtml(text) {
+  const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
+  return (
+    '<aside class="reader-callout my-3 px-4 border-l-2 border-pgr-orange bg-pgr-orange/5 rounded-r-lg py-3 text-sm text-pgr-text leading-relaxed" aria-label="Подсказки">' +
+    '<span class="reader-callout-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M9 18v-1c0-1-.31-1.78-1-2.26a7 7 0 1 1 8 0c-.69.48-1 1.26-1 2.26v1"/></svg></span>' +
+    '<ul class="reader-callout-list mt-2 mb-0 pl-5 list-disc space-y-1">' +
+    lines.map((line) => '<li>' + readerText(line) + '</li>').join('') +
+    '</ul></aside>'
   );
 }
 function renderBody(body, prefix = '', level = 0) {
@@ -149,6 +152,9 @@ function renderBody(body, prefix = '', level = 0) {
     return body.blocks
       .map((b, index, blocks) => {
         if (b.type === 'step') return renderStep(b.step, prefix + ++n, level);
+        if (b.type === 'note') return noteHtml(b.text);
+        if (!prefix && b.type === 'paragraph' && blocks.slice(0, index).every((item) => ['paragraph', 'note'].includes(item.type)))
+          return noteHtml(b.text);
         if (['paragraph', 'warning', 'note'].includes(b.type))
           return (
             '<p class="' +
@@ -174,7 +180,7 @@ function renderBody(body, prefix = '', level = 0) {
   }
   return (
     array(body.paragraphs)
-      .map((p) => '<p class="reader-paragraph">' + readerText(p, !!level, !prefix) + '</p>')
+      .map((p) => !prefix ? noteHtml(p) : '<p class="reader-paragraph">' + readerText(p, !!level) + '</p>')
       .join('') +
     listHtml(body.items, body.ordered) +
     array(body.steps)
@@ -183,7 +189,7 @@ function renderBody(body, prefix = '', level = 0) {
     array(body.warnings)
       .map((t) => '<p class="reader-warning" role="note">' + readerText(t) + '</p>')
       .join('') +
-    (body.note ? '<p class="reader-note">' + readerText(body.note) + '</p>' : '') +
+    (body.note ? noteHtml(body.note) : '') +
     (body.table ? tableHtml(body.table) : '') +
     mediaHtml(body, !!prefix)
   );
@@ -194,26 +200,14 @@ function articleHref(id) {
 function renderArticle(a, singlePage = false) {
   singlePage = singlePage === true;
   const heading = singlePage ? 'h1' : 'h2';
-  let out =
-    '<article id="' +
-    a.id +
-    '" class="' +
+  const title = '<' + heading + ' class="' +
+    (singlePage ? 'doc-section-title text-2xl font-bold text-pgr-bright' : 'text-xl font-semibold text-pgr-bright mb-2') +
+    '">' + escapeHtml(a.title) + '</' + heading + '>';
+  let out = '<article id="' + a.id + '" class="' +
     (singlePage ? 'reader-article-page' : 'glass-card rounded-xl p-6 mb-6') +
     (changedArticles.has(a.id) ? ' changed-article' : '') +
-    (a.reference_ids?.length ? ' has-reference' : '') +
-    '">' +
-    referenceCorner(a.reference_ids, a.title) +
-    '<' +
-    heading +
-    ' class="' +
-    (singlePage
-      ? 'doc-section-title text-2xl font-bold text-pgr-bright'
-      : 'text-xl font-semibold text-pgr-bright mb-2') +
-    '">' +
-    escapeHtml(a.title) +
-    '</' +
-    heading +
-    '>';
+    (a.reference_ids?.length ? ' has-reference' : '') + '">' +
+    referenceTitle(title, a.reference_ids, a.title);
   if (a.description)
     out +=
       '<p class="' +

@@ -558,9 +558,11 @@ dialog:is(.img-modal,.demo-player,.pdf-modal,.pdocs,.dir-panel):not([open]) { di
 .dir-reference-links .dir-cell-label { display: block; }
 .reference-topic { margin-top: 18px; font-size: 11px; }
 .dir-panel .dir-formula-table th, .dir-panel .dir-formula-table td { padding-left: 12px; padding-right: 12px; }
-.has-reference { position: relative; }
-.has-reference > h1, .has-reference > h2, .has-reference > h3 { padding-right: 40px; }
-.reference-corner { position: absolute; top: 16px; right: 16px; }
+.reference-title-row { display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
+.reference-title-row > :is(h1, h2, h3, h4, h5, h6) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.reference-title-row > .reference-corner { position: static; display: block; flex: 0 0 24px; width: 24px; height: 24px; }
+.reader-article-page > .reference-title-row > .reference-corner { margin-top: 7px; }
+.reader-step > .reference-title-row > .reference-corner { margin-top: 2px; }
 .reference-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
 .reference-heading h1 { width: 100%; color: var(--doc-heading); font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
 #dir-index.reference-heading h1 { width: auto; }

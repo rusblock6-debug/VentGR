@@ -667,9 +667,8 @@ function renderShotGrid(shots, inStep = false) {
       '" data-caption="' +
       escapeHtml(shot.caption) +
       '"><img src="' +
-      escapeHtml(mediaHref(shot.preview_src || shot.src)) +
+      escapeHtml(mediaHref(shot.src)) +
       '" loading="lazy"' +
-      (shot.preview_src ? ' class="shot-preview"' : '') +
       ' alt="' +
       escapeHtml(shot.caption) +
       '">' +
