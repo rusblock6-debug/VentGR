@@ -7,6 +7,8 @@ let sessionContext = {},
   positions = new Map(),
   changedArticles = new Set(),
   changedHighlights = {},
+  changeHighlightTimer = null,
+  changeHighlightRoute = '',
   audience = '';
 const bodyFields = [
   'paragraphs',
@@ -451,6 +453,7 @@ byId('sidebar-nav').addEventListener('click', (e) => {
   if (!node || !byId('dynamic-content').contains(node)) return;
   e.preventDefault();
   positions.set(activeRoute, byId('content-view').scrollTop);
+  clearChangeHighlights();
   history.replaceState(history.state, '', link.getAttribute('href'));
   activeRoute = decodeURIComponent(location.hash.slice(1));
   node.scrollIntoView({ block: 'start' });
@@ -752,7 +755,25 @@ function referenceSearchText(r) {
     ...array(r.impact).map((i) => i.tag + ' ' + i.text),
   ].join(' ');
 }
+function referenceInlineMath(text) {
+  const line = appData?.math_inline?.[text]?.[0];
+  if (!line) return escapeHtml(text);
+  return '<span class="reference-inline-math" role="math" aria-label="' + escapeHtml(text) +
+    '" style="--math-width:' + line.width / 16 + 'em;--math-height:' + line.height / 16 +
+    'em;--math-baseline:' + -line.depth / 16 + 'em">' + line.svg + '</span>';
+}
 function referenceMath(text) {
+  const lines = appData?.math_formulas?.[text];
+  if (Array.isArray(lines)) {
+    return (
+      '<span class="reference-formula" role="math" aria-label="' + escapeHtml(text) + '">' +
+      lines.map(line => '<span class="reference-formula-line">' + line.svg + '</span>').join('') +
+      '</span>'
+    );
+  }
+  const parts = appData?.math_annotations?.[text];
+  if (Array.isArray(parts)) return parts.map(part => part.math ? referenceInlineMath(part.math) : escapeHtml(part.text)).join('').replace(/\n/g, '<br>');
+  if (appData?.math_inline?.[text]) return referenceInlineMath(text);
   return escapeHtml(text)
     .replace(
       /_\(([^)]+)\)|_([\p{L}\p{Nd}]+(?:,[\p{L}\p{Nd}]+)?)/gu,
@@ -864,8 +885,8 @@ function referencesHtml(query = '', ids = null) {
     '<span class="font-semibold text-pgr-bright text-[15px]">' +
     escapeHtml(r.title) +
     '</span>' +
-    (!formula && r.symbol ? '<span class="param-tag">' + escapeHtml(r.symbol) + '</span>' : '') +
-    (r.unit ? '<span class="param-tag">' + escapeHtml(r.unit) + '</span>' : '') +
+    (!formula && r.symbol ? '<span class="param-tag">' + referenceMath(r.symbol) + '</span>' : '') +
+    (r.unit ? '<span class="param-tag">' + referenceMath(r.unit) + '</span>' : '') +
     '</div><div class="text-sm mt-1.5 leading-relaxed text-pgr-text">' +
     (formula
       ? referenceMath(r.formula)
@@ -1022,6 +1043,7 @@ function renderContentRoute() {
     hash = referenceHomeHref().slice(1);
     history.replaceState(null, '', '#' + hash);
   }
+  if (changeHighlightRoute && hash !== changeHighlightRoute) clearChangeHighlights();
   activeRoute = hash;
   let parts = hash.split('/'),
     key = parts.at(-1),
@@ -1192,7 +1214,7 @@ function invalidateReader(message) {
   referenceReturn = null;
   pendingReferenceReturn = null;
   pendingReferenceView = null;
-  changedHighlights = {};
+  clearChangeHighlights();
   byId('log-peek')?.remove();
   hideGuideList();
   byId('log-list')?.remove();
@@ -1711,12 +1733,7 @@ byId('dynamic-content').addEventListener('click', (e) => {
   if (video) openVideo(video.dataset.video, video.dataset.caption, video.closest('.demo-inline'));
   if (term) openTerm(term.dataset.term);
   if (change) {
-    changedArticles = new Set(change.dataset.articles.split(','));
-    try {
-      changedHighlights = JSON.parse(change.dataset.highlights || '{}');
-    } catch {
-      changedHighlights = {};
-    }
+    selectChangeHighlights(change);
     hideGuideList();
     hideGuidePeek();
   }
@@ -1838,6 +1855,26 @@ setInterval(async () => {
   }
 }, 30000);
 
+function clearChangeHighlights() {
+  clearTimeout(changeHighlightTimer);
+  changeHighlightTimer = null;
+  changeHighlightRoute = '';
+  changedArticles.clear();
+  changedHighlights = {};
+  for (const element of document.querySelectorAll('.changed-article, .log-hl-line'))
+    element.classList.remove('changed-article', 'log-hl-line');
+}
+function selectChangeHighlights(link) {
+  clearChangeHighlights();
+  changedArticles = new Set(link.dataset.articles.split(','));
+  try {
+    changedHighlights = JSON.parse(link.dataset.highlights || '{}');
+  } catch {
+    changedHighlights = {};
+  }
+  changeHighlightRoute = decodeURIComponent(link.hash.slice(1));
+  changeHighlightTimer = setTimeout(clearChangeHighlights, 3000);
+}
 function applyChangeHighlights(root = byId('dynamic-content')) {
   for (const [id, lines] of Object.entries(changedHighlights)) {
     const article = root.querySelector('[id="' + id + '"]');
@@ -1850,6 +1887,22 @@ function applyChangeHighlights(root = byId('dynamic-content')) {
       )
         el.classList.add('log-hl-line');
   }
+}
+function guidePeekBodyHtml(article) {
+  const textBody = (body) => ({
+    ...body,
+    images: [],
+    videos: [],
+    steps: array(body.steps).map(textBody),
+    blocks: array(body.blocks)
+      .filter((block) => !block.image && !block.video)
+      .map((block) => block.step ? { ...block, step: textBody(block.step) } : block),
+  });
+  const template = document.createElement('template');
+  template.innerHTML = renderBody(textBody(article));
+  // Preview headings and tables must not duplicate the open article's anchors.
+  template.content.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+  return template.innerHTML;
 }
 function guidePeekHtml(item) {
   const a = item.article,
@@ -1870,15 +1923,30 @@ function guidePeekHtml(item) {
     (a.description ? '<div class="log-peek-sub">' + readerText(a.description) + '</div>' : '') +
     (image ? '<img class="log-peek-img" src="' + escapeHtml(mediaHref(image.src)) + '" alt="">' : '') +
     '<div class="log-peek-body">' +
-    array(a.paragraphs)
-      .map((p) => '<p class="reader-paragraph">' + readerText(p) + '</p>')
-      .join('') +
-    array(a.steps)
-      .map((s, i) => '<p class="reader-paragraph">' + (i + 1) + '. ' + readerText(s.text) + '</p>')
-      .join('') +
-    (a.blocks?.length ? '<p class="reader-paragraph">' + readerText(bodySearchText(a)) + '</p>' : '') +
+    guidePeekBodyHtml(a) +
     '</div>'
   );
+}
+function guidePeekPlacement(anchor, preview, viewport, beside = false) {
+  const marginX = 16, marginY = 8, gap = 8;
+  const height = Math.min(preview.height, viewport.height - 2 * marginY);
+  const left = Math.min(Math.max(marginX, anchor.left), Math.max(marginX, viewport.width - preview.width - marginX));
+  if (beside) {
+    const top = Math.max(marginY, Math.min(anchor.top, viewport.height - height - marginY));
+    if (anchor.right + gap + preview.width <= viewport.width - marginX)
+      return { left: anchor.right + gap, top, maxHeight: viewport.height - 2 * marginY };
+    if (anchor.left - gap - preview.width >= marginX)
+      return { left: anchor.left - gap - preview.width, top, maxHeight: viewport.height - 2 * marginY };
+  }
+  const below = viewport.height - marginY - anchor.bottom - gap;
+  const above = anchor.top - gap - marginY;
+  const putBelow = below >= height || (below >= above && above < height);
+  const maxHeight = Math.max(0, putBelow ? below : above);
+  return {
+    left,
+    top: putBelow ? anchor.bottom + gap : anchor.top - gap - Math.min(height, maxHeight),
+    maxHeight,
+  };
 }
 function showGuidePeek(link) {
   if (innerWidth <= 767 || !appData) return;
@@ -1892,12 +1960,28 @@ function showGuidePeek(link) {
     document.body.append(peek);
   }
   peek.innerHTML = guidePeekHtml(item);
+  peek.style.maxHeight = '';
+  peek.style.overflow = '';
   peek.classList.add('show');
-  const a = link.getBoundingClientRect(),
-    p = peek.getBoundingClientRect();
-  peek.style.left = Math.min(Math.max(16, a.left), Math.max(16, innerWidth - p.width - 16)) + 'px';
-  peek.style.top =
-    (a.bottom + 8 + p.height <= innerHeight - 8 ? a.bottom + 8 : Math.max(8, a.top - p.height - 8)) + 'px';
+  const list = link.closest('#log-list.show');
+  const placement = guidePeekPlacement(
+    (list || link).getBoundingClientRect(),
+    peek.getBoundingClientRect(),
+    { width: innerWidth, height: innerHeight },
+    !!list,
+  );
+  const style = getComputedStyle(peek);
+  const edges = style.boxSizing === 'border-box' ? 0 :
+    ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
+      .reduce((sum, key) => sum + (parseFloat(style[key]) || 0), 0);
+  if (placement.maxHeight <= edges) {
+    hideGuidePeek();
+    return;
+  }
+  peek.style.left = placement.left + 'px';
+  peek.style.top = placement.top + 'px';
+  peek.style.maxHeight = placement.maxHeight - edges + 'px';
+  peek.style.overflow = 'hidden';
 }
 function hideGuidePeek() {
   byId('log-peek')?.classList.remove('show');
@@ -1911,17 +1995,18 @@ document.addEventListener('focusin', (e) => {
   if (link) showGuidePeek(link);
 });
 document.addEventListener('pointerout', (e) => {
-  if (e.target.closest('[data-peek-article]')) hideGuidePeek();
+  const link = e.target.closest('[data-peek-article]');
+  if (link && !link.closest('#log-list.show')) hideGuidePeek();
 });
-document.addEventListener('focusout', hideGuidePeek);
+document.addEventListener('focusout', (e) => {
+  if (!e.target.closest('#log-list.show [data-peek-article]')) hideGuidePeek();
+});
 byId('content-view').addEventListener('scroll', hideGuidePeek);
 window.addEventListener('resize', hideGuidePeek);
 
 let guideListFor = null,
-  guideListPinned = false,
-  guideListTimer = null;
+  guideListPinned = false;
 function hideGuideList() {
-  clearTimeout(guideListTimer);
   byId('log-list')?.classList.remove('show');
   guideListFor?.classList.remove('open');
   guideListFor = null;
@@ -1929,7 +2014,6 @@ function hideGuideList() {
   hideGuidePeek();
 }
 function showGuideList(button, pin = false) {
-  clearTimeout(guideListTimer);
   if (guideListFor === button) {
     if (pin) guideListPinned = !guideListPinned;
     if (!guideListPinned && pin) hideGuideList();
@@ -1944,6 +2028,7 @@ function showGuideList(button, pin = false) {
     list = document.createElement('div');
     list.id = 'log-list';
     list.className = 'log-list';
+    list.addEventListener('scroll', hideGuidePeek);
     document.body.append(list);
   }
   const ids = array(group.articles),
@@ -2009,12 +2094,7 @@ document.addEventListener('click', (e) => {
   }
   const link = e.target.closest('#log-list [data-changed]');
   if (link) {
-    changedArticles = new Set(link.dataset.articles.split(','));
-    try {
-      changedHighlights = JSON.parse(link.dataset.highlights || '{}');
-    } catch {
-      changedHighlights = {};
-    }
+    selectChangeHighlights(link);
     hideGuideList();
     return;
   }
@@ -2023,11 +2103,6 @@ document.addEventListener('click', (e) => {
 document.addEventListener('pointerover', (e) => {
   const button = e.target.closest('[data-change-entry]');
   if (button && innerWidth > 767 && !matchMedia('(hover: none)').matches) showGuideList(button);
-  if (e.target.closest('#log-list')) clearTimeout(guideListTimer);
-});
-document.addEventListener('pointerout', (e) => {
-  if (!guideListPinned && e.target.closest('[data-change-entry],#log-list'))
-    guideListTimer = setTimeout(hideGuideList, 180);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && guideListFor) {

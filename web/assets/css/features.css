@@ -112,3 +112,13 @@ body:has(#editor-form) #sidebar-show-btn { display: none; }
 .reader-callout-icon{position:absolute;left:-15px;top:18px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:28px;height:28px;border:1px solid var(--doc-accent);border-radius:50%;background:color-mix(in srgb,var(--doc-accent) 5%,var(--doc-bg));color:var(--doc-accent)}
 .reader-callout-icon>svg{display:block;width:20px;height:20px;flex-shrink:0}
 .reader-callout>.reader-callout-list{margin-top:0}
+
+/* Self-contained MathJax SVG: shared by the reader and offline HTML. */
+.reference-formula{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:100%;padding-block:6px;overflow-x:auto;overflow-y:hidden}
+.reference-formula-line{display:block;flex-shrink:0;max-width:none;padding-block:2px}
+.reference-formula-line>svg{display:block;max-width:none;height:auto}
+@media print{.reference-formula{overflow:visible}.reference-formula-line{max-width:100%}.reference-formula-line>svg{max-width:100%;height:auto}}
+
+/* Inline notation keeps the surrounding prose and its line wrapping. */
+.reference-inline-math{white-space:nowrap}
+.reference-inline-math>svg{display:inline-block;width:var(--math-width);height:var(--math-height);max-width:none;vertical-align:var(--math-baseline)!important}

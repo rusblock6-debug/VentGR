@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from fastapi import HTTPException
 from . import storage
+from .math_render import document_data, render_formulas, append_word_formula, pdf_formula, reference_annotations, append_word_text, pdf_reference_text
 from .content_blocks import appendices, blocks, inline_runs
 
 _export_lock = threading.Lock()
@@ -339,12 +340,18 @@ def export_docx(documentation):
                     picture=doc.paragraphs[-1];picture.alignment=WD_ALIGN_PARAGRAPH.CENTER;picture.paragraph_format.keep_with_next=True
                     caption=doc.add_paragraph(value.caption,"Caption");caption.alignment=WD_ALIGN_PARAGRAPH.CENTER
                 elif kind=="video":doc.add_paragraph(value.caption+" ("+value.src+")")
+    formulas = render_formulas(r.formula for r in documentation.references)
+    annotations, symbols = reference_annotations(documentation)
     for title, entries in appendices(documentation):
         doc.add_heading(title,1)
         for heading,texts in entries:
             doc.add_heading(heading,2)
             for text in texts:
-                if text:doc.add_paragraph(text)
+                if text in formulas:
+                    append_word_formula(doc, formulas[text])
+                elif text in annotations:
+                    append_word_text(doc, annotations[text], symbols)
+                elif text:doc.add_paragraph(text)
     output=io.BytesIO();doc.save(output);return output.getvalue()
 
 def export_pdf(documentation, *, count_pages=False):
@@ -470,12 +477,19 @@ def export_pdf(documentation, *, count_pages=False):
                         gap=Spacer(1,6);gap.keepWithNext=True
                         story += [Spacer(1,4),obj,gap,caption]
                     elif kind=="video":story.append(Paragraph(escape(value.caption+" ("+value.src+")"),styles["Normal"]))
+        formulas = render_formulas(r.formula for r in documentation.references)
+        annotations, symbols = reference_annotations(documentation)
         for appendix_index,(heading,entries) in enumerate(appendices(documentation)):
             title=Paragraph(escape(heading),styles["Heading1"]);title.bookmark=(0,"appendix-"+str(appendix_index));story.append(title)
             for entry_index,(heading,texts) in enumerate(entries):
                 title=Paragraph(escape(heading),styles["Heading2"]);title.bookmark=(1,"appendix-"+str(appendix_index)+"-"+str(entry_index));story.append(title)
                 for text in texts:
-                    if text:story += [Paragraph(escape(text),styles["Normal"]),Spacer(1,2*mm)]
+                    if text in formulas:
+                        for drawing in pdf_formula(formulas[text], doc.width):
+                            story += [Spacer(1,4), drawing, Spacer(1,8)]
+                    elif text in annotations:
+                        story += [pdf_reference_text(annotations[text], symbols, styles["Normal"]), Spacer(1,2*mm)]
+                    elif text:story += [Paragraph(escape(text),styles["Normal"]),Spacer(1,2*mm)]
         doc.multiBuild(story)
         return doc.page if count_pages else output.getvalue()
 
@@ -488,7 +502,7 @@ def export_html_chunks(documentation, web_root):
             raise HTTPException(403, "Автономная выдача выбранного материала запрещена")
     if any(not d.offline_allowed for d in documentation.documents):
         raise HTTPException(403, "Автономная выдача документа запрещена")
-    data = documentation.model_dump(mode="json")
+    data = document_data(documentation)
     assets = []
     import mimetypes
     previews = {}

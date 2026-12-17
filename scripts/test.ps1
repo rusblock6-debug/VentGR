@@ -41,3 +41,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Проверки скрытого входа �
 
 Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/editor-workspace.test.cjs')
 if ($LASTEXITCODE -ne 0) { throw 'Проверки редактора шагов не пройдены.' }
+
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/content:/var/lib/ventgr/content:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-tests:local', 'python', '-B', '/tests/test_math.py')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки автономных формул не пройдены.' }
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/math.test.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки отображения формул не пройдены.' }
+
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/guide-popovers.test.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки размещения предпросмотра изменений не пройдены.' }
+
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/change-highlights.test.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки временного выделения изменений не пройдены.' }

@@ -11,6 +11,7 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Respons
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from . import access, exports, storage
+from .math_render import document_data
 
 WEB_ROOT = Path(__file__).resolve().parents[2] / "web"
 BASE_PATH = os.environ.get("VENTGR_BASE_PATH", "").rstrip("/")
@@ -73,7 +74,7 @@ def index():
 @pages.get("/data.json")
 def content(user=Depends(access.principal)):
     doc, rev = readable(user)
-    return JSONResponse(doc.model_dump(mode="json"), headers={"ETag":'"'+rev+'"'})
+    return JSONResponse(document_data(doc), headers={"ETag":'"'+rev+'"'})
 
 @pages.get("/api/context")
 def context(user=Depends(access.principal)):
@@ -144,7 +145,8 @@ async def preview(request:Request, user=Depends(access.principal)):
     if variant not in {"full", "mvp"}:
         raise HTTPException(422)
     view = access.Principal("author-preview", set(codes), variant)
-    return access.visible(model, view).model_dump(mode="json")
+    from starlette.concurrency import run_in_threadpool
+    return await run_in_threadpool(document_data, access.visible(model, view))
 
 @pages.get("/api/editor/file")
 def editor_file(src:str, preview:bool=False, user=Depends(access.principal)):

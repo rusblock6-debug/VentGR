@@ -7,3 +7,7 @@
 !web/**
 **/__pycache__/
 **/*.py[cod]
+!math/
+!math/package.json
+!math/package-lock.json
+!math/render.cjs
