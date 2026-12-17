@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from fastapi import HTTPException
 from . import storage
+from .content_blocks import appendices, blocks, inline_runs
 
 _export_lock = threading.Lock()
 _job_lock = threading.RLock()
@@ -213,59 +214,6 @@ def preview_file(path):
     else:
         raise HTTPException(415)
     return "".join(parts)
-
-def blocks(article, prefix="", *, styled=False):
-    def explicit(values):
-        step_index=0
-        for block in values:
-            if block.type in {"paragraph","warning","note"}:yield block.type if styled and block.type!="paragraph" else "text",block.text
-            elif block.type=="list":yield "list",(block.items,block.ordered)
-            elif block.step:
-                step_index+=1
-                yield from step_blocks(block.step,prefix+str(step_index)+".")
-            else:yield block.type,getattr(block,block.type)
-    def step_blocks(step, number):
-        yield "step",number+" "+step.title
-        if step.text:yield "text",step.text
-        if step.blocks:yield from blocks(step,number,styled=styled)
-        else:
-            if step.items:yield "list",(step.items,step.ordered)
-            for i,child in enumerate(step.steps):yield from step_blocks(child,number+str(i+1)+".")
-            for warning in step.warnings:yield "warning" if styled else "text",warning
-            if step.note:yield "note" if styled else "text",step.note
-            if step.table:yield "table",step.table
-            for image in step.images:yield "image",image
-            for video in step.videos:yield "video",video
-    if article.blocks:
-        yield from explicit(article.blocks)
-        return
-    for text in getattr(article,"paragraphs",[]):yield "text",text
-    if article.items:yield "list",(article.items,article.ordered)
-    for i,step in enumerate(article.steps):yield from step_blocks(step,prefix+str(i+1)+".")
-    for warning in article.warnings:yield "warning" if styled else "text",warning
-    if article.note:yield "note" if styled else "text",article.note
-    if article.table:yield "table",article.table
-    for image in article.images:yield "image",image
-    for video in article.videos:yield "video",video
-
-def appendices(documentation):
-    # These are data-backed sections, not additional authored product instructions.
-    result = []
-    if documentation.references:
-        result.append(("Справочники", [(r.title, [r.group, r.symbol, r.unit, r.description, r.formula, *([r.influence] if r.directory != "formulas" else []), *[x.tag+" "+x.text for x in r.shown_in], *[x.tag+" "+x.text for x in r.impact]]) for r in documentation.references]))
-    if documentation.terms:
-        result.append(("Термины", [(t.term, [t.definition]) for t in documentation.terms]))
-    if documentation.catalog:
-        result.append(("Каталог", [(c.title, [c.description]) for c in documentation.catalog]))
-    if documentation.documents:
-        result.append(("Библиотека документов", [(d.title, [d.category]) for d in documentation.documents]))
-    return result
-
-def inline_runs(value):
-    for index, part in enumerate(re.split(r"!!([^!]+)!!", value)):
-        for token in re.split(r"(«[^»]+»|\bCtrl\+F\b)", part):
-            if token:
-                yield token, token.startswith("«") or token == "Ctrl+F", bool(index % 2)
 
 def export_docx(documentation):
     from docx import Document
