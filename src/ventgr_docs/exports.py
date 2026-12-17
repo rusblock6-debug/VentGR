@@ -380,7 +380,7 @@ def export_docx(documentation):
                                 paragraph.paragraph_format.space_after=Pt(4)
                                 for run in paragraph.runs:run.font.size=Pt(9);run.bold=run.bold or ri==0
                 elif kind=="image":
-                    path=storage.safe_path(value.src)
+                    path=storage.safe_path(value.preview_src or value.src)
                     with Image.open(path) as image:w,h=image.size
                     factor=min((page.page_width-page.left_margin-page.right_margin)/914400/w,7.3/h)
                     if path.suffix.lower()==".gif":
@@ -506,7 +506,7 @@ def export_pdf(documentation, *, count_pages=False):
                         table.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#f3f4f6")),("GRID",(0,0),(-1,-1),.4,colors.HexColor("#d0d5dd")),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6)]))
                         story += [Spacer(1,3*mm),table,Spacer(1,3*mm)]
                     elif kind=="image":
-                        path=storage.safe_path(value.src)
+                        path=storage.safe_path(value.preview_src or value.src)
                         if path.suffix.lower()==".gif":
                             from PIL import Image as PILImage
                             with PILImage.open(path) as source:

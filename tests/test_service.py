@@ -336,6 +336,22 @@ class DocumentationTests(unittest.TestCase):
         reader=PdfReader(io.BytesIO(exports.export_pdf(model)))
         self.assertGreater(len(reader.pages),3)
 
+    def test_print_exports_use_readable_image_preview(self):
+        from PIL import Image
+        Image.new('RGB',(800,600),'red').save(storage.ROOT/'media/full.png')
+        Image.new('RGB',(240,120),'green').save(storage.ROOT/'media/readable.png')
+        self.data={k:self.data[k] for k in ('schema_version','access','title','product','version','updated')}
+        self.data['sections']=[{'id':'guide','title':'Guide','articles':[{
+            'id':'example','title':'Example','images':[{
+                'src':'media/full.png','preview_src':'media/readable.png','caption':'Readable fields'}]}]}]
+        model=storage.validate(self.data,files=True)
+        with zipfile.ZipFile(io.BytesIO(exports.export_docx(model))) as package:
+            images=[package.read(n) for n in package.namelist() if n.startswith('word/media/')]
+        self.assertEqual(len(images),1)
+        self.assertEqual(Image.open(io.BytesIO(images[0])).size,(240,120))
+        pdf=PdfReader(io.BytesIO(exports.export_pdf(model)))
+        self.assertEqual([im.image.size for page in pdf.pages for im in page.images],[(240,120)])
+
     def test_prefix_and_restart_preserve_saved_materials(self):
         import subprocess,sys,urllib.request,urllib.error
         _,revision=storage.load();self.data['version']='persisted-version';storage.save(self.data,revision)

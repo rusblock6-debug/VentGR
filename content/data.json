@@ -12,8 +12,8 @@
     {
       "date": "2026-12-16",
       "version": "0.1",
-      "section": "Проекты, модель, расчёты и справочники",
-      "text": "Скрыты материалы об исключённых функциях с сохранением в редакторе. Уточнены пути в свойствах ветви. Добавлены сравнение с решением ERP, плотность воздуха, просмотр концентраций газов и запреты редактирования и перемещения.",
+      "section": "Общее руководство",
+      "text": "Заменён текст: 7\nОбновлено скриншотов: 21\nОбновлено роликов: 22",
       "articles": [],
       "requires": {
         "authenticated": false,
@@ -21,13 +21,82 @@
         "any": []
       },
       "highlights": {},
-      "changes": []
+      "changes": [
+        {
+          "label": "Заменён текст",
+          "articles": [
+            "project-create",
+            "model-overview",
+            "model-navigation",
+            "model-3d",
+            "model-history",
+            "guide-troubleshooting",
+            "guide-reference"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено скриншотов",
+          "articles": [
+            "project-create",
+            "project-rename",
+            "project-save",
+            "project-drafts",
+            "project-conflict",
+            "project-files",
+            "project-import",
+            "project-import-report",
+            "model-overview",
+            "model-navigation",
+            "model-views",
+            "model-layers",
+            "model-3d",
+            "model-selection",
+            "model-history",
+            "model-panels",
+            "project-refbooks",
+            "project-refbook-apply",
+            "project-refbook-files",
+            "project-print",
+            "project-png"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено роликов",
+          "articles": [
+            "project-overview",
+            "project-create",
+            "project-rename",
+            "project-save",
+            "project-drafts",
+            "project-conflict",
+            "project-files",
+            "project-import",
+            "project-import-report",
+            "model-overview",
+            "model-navigation",
+            "model-views",
+            "model-layers",
+            "model-3d",
+            "model-selection",
+            "model-history",
+            "model-panels",
+            "project-refbooks",
+            "project-refbook-apply",
+            "project-refbook-files",
+            "project-print",
+            "project-png"
+          ],
+          "removed": []
+        }
+      ]
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-16",
       "version": "0.1",
-      "section": "Проекты и модель",
-      "text": "Добавлены инструкции по созданию проекта, построению ветвей и заданию параметров вентиляционной сети.",
+      "section": "Построение схемы",
+      "text": "Добавлено: 5\nЗаменён текст: 20\nОбновлено скриншотов: 29\nОбновлено роликов: 29",
       "articles": [],
       "requires": {
         "authenticated": false,
@@ -35,13 +104,121 @@
         "any": []
       },
       "highlights": {},
-      "changes": []
+      "changes": [
+        {
+          "label": "Добавлено",
+          "articles": [
+            "model-ventilation-scenarios",
+            "model-scenario-properties",
+            "model-air-density",
+            "model-air-impurities",
+            "model-locks"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Заменён текст",
+          "articles": [
+            "model-prepare",
+            "model-levels",
+            "model-districts",
+            "model-profile",
+            "model-shafts",
+            "model-surface",
+            "model-junction",
+            "model-nodes",
+            "model-split",
+            "model-merge",
+            "model-connect",
+            "model-reverse",
+            "model-properties",
+            "model-ventilation",
+            "model-fan",
+            "model-obstruction",
+            "model-equipment-edit",
+            "model-symbols",
+            "model-supplies",
+            "model-check"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено скриншотов",
+          "articles": [
+            "model-prepare",
+            "model-levels",
+            "model-districts",
+            "model-profile",
+            "model-branch",
+            "model-chain",
+            "model-coordinates",
+            "model-shafts",
+            "model-surface",
+            "model-junction",
+            "model-move",
+            "model-nodes",
+            "model-split",
+            "model-merge",
+            "model-connect",
+            "model-reverse",
+            "model-clipboard",
+            "model-measure",
+            "model-properties",
+            "model-ventilation",
+            "model-fan",
+            "model-obstruction",
+            "model-sensor",
+            "model-equipment-edit",
+            "model-symbols",
+            "model-annotation",
+            "model-supplies",
+            "model-check",
+            "model-ready"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено роликов",
+          "articles": [
+            "model-prepare",
+            "model-levels",
+            "model-districts",
+            "model-profile",
+            "model-branch",
+            "model-chain",
+            "model-coordinates",
+            "model-shafts",
+            "model-surface",
+            "model-junction",
+            "model-move",
+            "model-nodes",
+            "model-split",
+            "model-merge",
+            "model-connect",
+            "model-reverse",
+            "model-clipboard",
+            "model-measure",
+            "model-properties",
+            "model-ventilation",
+            "model-fan",
+            "model-obstruction",
+            "model-sensor",
+            "model-equipment-edit",
+            "model-symbols",
+            "model-annotation",
+            "model-supplies",
+            "model-check",
+            "model-ready"
+          ],
+          "removed": []
+        }
+      ]
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-16",
       "version": "0.1",
-      "section": "Расчёты",
-      "text": "Добавлены порядок запуска расчёта, таблица показателей и пояснения к диагностике.",
+      "section": "Расчёт и анализ",
+      "text": "Добавлено: 1\nЗаменён текст: 5\nОбновлено скриншотов: 7\nОбновлено роликов: 7",
       "articles": [],
       "requires": {
         "authenticated": false,
@@ -49,13 +226,58 @@
         "any": []
       },
       "highlights": {},
-      "changes": []
+      "changes": [
+        {
+          "label": "Добавлено",
+          "articles": [
+            "results-erp-comparison"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Заменён текст",
+          "articles": [
+            "results-solve",
+            "results-branch",
+            "results-table",
+            "results-route",
+            "reference-formulas"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено скриншотов",
+          "articles": [
+            "results-solve",
+            "results-branch",
+            "results-table",
+            "results-parameters",
+            "results-sensors",
+            "results-diagnostics",
+            "results-route"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено роликов",
+          "articles": [
+            "results-solve",
+            "results-branch",
+            "results-table",
+            "results-parameters",
+            "results-sensors",
+            "results-diagnostics",
+            "results-route"
+          ],
+          "removed": []
+        }
+      ]
     },
     {
-      "date": "2026-12-07",
+      "date": "2026-12-16",
       "version": "0.1",
-      "section": "Справочная система",
-      "text": "Подготовлены оглавление, поиск по материалам, перекрёстные ссылки и переключение темы оформления.",
+      "section": "Вопросы и ответы",
+      "text": "Добавлено: 6\nЗаменён текст: 7\nОбновлено скриншотов: 8\nОбновлено роликов: 8",
       "articles": [],
       "requires": {
         "authenticated": false,
@@ -63,7 +285,61 @@
         "any": []
       },
       "highlights": {},
-      "changes": []
+      "changes": [
+        {
+          "label": "Добавлено",
+          "articles": [
+            "faq-branch-boundaries",
+            "faq-calculation-length",
+            "faq-resistance-double-count",
+            "faq-route-pressure-loss",
+            "faq-units-comparison",
+            "faq-branch-edit-check"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Заменён текст",
+          "articles": [
+            "faq-disconnected",
+            "faq-merge-properties",
+            "faq-resistance-source",
+            "faq-no-convergence",
+            "faq-converged-model",
+            "faq-zero-flow",
+            "faq-flow-sign"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено скриншотов",
+          "articles": [
+            "faq-disconnected",
+            "faq-import-check",
+            "faq-merge-properties",
+            "faq-resistance-source",
+            "faq-no-convergence",
+            "faq-converged-model",
+            "faq-zero-flow",
+            "faq-flow-sign"
+          ],
+          "removed": []
+        },
+        {
+          "label": "Обновлено роликов",
+          "articles": [
+            "faq-disconnected",
+            "faq-import-check",
+            "faq-merge-properties",
+            "faq-resistance-source",
+            "faq-no-convergence",
+            "faq-converged-model",
+            "faq-zero-flow",
+            "faq-flow-sign"
+          ],
+          "removed": []
+        }
+      ]
     }
   ],
   "sections": [
@@ -123,7 +399,7 @@
                 {
                   "src": "media/general-20261208-login.png",
                   "caption": "Поля страницы входа",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-30e602320d6a.png"
                 }
               ],
               "images_export_only": false,
@@ -244,7 +520,7 @@
                 {
                   "src": "media/general-20261208-projects.png",
                   "caption": "Поиск среди проектов",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-1bb38c96b9e6.png"
                 }
               ],
               "images_export_only": false,
@@ -267,7 +543,7 @@
                 {
                   "src": "media/general-20261208-projects-list.png",
                   "caption": "Проекты в представлении «Список»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-3cade5f4262a.png"
                 }
               ],
               "images_export_only": false,
@@ -290,7 +566,7 @@
                 {
                   "src": "media/general-20261208-projects-sort.png",
                   "caption": "Выбор порядка проектов",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-6e7c9d62ad07.png"
                 }
               ],
               "images_export_only": false,
@@ -389,7 +665,7 @@
                 {
                   "src": "media/general-20261208-project-create-basic-20261216.png",
                   "caption": "Новый проект с начальной структурой",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-7750313ebe75.png"
                 }
               ],
               "images_export_only": false,
@@ -561,7 +837,7 @@
                 {
                   "src": "media/general-20261208-project-name-basic-20261216.png",
                   "caption": "Изменение наименования рудника",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-d02692f5eda2.png"
                 }
               ],
               "images_export_only": false,
@@ -601,7 +877,7 @@
                 {
                   "src": "media/general-20261208-project-info-basic-20261216.png",
                   "caption": "Сведения об открытом проекте",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-67ceec76d41b.png"
                 }
               ],
               "images_export_only": false,
@@ -666,7 +942,7 @@
                 {
                   "src": "media/general-20261208-project-actions.png",
                   "caption": "Меню действий с проектом",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-1a10d097d14c.png"
                 }
               ],
               "images_export_only": false,
@@ -689,7 +965,7 @@
                 {
                   "src": "media/general-20261208-project-delete-confirm.png",
                   "caption": "Подтверждение удаления проекта",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-06472721850d.png"
                 }
               ],
               "images_export_only": false,
@@ -712,7 +988,7 @@
                 {
                   "src": "media/general-20261208-project-deleted.png",
                   "caption": "Удалённый проект и команда восстановления",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-b4b1b15b0fba.png"
                 }
               ],
               "images_export_only": false,
@@ -752,7 +1028,7 @@
                 {
                   "src": "media/general-20261208-project-restored.png",
                   "caption": "Проект после восстановления",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-078dbde6f301.png"
                 }
               ],
               "images_export_only": false,
@@ -834,7 +1110,7 @@
                 {
                   "src": "media/general-20261208-project-save-basic-20261216.png",
                   "caption": "Команда «Сохранить» в меню «Проект»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-c27f0c7d2554.png"
                 }
               ],
               "images_export_only": false,
@@ -951,7 +1227,7 @@
                 {
                   "src": "media/general-20261208-draft-status-basic-20261216.png",
                   "caption": "Отметка о сохранении черновика",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-11607cd6f076.png"
                 }
               ],
               "images_export_only": false,
@@ -974,7 +1250,7 @@
                 {
                   "src": "media/general-20261208-draft-recovery-basic-20261216.png",
                   "caption": "Повторное открытие проекта с черновиком",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-b089d114c761.png"
                 }
               ],
               "images_export_only": false,
@@ -1014,7 +1290,7 @@
                 {
                   "src": "media/general-20261208-draft-saved-basic-20261216.png",
                   "caption": "Проект после сохранения восстановленных правок",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-ab19049107ec.png"
                 }
               ],
               "images_export_only": false,
@@ -1079,7 +1355,7 @@
                 {
                   "src": "media/general-20261208-save-conflict-basic-20261216.png",
                   "caption": "Окно конфликта сохранения",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-069069082a38.png"
                 }
               ],
               "images_export_only": false,
@@ -1102,7 +1378,7 @@
                 {
                   "src": "media/general-20261208-conflict-copy-basic-20261216.png",
                   "caption": "Скачивание копии правок при конфликте",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-481e80aa8854.png"
                 }
               ],
               "images_export_only": false,
@@ -1202,7 +1478,7 @@
                 {
                   "src": "media/general-20261208-project-export-basic-20261216.png",
                   "caption": "Проект, выгруженный в файл",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-25ad58647d9a.png"
                 }
               ],
               "images_export_only": false,
@@ -1225,7 +1501,7 @@
                 {
                   "src": "media/general-20261208-project-file-dialog.png",
                   "caption": "Окно «Импорт проекта»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-1fa7be466b6b.png"
                 }
               ],
               "images_export_only": false,
@@ -1248,7 +1524,7 @@
                 {
                   "src": "media/general-20261208-project-file-picked.png",
                   "caption": "Выбранный файл проекта",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-60d88e17a477.png"
                 }
               ],
               "images_export_only": false,
@@ -1271,7 +1547,7 @@
                 {
                   "src": "media/general-20261208-project-file-result-basic-20261216.png",
                   "caption": "Проект, открытый из JSON",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-394cdfe38ff7.png"
                 }
               ],
               "images_export_only": false,
@@ -1352,7 +1628,7 @@
                 {
                   "src": "media/general-20261208-erp-picked.png",
                   "caption": "Файл ERP в окне импорта",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-fc81b5291873.png"
                 }
               ],
               "images_export_only": false,
@@ -1375,7 +1651,7 @@
                 {
                   "src": "media/general-20261208-erp-preview.png",
                   "caption": "Распознанные элементы и источник сопротивлений",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-7b02ec723207.png"
                 }
               ],
               "images_export_only": false,
@@ -1415,7 +1691,7 @@
                 {
                   "src": "media/general-20261208-erp-log.png",
                   "caption": "Сообщения обработки файла ERP",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-c97de18b8454.png"
                 }
               ],
               "images_export_only": false,
@@ -1502,7 +1778,7 @@
                 {
                   "src": "media/general-20261208-import-report-basic-20261216.png",
                   "caption": "Отчёт импорта проекта",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-91c32a340924.png"
                 }
               ],
               "images_export_only": false,
@@ -1690,7 +1966,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-panels-basic-20261216.mp4",
+              "src": "media/general-20261208-panels-basic-20261216-readable.mp4",
               "caption": "Панели и окно справочника в окне проекта",
               "tab": "",
               "poster": ""
@@ -1733,7 +2009,7 @@
                 {
                   "src": "media/general-20261208-tree-search-basic-20261216.png",
                   "caption": "Поиск ветвей в структуре рудника",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-4727f844112d.png"
                 }
               ],
               "images_export_only": false,
@@ -1756,7 +2032,7 @@
                 {
                   "src": "media/general-20261208-tree-focus-basic-20261216.png",
                   "caption": "Переход к найденной ветви",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-a787ff58332c.png"
                 }
               ],
               "images_export_only": false,
@@ -1802,7 +2078,7 @@
                 {
                   "src": "media/general-20261208-navigation-scale-basic-20261216.png",
                   "caption": "Выбор масштаба схемы",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-10c7d3a0cb96.png"
                 }
               ],
               "images_export_only": false,
@@ -1825,7 +2101,7 @@
                 {
                   "src": "media/guide-20261216-tree-type-menu.png",
                   "caption": "Типы элементов в структуре рудника",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-a85b6bd00fe3.png"
                 }
               ],
               "images_export_only": false,
@@ -1848,7 +2124,7 @@
                 {
                   "src": "media/guide-20261216-tree-object-hidden.png",
                   "caption": "Скрытый на схеме объект в дереве",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-236b0be64b77.png"
                 }
               ],
               "images_export_only": false,
@@ -1870,7 +2146,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-navigation-basic-20261216.mp4",
+              "src": "media/general-20261208-navigation-basic-20261216-readable.mp4",
               "caption": "Поиск ветви и изменение масштаба",
               "tab": "",
               "poster": ""
@@ -1934,7 +2210,7 @@
                 {
                   "src": "media/general-20261208-view-profile-basic-20261216.png",
                   "caption": "Профиль схемы",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-16ce65649ef6.png"
                 },
                 {
                   "src": "media/general-20261208-view-3d-basic-20261216.png",
@@ -2043,7 +2319,7 @@
                 {
                   "src": "media/general-20261208-view-menu-basic-20261216.png",
                   "caption": "Слои и размеры элементов в меню вида",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-0cfdeba6b416.png"
                 }
               ],
               "images_export_only": false,
@@ -2179,7 +2455,7 @@
                 {
                   "src": "media/general-20261208-3d-menu-basic-20261216.png",
                   "caption": "Параметры вида 3D",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-860a64627e47.png"
                 }
               ],
               "images_export_only": false,
@@ -2219,7 +2495,7 @@
                 {
                   "src": "media/general-20261208-3d-views-basic-20261216.png",
                   "caption": "Сохранение текущего вида",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-be4cd0b1c373.png"
                 }
               ],
               "images_export_only": false,
@@ -2242,7 +2518,7 @@
                 {
                   "src": "media/general-20261208-3d-bookmark-basic-20261216.png",
                   "caption": "Сохранённый ракурс в меню «Виды»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-8346c3debd07.png"
                 }
               ],
               "images_export_only": false,
@@ -2281,7 +2557,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-3d-control-basic-20261216.mp4",
+              "src": "media/general-20261208-3d-control-basic-20261216-readable.mp4",
               "caption": "Меню вида 3D и сохранение ракурса",
               "tab": "",
               "poster": ""
@@ -2323,7 +2599,7 @@
                 {
                   "src": "media/general-20261208-selection-one-basic-20261216.png",
                   "caption": "Свойства одной ветви",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-595b36cd1ede.png"
                 }
               ],
               "images_export_only": false,
@@ -2346,7 +2622,7 @@
                 {
                   "src": "media/general-20261208-selection-many-basic-20261216.png",
                   "caption": "Свойства нескольких выделенных ветвей",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-ed4a17a7f0b4.png"
                 }
               ],
               "images_export_only": false,
@@ -2369,7 +2645,7 @@
                 {
                   "src": "media/general-20261208-selection-context-basic-20261216.png",
                   "caption": "Контекстная вкладка «Ветви»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-c3a41944b3ec.png"
                 }
               ],
               "images_export_only": false,
@@ -2509,7 +2785,7 @@
                 {
                   "src": "media/general-20261208-undo-journal-basic-20261216.png",
                   "caption": "Журнал действий открытого проекта",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-210170556fd1.png"
                 }
               ],
               "images_export_only": false,
@@ -2686,7 +2962,7 @@
                 {
                   "src": "media/general-20261208-floating-window-basic-20261216.png",
                   "caption": "Плавающее окно справочника",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-aef808826115.png"
                 }
               ],
               "images_export_only": false,
@@ -2725,7 +3001,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-panels-basic-20261216.mp4",
+              "src": "media/general-20261208-panels-basic-20261216-readable.mp4",
               "caption": "Сворачивание панелей и открытие окна справочника",
               "tab": "",
               "poster": ""
@@ -2808,12 +3084,12 @@
                 {
                   "src": "media/general-20261208-refbook-new-row-basic-20261216.png",
                   "caption": "Новая строка справочника",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-1baff67c36e5.png"
                 },
                 {
                   "src": "media/general-20261208-refbook-row-saved-basic-20261216.png",
                   "caption": "Сохранённая запись справочника",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-e1762362870d.png"
                 }
               ],
               "images_export_only": false,
@@ -2853,7 +3129,7 @@
                 {
                   "src": "media/general-20261208-refbook-catalog-picker-basic-20261216.png",
                   "caption": "Выбор записей каталога для справочника",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-3cceece7b44e.png"
                 }
               ],
               "images_export_only": false,
@@ -2892,7 +3168,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-refbook-basic-20261216.mp4",
+              "src": "media/general-20261208-refbook-basic-20261216-readable.mp4",
               "caption": "Открытие справочника, новая строка и выбор из каталога",
               "tab": "",
               "poster": ""
@@ -2953,7 +3229,7 @@
                 {
                   "src": "media/general-20261208-refbook-apply-branches-basic-20261216.png",
                   "caption": "Обновление ветвей проекта из справочников",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-7f238b302f9b.png"
                 }
               ],
               "images_export_only": false,
@@ -2976,7 +3252,7 @@
                 {
                   "src": "media/general-20261208-refbook-apply-norms-basic-20261216.png",
                   "caption": "Применение норм к расчёту",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-5550da9eb637.png"
                 }
               ],
               "images_export_only": false,
@@ -3099,7 +3375,7 @@
                 {
                   "src": "media/general-20261208-catalog-pipes.png",
                   "caption": "Каталог «Трубы»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-62283b7cca43.png"
                 }
               ],
               "images_export_only": false,
@@ -3122,7 +3398,7 @@
                 {
                   "src": "media/general-20261208-catalog-search.png",
                   "caption": "Поиск записи в каталоге",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-9da8da791d4a.png"
                 }
               ],
               "images_export_only": false,
@@ -3178,7 +3454,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-catalog.mp4",
+              "src": "media/general-20261210-catalog-readable.mp4",
               "caption": "Выбор каталога и поиск записи",
               "tab": "",
               "poster": ""
@@ -3221,7 +3497,7 @@
                 {
                   "src": "media/general-20261208-refbook-excel-basic-20261216.png",
                   "caption": "Команды обмена справочником через Excel",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-d042ca3e06d6.png"
                 }
               ],
               "images_export_only": false,
@@ -3278,7 +3554,7 @@
                 {
                   "src": "media/general-20261208-refbook-excel-preview-basic-20261216.png",
                   "caption": "Предпросмотр импорта файла Excel",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-c887aa5aae37.png"
                 }
               ],
               "images_export_only": false,
@@ -3317,7 +3593,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-excel-basic-20261216.mp4",
+              "src": "media/general-20261208-excel-basic-20261216-readable.mp4",
               "caption": "Выгрузка справочника, шаблон и проверка файла Excel",
               "tab": "",
               "poster": ""
@@ -3580,7 +3856,7 @@
                 {
                   "src": "media/general-20261208-print-settings-basic-20261216.png",
                   "caption": "Окно «Печать схемы»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-1bfe0d1f110b.png"
                 }
               ],
               "images_export_only": false,
@@ -3637,7 +3913,7 @@
                 {
                   "src": "media/general-20261208-print-fit-basic-20261216.png",
                   "caption": "Схема, вписанная в альбомный лист",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-91d4da7f2b4f.png"
                 }
               ],
               "images_export_only": false,
@@ -3710,7 +3986,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-print-basic-20261216.mp4",
+              "src": "media/general-20261210-print-basic-20261216-readable.mp4",
               "caption": "Размещение схемы на листе и сохранение PDF",
               "tab": "",
               "poster": ""
@@ -3791,7 +4067,7 @@
                 {
                   "src": "media/general-20261208-png-command-basic-20261216.png",
                   "caption": "Команда «Экспорт PNG»",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-cd1de256d804.png"
                 }
               ],
               "images_export_only": false,
@@ -3855,7 +4131,7 @@
                 {
                   "src": "media/general-20261208-hotkeys.png",
                   "caption": "Сочетания клавиш в настройках",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-0ea1217a9aa6.png"
                 }
               ],
               "images_export_only": false,
@@ -3878,7 +4154,7 @@
                 {
                   "src": "media/general-20261208-hotkey-search.png",
                   "caption": "Поиск команды по названию",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-d0582c66de32.png"
                 }
               ],
               "images_export_only": false,
@@ -3901,7 +4177,7 @@
                 {
                   "src": "media/general-20261208-hotkey-edit.png",
                   "caption": "Редактирование сочетаний команды",
-                  "preview_src": ""
+                  "preview_src": "media/guide-20261216-detail-c1e0d392eb57.png"
                 }
               ],
               "images_export_only": false,
@@ -3957,7 +4233,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-hotkeys.mp4",
+              "src": "media/general-20261208-hotkeys-readable.mp4",
               "caption": "Поиск команды и открытие редактирования сочетаний",
               "tab": "",
               "poster": ""
@@ -5069,7 +5345,7 @@
                   {
                     "src": "media/model-20261209-t01_empty-basic-20261216.png",
                     "caption": "Окно проекта в режиме редактирования",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-c1f3d8111103.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5151,7 +5427,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-levels-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-levels-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Горизонты",
                 "tab": "",
                 "poster": ""
@@ -5175,7 +5451,7 @@
                   {
                     "src": "media/model-20261209-level-menu-basic-20261216.png",
                     "caption": "Меню создания горизонта и участка",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-0d69fda789ad.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5207,7 +5483,7 @@
                   {
                     "src": "media/model-20261209-t03_new_level-basic-20261216.png",
                     "caption": "Свойства нового горизонта",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-78636d65f293.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5239,7 +5515,7 @@
                   {
                     "src": "media/model-20261209-t02_level_props-basic-20261216.png",
                     "caption": "Наименование и высотная отметка горизонта",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4ff46b98763e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5271,7 +5547,7 @@
                   {
                     "src": "media/guide-20261216-level-delete.png",
                     "caption": "Удаление горизонта с дочерними элементами",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-c08e167b97eb.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5376,7 +5652,7 @@
                   {
                     "src": "media/model-20261209-district-video-basic-20261216.png",
                     "caption": "Новый участок в структуре рудника",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-366ae8994c29.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5434,12 +5710,12 @@
                   {
                     "src": "media/model-20261209-district-bind-basic-20261216.png",
                     "caption": "Команда привязки выделенных ветвей к участку",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-63dc58b7a313.png"
                   },
                   {
                     "src": "media/model-20261209-district-bound-basic-20261216.png",
                     "caption": "Ветвь в составе выбранного участка",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-caedd67787d1.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5471,7 +5747,7 @@
                   {
                     "src": "media/guide-20261216-district-delete.png",
                     "caption": "Подтверждение удаления участка",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-70c313f21aa0.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5524,7 +5800,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-profile-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-profile-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Сечение ветви из справочника",
                 "tab": "",
                 "poster": ""
@@ -5574,7 +5850,7 @@
                   {
                     "src": "media/model-20261209-t19_section-basic-20261216.png",
                     "caption": "Выбор сечения в свойствах ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-720d124880b3.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5606,7 +5882,7 @@
                   {
                     "src": "media/model-20261209-profile-picked-basic-20261216.png",
                     "caption": "Сечение после выбора записи справочника",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-5d56c8946cb0.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5712,7 +5988,7 @@
                   {
                     "src": "media/model-20261209-t13_add_branch-basic-20261216.png",
                     "caption": "Кнопка добавления ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4ec6f2124372.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5744,7 +6020,7 @@
                   {
                     "src": "media/model-20261209-t14_draft-basic-20261216.png",
                     "caption": "Построение ветви на плане",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-57880eb235a2.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5776,7 +6052,7 @@
                   {
                     "src": "media/model-20261209-branch-video-basic-20261216.png",
                     "caption": "Ветвь после завершения построения",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-ea7e1ebaf37e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5808,7 +6084,7 @@
                   {
                     "src": "media/model-20261209-t15_rename-basic-20261216.png",
                     "caption": "Наименование ветви в свойствах",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-435d3bb4d308.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5888,7 +6164,7 @@
                   {
                     "src": "media/model-20261209-branch-menu-basic-20261216.png",
                     "caption": "Режимы добавления ветвей",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-39e4b03c2ada.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5920,7 +6196,7 @@
                   {
                     "src": "media/model-20261209-chain-final-basic-20261216.png",
                     "caption": "Результат последовательного построения ветвей",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-85d7179ce80e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6023,7 +6299,7 @@
                   {
                     "src": "media/model-20261209-coords-empty-basic-20261216.png",
                     "caption": "Окно создания ветви по координатам",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-04b3e4585dfc.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6055,7 +6331,7 @@
                   {
                     "src": "media/model-20261209-t04_coords-basic-20261216.png",
                     "caption": "Наименование и координаты узлов ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4a051f6735e6.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6113,7 +6389,7 @@
                   {
                     "src": "media/model-20261209-t05_drift680-basic-20261216.png",
                     "caption": "Ветвь, созданная по координатам",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-52ddd8dc796e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6169,6 +6445,20 @@
               "step": null
             },
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-shaft-create.mp4",
+                "caption": "Построение ствола и проверка координат"
+              }
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-shaft-type.mp4",
+                "caption": "Выбор типа и проверка сечения ствола"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -6211,7 +6501,7 @@
                   {
                     "src": "media/model-20261209-t10a_shaft_tool-basic-20261216.png",
                     "caption": "Инструмент ствола в меню",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4071e2f278fd.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6243,7 +6533,7 @@
                   {
                     "src": "media/guide-20261216-shaft-target.png",
                     "caption": "Выбор второго горизонта ствола",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-24ad078ad304.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6273,9 +6563,9 @@
                 "text": "В панели «Структура рудника» раскройте «Стволы» и выберите созданную ветвь. В блоке «Общие» панели «Свойства» проверьте наименование и группу «Координаты». У вертикального ствола X и Y концов совпадают, Z соответствуют отметкам выбранных горизонтов. Проверьте длину ветви.",
                 "images": [
                   {
-                    "src": "media/guide-20261216-shaft-coordinates.png",
-                    "caption": "Координаты и длина созданного ствола",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-shaft-coordinates-new.png",
+                    "preview_src": "media/guide-20261216-media-shaft-coordinates-new-detail.png",
+                    "caption": "Координаты концов и длина ствола 100 м"
                   }
                 ],
                 "images_export_only": false,
@@ -6305,9 +6595,14 @@
                 "text": "В блоке «Общие» нажмите «Выбрать из справочника» у поля «Тип ветви». Дважды нажмите подходящий тип с признаком «Является стволом». Если список пуст, добавьте нужную запись через «Добавить из каталога» или заполните справочник проекта «Стволы и ветви». В блоке «Сечение и поверхность» проверьте профиль и размеры по исходным данным. Инструмент «Ствол» создаёт геометрию, тип ветви назначается отдельно.",
                 "images": [
                   {
-                    "src": "media/guide-20261216-shaft-created.png",
-                    "caption": "Созданный ствол в дереве и его тип",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-shaft-type-list-new.png",
+                    "preview_src": "media/guide-20261216-media-shaft-type-list-new-detail.png",
+                    "caption": "Тип с признаком «Является стволом»"
+                  },
+                  {
+                    "src": "media/guide-20261216-media-shaft-profile-new.png",
+                    "preview_src": "media/guide-20261216-media-shaft-profile-new-detail.png",
+                    "caption": "Круглое сечение созданного ствола"
                   }
                 ],
                 "images_export_only": false,
@@ -6355,6 +6650,13 @@
           "ordered": false,
           "blocks": [
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-surface.mp4",
+                "caption": "Связь внешнего узла с атмосферой"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -6366,12 +6668,12 @@
                 "id": "model-surface-s1",
                 "title": "Постройте ветвь до поверхности",
                 "navigation_title": "Построить ветвь до поверхности",
-                "text": "Через «Добавить по координатам» на вкладке «Модель» создайте ветвь с отметками подземного конца и выхода на поверхность. В окне координат нажмите «Сохранить».",
+                "text": "Постройте ветвь с отметками подземного конца и выхода на поверхность. Для ввода точек используйте «Добавить по координатам» на вкладке «Модель» и нажмите «Сохранить». Если обе отметки заданы горизонтами, используйте инструмент «Ствол».",
                 "images": [
                   {
-                    "src": "media/model-20261209-t11_coords_shafts-basic-20261216.png",
-                    "caption": "Координаты ветвей до поверхности",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-shaft-coordinates-new.png",
+                    "preview_src": "media/guide-20261216-media-shaft-coordinates-new-detail.png",
+                    "caption": "Подземная отметка и отметка выхода на поверхность"
                   }
                 ],
                 "images_export_only": false,
@@ -6401,9 +6703,9 @@
                 "text": "Выберите внешний узел выхода на поверхность на схеме. В блоке «Вентиляция» панели «Свойства» установите «Связь с атмосферой» в значение «Да». Для изменения данных включите «Редактирование» в строке состояния.",
                 "images": [
                   {
-                    "src": "media/basic-20261216-node-atmosphere.jpg",
-                    "caption": "Поле «Связь с атмосферой» в свойствах узла",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-surface-atmosphere-yes.png",
+                    "preview_src": "media/guide-20261216-media-surface-atmosphere-yes-detail.png",
+                    "caption": "Связь с атмосферой и температура атмосферы 15 °C"
                   }
                 ],
                 "images_export_only": false,
@@ -6532,7 +6834,7 @@
                   {
                     "src": "media/model-20261209-junction-video-basic-20261216.png",
                     "caption": "Примыкание выработки к штреку",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4ee8b0eeb0f5.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6564,7 +6866,7 @@
                   {
                     "src": "media/model-20261209-t16_connected-basic-20261216.png",
                     "caption": "Соседние ветви в свойствах",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-fca3d957dc48.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6641,7 +6943,7 @@
                   {
                     "src": "media/model-20261209-geometry-points-basic-20261216.png",
                     "caption": "Узлы выбранной ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-66c562a14049.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6673,7 +6975,7 @@
                   {
                     "src": "media/model-20261209-move-video-basic-20261216.png",
                     "caption": "Ветвь после перемещения",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4e4bc527f571.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6752,7 +7054,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-nodes-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-nodes-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Координаты и внутренние узлы",
                 "tab": "",
                 "poster": ""
@@ -6776,7 +7078,7 @@
                   {
                     "src": "media/model-20261209-geometry-points-basic-20261216.png",
                     "caption": "Координаты точек ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-66c562a14049.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6834,7 +7136,7 @@
                   {
                     "src": "media/model-20261209-nodes-video-basic-20261216.png",
                     "caption": "Внутренний узел ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-794898273c27.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6913,7 +7215,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-split-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-split-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Деление ветви",
                 "tab": "",
                 "poster": ""
@@ -6937,7 +7239,7 @@
                   {
                     "src": "media/model-20261209-split-tool-basic-20261216.png",
                     "caption": "Кнопка деления ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-b8af87d417f6.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6969,7 +7271,7 @@
                   {
                     "src": "media/model-20261209-split-video-basic-20261216.png",
                     "caption": "Две части разделённой ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-0b3bd94e3991.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7082,7 +7384,7 @@
                   {
                     "src": "media/model-20261209-branches-context-basic-20261216.png",
                     "caption": "Команды вкладки «Ветви»",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-0c9d357c8b31.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7114,7 +7416,7 @@
                   {
                     "src": "media/model-20261209-merge-video-basic-20261216.png",
                     "caption": "Ветвь после объединения",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-dc6220ff858b.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7193,7 +7495,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-connect-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-connect-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Соединение и отсоединение ветвей",
                 "tab": "",
                 "poster": ""
@@ -7217,7 +7519,7 @@
                   {
                     "src": "media/model-20261209-branches-context-basic-20261216.png",
                     "caption": "Выделение ветвей и команды соединения",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-0c9d357c8b31.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7249,7 +7551,7 @@
                   {
                     "src": "media/model-20261209-connect-video-basic-20261216.png",
                     "caption": "Сведения о соединении ветвей",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-1b8949247049.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7281,7 +7583,7 @@
                   {
                     "src": "media/model-20261209-detach-result-basic-20261216.png",
                     "caption": "Сведения после отсоединения ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-8be17822e00d.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7334,7 +7636,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-reverse-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-reverse-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Направление ветви",
                 "tab": "",
                 "poster": ""
@@ -7384,7 +7686,7 @@
                   {
                     "src": "media/model-20261209-reverse-video-basic-20261216.png",
                     "caption": "Направление выбранной ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-035b731bb429.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7442,7 +7744,7 @@
                   {
                     "src": "media/guide-20261216-object-direction-command.png",
                     "caption": "Смена направления выбранного объекта",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-6d63cd668b26.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7545,7 +7847,7 @@
                   {
                     "src": "media/model-20261209-clipboard-video-basic-20261216.png",
                     "caption": "Размещение копии ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-9875f47680f8.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7577,7 +7879,7 @@
                   {
                     "src": "media/model-20261209-delete-confirm-basic-20261216.png",
                     "caption": "Подтверждение удаления выбранной копии",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-f0fc5f620172.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7609,7 +7911,7 @@
                   {
                     "src": "media/model-20261209-delete-result-basic-20261216.png",
                     "caption": "Результат удаления выбранной копии",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-44443fb4b3e0.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7662,7 +7964,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-measure-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-measure-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Измерение расстояния",
                 "tab": "",
                 "poster": ""
@@ -7686,7 +7988,7 @@
                   {
                     "src": "media/model-20261209-measure-tool-basic-20261216.png",
                     "caption": "Инструмент измерения расстояния",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-083ad151c465.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7718,7 +8020,7 @@
                   {
                     "src": "media/model-20261209-measure-video-basic-20261216.png",
                     "caption": "Расстояние между точками на плане",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-f400686c2e37.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7790,6 +8092,20 @@
           "ordered": false,
           "blocks": [
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-branch-section.mp4",
+                "caption": "Сечение и расчёт сопротивления по геометрии"
+              }
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-branch-resistance.mp4",
+                "caption": "Ручное сопротивление и проверка результата"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -7806,7 +8122,7 @@
                   {
                     "src": "media/model-20261209-branch-general-basic-20261216.png",
                     "caption": "Общие свойства ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-7650c6dcc7f9.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7836,9 +8152,9 @@
                 "text": "В панели «Свойства» раскройте «Сечение и поверхность». Выберите поперечное сечение и проверьте площадь и периметр. В группе «Крепь» выберите поверхность и задайте коэффициент шероховатости по исходным данным.",
                 "images": [
                   {
-                    "src": "media/basic-20261216-resistance.jpg",
-                    "caption": "Поперечное сечение, поверхность и шероховатость",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-branch-section-assigned.png",
+                    "preview_src": "media/guide-20261216-media-branch-section-assigned-detail.png",
+                    "caption": "Круглое сечение, площадь и периметр ветви"
                   }
                 ],
                 "images_export_only": false,
@@ -7868,9 +8184,14 @@
                 "text": "В блоке «Общие» панели «Свойства» проверьте длину ветви. В блоке «Сечение и поверхность» проверьте строку «Сопротивление задаётся». Для ручного задания заполните «Сопротивление задано вручную» в указанных у поля единицах. Для расчёта по геометрии очистите ручное значение. После изменения исходных данных повторите расчёт на вкладке «Расчёты» и проверьте «Сопротивление R» в группе «Результаты» блока «Вентиляция».",
                 "images": [
                   {
-                    "src": "media/basic-20261216-manual-resistance.jpg",
-                    "caption": "Источник и ручное значение сопротивления",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-branch-manual-resistance.png",
+                    "preview_src": "media/guide-20261216-media-branch-manual-resistance-detail.png",
+                    "caption": "Ручное значение сопротивления 0,02 кМюрг"
+                  },
+                  {
+                    "src": "media/guide-20261216-media-branch-geometry-result.png",
+                    "preview_src": "media/guide-20261216-media-branch-geometry-result-detail.png",
+                    "caption": "Сопротивление после перехода к расчёту по геометрии"
                   }
                 ],
                 "images_export_only": false,
@@ -7905,140 +8226,7 @@
         },
         {
           "paragraphs": [],
-          "steps": [
-            {
-              "id": "model-ventilation-scenarios-s1",
-              "title": "Откройте сценарии",
-              "navigation_title": "Открыть сценарии",
-              "text": "В строке состояния включите «Редактирование». На вкладке «Модель» в группе «Проветривание» нажмите кнопку с названием текущего сценария. Откроется окно «Сценарии проветривания». У применённого сценария стоит отметка «Текущий».",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenarios-apply.png",
-                  "caption": "Список сценариев проветривания",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-ventilation-scenarios-s2",
-              "title": "Выберите способ создания",
-              "navigation_title": "Выбрать способ создания",
-              "text": "В окне «Сценарии проветривания» нажмите «Добавить». Выберите «Создать точную копию текущего сценария», чтобы сохранить его свойства объектов, или «Создать сценарий со значениями по умолчанию», чтобы начать с исходных значений свойств. Геометрия сети сохраняется в обоих случаях.",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenarios-create-options.png",
-                  "caption": "Способы создания сценария",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-ventilation-scenarios-s3",
-              "title": "Задайте название",
-              "navigation_title": "Задать название сценария",
-              "text": "В появившемся поле «Наименование» введите название и нажмите Enter. Новый сценарий появится в списке и станет текущим. Для переименования существующего сценария нажмите «Редактировать» в его строке, измените название и нажмите Enter.",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenarios-create-name.png",
-                  "caption": "Название нового сценария",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-ventilation-scenarios-s4",
-              "title": "Примените сценарий",
-              "navigation_title": "Применить сценарий",
-              "text": "В окне «Сценарии проветривания» нажмите переключатель слева от нужного названия. Проверьте отметку «Текущий» и название на вкладке «Модель». Программа применит свойства объектов выбранного сценария. При необходимости повторите расчёт на вкладке «Расчёты».",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenario-active.png",
-                  "caption": "Применённый сценарий проветривания",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-ventilation-scenarios-s5",
-              "title": "Сохраните изменения",
-              "navigation_title": "Сохранить сценарии",
-              "text": "Закройте окно сценариев. Откройте меню «Проект» и нажмите «Сохранить» или используйте Ctrl+S. После повторного открытия проекта проверьте список сценариев и их свойства.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-ventilation-scenarios-s6",
-              "title": "Удалите ненужный сценарий",
-              "navigation_title": "Удалить сценарий",
-              "text": "В окне «Сценарии проветривания» нажмите «Удалить» в строке ненужного сценария. Проверьте название в подтверждении и нажмите «Да». При удалении текущего сценария программа применит оставшийся сценарий. Последний сценарий удалить нельзя.",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenarios-delete.png",
-                  "caption": "Подтверждение удаления сценария",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            }
-          ],
+          "steps": [],
           "warnings": [],
           "note": null,
           "table": null,
@@ -8047,143 +8235,80 @@
           "videos": [],
           "items": [],
           "ordered": false,
-          "blocks": [],
-          "hidden": false,
-          "navigation_group": "model-topic-properties",
-          "id": "model-ventilation-scenarios",
-          "title": "Сценарии проветривания",
-          "navigation_title": "Создать и применить сценарий проветривания",
-          "description": "",
-          "links": [
-            "model-scenario-properties",
-            "results-solve",
-            "project-drafts"
-          ],
-          "requires": {
-            "authenticated": false,
-            "all": [],
-            "any": []
-          },
-          "variants": {},
-          "audiences": [],
-          "offline_allowed": true,
-          "reference_ids": []
-        },
-        {
-          "paragraphs": [],
-          "steps": [
+          "blocks": [
             {
-              "id": "model-scenario-properties-s1",
-              "title": "Выберите объект",
-              "navigation_title": "Выбрать объект",
-              "text": "Включите «Редактирование» и выберите объект на схеме или в панели «Структура рудника». В панели «Свойства» раскройте блок «Вентиляция». Проверьте поле «Сценарий проветривания».",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenario-property-current.png",
-                  "caption": "Сценарий в свойствах объекта",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
+              "type": "paragraph",
+              "text": "В группе «Проветривание» вкладки «Модель» показано название текущего режима. В импортированном проекте оно может выглядеть как «Режим проветривания 1»."
             },
             {
-              "id": "model-scenario-properties-s2",
-              "title": "Выберите сценарий свойств",
-              "navigation_title": "Выбрать сценарий свойств",
-              "text": "В поле «Сценарий проветривания» выберите сценарий, свойства которого нужно изменить. Этот выбор относится к карточке объекта. Текущий сценарий всей сети меняется в окне «Сценарии проветривания» на вкладке «Модель».",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenario-property-select.png",
-                  "caption": "Выбор сценария для редактирования свойств",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-ventilation-mode.mp4",
+                "caption": "Смена текущего режима и проверка нового расхода"
+              }
             },
             {
-              "id": "model-scenario-properties-s3",
-              "title": "Измените параметры",
-              "navigation_title": "Изменить параметры сценария",
-              "text": "Заполните нужные поля и подтвердите значения клавишей Enter или переходом в другое поле. Например, у вентилятора с типом «Постоянный напор» измените «Напор». В блоке «Программа» проверьте «Остановлен». Установленный признак означает остановленный вентилятор.",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenario-property-edit.png",
-                  "caption": "Напор вентилятора в другом сценарии",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-mode-s1",
+                "title": "Выберите режим",
+                "navigation_title": "Выбрать режим",
+                "text": "Нажмите кнопку с текущим названием в группе «Проветривание». В окне «Сценарии проветривания» отметьте нужную строку. У неё появится признак «Текущий», название на кнопке изменится. Закройте окно.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-mode-selected.png",
+                    "preview_src": "media/guide-20261216-media-mode-selected-detail.png",
+                    "caption": "Усиленный режим выбран текущим"
+                  }
+                ]
+              }
             },
             {
-              "id": "model-scenario-properties-s4",
-              "title": "Проверьте значения",
-              "navigation_title": "Проверить значения по сценариям",
-              "text": "В поле «Сценарий проветривания» переключитесь на исходный сценарий и проверьте его значения. Вернитесь к изменённому сценарию и проверьте сохранённые параметры. Для расчёта изменённого режима примените его в окне «Сценарии проветривания», затем запустите расчёт. Сохраните проект.",
-              "images": [
-                {
-                  "src": "media/guide-20261216-scenario-property-check.png",
-                  "caption": "Значение напора в исходном сценарии",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-mode-s2",
+                "title": "Пересчитайте сеть",
+                "navigation_title": "Пересчитать сеть",
+                "text": "На вкладке «Расчёты» нажмите «Запустить расчёт» или нажмите F9 в окне проекта. Дождитесь сообщения о завершении расчёта. После смены режима прежние результаты требуют обновления."
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-mode-s3",
+                "title": "Проверьте результат",
+                "navigation_title": "Проверить результат режима",
+                "text": "Выберите ветвь и в панели «Свойства» откройте «Вентиляция». В группе «Результаты» проверьте расход, скорость и давление. При сравнении режимов выбирайте одну и ту же ветвь и выполняйте расчёт после каждого переключения.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-mode-working-results.png",
+                    "preview_src": "media/guide-20261216-media-mode-working-results-detail.png",
+                    "caption": "Результаты ветви A в рабочем режиме"
+                  },
+                  {
+                    "src": "media/guide-20261216-media-mode-amplified-results.png",
+                    "preview_src": "media/guide-20261216-media-mode-amplified-results-detail.png",
+                    "caption": "Результаты ветви A в усиленном режиме"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "note",
+              "text": "Поле «Сценарий проветривания» в свойствах объекта переключает редактируемые параметры. Текущий режим всей сети выбирается в окне «Сценарии проветривания»."
             }
           ],
-          "warnings": [],
-          "note": null,
-          "table": null,
-          "images": [],
-          "images_export_only": false,
-          "videos": [],
-          "items": [],
-          "ordered": false,
-          "blocks": [],
           "hidden": false,
           "navigation_group": "model-topic-properties",
-          "id": "model-scenario-properties",
-          "title": "Свойства объекта в сценарии проветривания",
-          "navigation_title": "Изменить свойства в сценарии проветривания",
+          "id": "model-ventilation-mode",
+          "title": "Текущий режим проветривания",
+          "navigation_title": "Выбрать текущий режим проветривания",
           "description": "",
           "links": [
             "model-ventilation-scenarios",
-            "model-fan",
-            "results-table"
+            "model-scenario-properties",
+            "results-solve",
+            "results-branch"
           ],
           "requires": {
             "authenticated": false,
@@ -8207,6 +8332,358 @@
           "items": [],
           "ordered": false,
           "blocks": [
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-scenarios-create.mp4",
+                "caption": "Создание и сохранение сценария проветривания"
+              }
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-scenarios-delete.mp4",
+                "caption": "Применение другого сценария и удаление учебного"
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-scenarios-s1",
+                "title": "Откройте сценарии",
+                "navigation_title": "Открыть сценарии",
+                "text": "В строке состояния включите «Редактирование». На вкладке «Модель» в группе «Проветривание» нажмите кнопку с названием текущего сценария. Откроется окно «Сценарии проветривания». У применённого сценария стоит отметка «Текущий».",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenarios-list.png",
+                    "preview_src": "media/guide-20261216-media-scenarios-list-detail.png",
+                    "caption": "Два сценария и текущий рабочий режим"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-scenarios-s2",
+                "title": "Выберите способ создания",
+                "navigation_title": "Выбрать способ создания",
+                "text": "В окне «Сценарии проветривания» нажмите «Добавить». Выберите «Создать точную копию текущего сценария», чтобы сохранить его свойства объектов, или «Создать сценарий со значениями по умолчанию», чтобы начать с исходных значений свойств. Геометрия сети сохраняется в обоих случаях.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenarios-options.png",
+                    "preview_src": "media/guide-20261216-media-scenarios-options-detail.png",
+                    "caption": "Копия текущего сценария или значения по умолчанию"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-scenarios-s3",
+                "title": "Задайте название",
+                "navigation_title": "Задать название сценария",
+                "text": "В появившемся поле «Наименование» введите название и нажмите Enter. Новый сценарий появится в списке и станет текущим. Для переименования существующего сценария нажмите «Редактировать» в его строке, измените название и нажмите Enter.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenarios-created.png",
+                    "preview_src": "media/guide-20261216-media-scenarios-created-detail.png",
+                    "caption": "Сценарий с заданным названием"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-scenarios-s4",
+                "title": "Примените сценарий",
+                "navigation_title": "Применить сценарий",
+                "text": "В окне «Сценарии проветривания» нажмите переключатель слева от нужного названия. Проверьте отметку «Текущий» и название на вкладке «Модель». Программа применит свойства объектов выбранного сценария. При необходимости повторите расчёт на вкладке «Расчёты».",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenarios-applied.png",
+                    "preview_src": "media/guide-20261216-media-scenarios-applied-detail.png",
+                    "caption": "Рабочий режим применён к сети"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-scenarios-s5",
+                "title": "Сохраните изменения",
+                "navigation_title": "Сохранить сценарии",
+                "text": "Закройте окно сценариев. Откройте меню «Проект» и нажмите «Сохранить» или используйте Ctrl+S. После повторного открытия проекта проверьте список сценариев и их свойства.",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-ventilation-scenarios-s6",
+                "title": "Удалите ненужный сценарий",
+                "navigation_title": "Удалить сценарий",
+                "text": "В окне «Сценарии проветривания» нажмите «Удалить» в строке ненужного сценария. Проверьте название в подтверждении и нажмите «Да». При удалении текущего сценария программа применит оставшийся сценарий. Последний сценарий удалить нельзя.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenarios-delete-confirm.png",
+                    "preview_src": "media/guide-20261216-media-scenarios-delete-confirm-detail.png",
+                    "caption": "Подтверждение удаления учебного сценария"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            }
+          ],
+          "hidden": false,
+          "navigation_group": "model-topic-properties",
+          "id": "model-ventilation-scenarios",
+          "title": "Сценарии проветривания",
+          "navigation_title": "Создать и применить сценарий проветривания",
+          "description": "",
+          "links": [
+            "model-scenario-properties",
+            "results-solve",
+            "project-drafts",
+            "model-ventilation-mode"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-scenario-properties.mp4",
+                "caption": "Параметры вентилятора в двух сценариях"
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-scenario-properties-s1",
+                "title": "Выберите объект",
+                "navigation_title": "Выбрать объект",
+                "text": "Включите «Редактирование» и выберите объект на схеме или в панели «Структура рудника». В панели «Свойства» раскройте блок «Вентиляция». Проверьте поле «Сценарий проветривания».",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenario-pressure-working.png",
+                    "preview_src": "media/guide-20261216-media-scenario-pressure-working-detail.png",
+                    "caption": "Напор вентилятора в рабочем режиме"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-scenario-properties-s2",
+                "title": "Выберите сценарий свойств",
+                "navigation_title": "Выбрать сценарий свойств",
+                "text": "В поле «Сценарий проветривания» выберите сценарий, свойства которого нужно изменить. Этот выбор относится к карточке объекта. Текущий сценарий всей сети меняется в окне «Сценарии проветривания» на вкладке «Модель».",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-scenario-property-select.png",
+                    "caption": "Выбор сценария для редактирования свойств",
+                    "preview_src": "media/guide-20261216-detail-206954659ec7.png"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-scenario-properties-s3",
+                "title": "Измените параметры",
+                "navigation_title": "Изменить параметры сценария",
+                "text": "Заполните нужные поля и подтвердите значения клавишей Enter или переходом в другое поле. Например, у вентилятора с типом «Постоянный напор» измените «Напор». В блоке «Программа» проверьте «Остановлен». Установленный признак означает остановленный вентилятор.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenario-pressure-edited.png",
+                    "preview_src": "media/guide-20261216-media-scenario-pressure-edited-detail.png",
+                    "caption": "Напор 150 Па в усиленном режиме"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-scenario-properties-s4",
+                "title": "Проверьте значения",
+                "navigation_title": "Проверить значения по сценариям",
+                "text": "В поле «Сценарий проветривания» переключитесь на исходный сценарий и проверьте его значения. Вернитесь к изменённому сценарию и проверьте сохранённые параметры. Для расчёта изменённого режима примените его в окне «Сценарии проветривания», затем запустите расчёт. Сохраните проект.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-scenario-pressure-working.png",
+                    "preview_src": "media/guide-20261216-media-scenario-pressure-working-detail.png",
+                    "caption": "В рабочем режиме сохранён напор 100 Па"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            }
+          ],
+          "hidden": false,
+          "navigation_group": "model-topic-properties",
+          "id": "model-scenario-properties",
+          "title": "Свойства объекта в сценарии проветривания",
+          "navigation_title": "Изменить свойства в сценарии проветривания",
+          "description": "",
+          "links": [
+            "model-ventilation-scenarios",
+            "model-fan",
+            "results-table",
+            "model-ventilation-mode"
+          ],
+          "requires": {
+            "authenticated": false,
+            "all": [],
+            "any": []
+          },
+          "variants": {},
+          "audiences": [],
+          "offline_allowed": true,
+          "reference_ids": []
+        },
+        {
+          "paragraphs": [],
+          "steps": [],
+          "warnings": [],
+          "note": null,
+          "table": null,
+          "images": [],
+          "images_export_only": false,
+          "videos": [],
+          "items": [],
+          "ordered": false,
+          "blocks": [
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-ventilation-parameters.mp4",
+                "caption": "Состояние ветви и допустимая скорость"
+              }
+            },
             {
               "type": "step",
               "text": "",
@@ -8248,9 +8725,14 @@
                 "text": "В блоке «Общие» панели «Свойства» задайте состояние ветви. В блоке «Вентиляция» задайте допустимую скорость по исходным данным. Связь с атмосферой задаётся в свойствах внешнего узла.",
                 "images": [
                   {
-                    "src": "media/basic-20261216-air-density.jpg",
-                    "caption": "Параметры вентиляции ветви",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-branch-state-filled.png",
+                    "preview_src": "media/guide-20261216-media-branch-state-filled-detail.png",
+                    "caption": "Признак проектируемой ветви"
+                  },
+                  {
+                    "src": "media/guide-20261216-media-branch-ventilation-filled.png",
+                    "preview_src": "media/guide-20261216-media-branch-ventilation-filled-detail.png",
+                    "caption": "Допустимая скорость воздуха 3 м/с"
                   }
                 ],
                 "images_export_only": false,
@@ -8486,6 +8968,20 @@
           "ordered": false,
           "blocks": [
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-fan-place.mp4",
+                "caption": "Установка вентилятора на ветвь"
+              }
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-fan-configure.mp4",
+                "caption": "Настройка вентилятора по характеристике"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -8498,7 +8994,13 @@
                 "title": "Выберите ветвь",
                 "navigation_title": "Выбрать ветвь для вентилятора",
                 "text": "На вкладке «Модель» нажмите «Все объекты». В группе «Вентиляторы» выберите нужный тип вентилятора и нажмите на ветвь в месте установки. Для изменения данных включите «Редактирование» в строке состояния. Существующий вентилятор выберите по значку на схеме.",
-                "images": [],
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-fan-palette.png",
+                    "preview_src": "media/guide-20261216-media-fan-palette-detail.png",
+                    "caption": "Вентиляторы в палитре объектов"
+                  }
+                ],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -8523,8 +9025,14 @@
                 "id": "model-fan-s2",
                 "title": "Добавьте вентилятор",
                 "navigation_title": "Добавить вентилятор",
-                "text": "В панели «Свойства» выбранного объекта раскройте «Вентиляция». Для расчёта по характеристике выберите «Напорная характеристика» в поле «Тип вентилятора». В поле «Вентилятор» выберите запись справочника и проверьте параметры режима и «Характеристики». Если список пуст, заполните справочник проекта «Вентиляторы» на вкладке «Справочники». В блоке «Программа» проверьте «Остановлен» по фактическому состоянию установки.",
-                "images": [],
+                "text": "В панели «Свойства» выбранного объекта раскройте «Вентиляция». Для расчёта по характеристике выберите «Напорная характеристика» в поле «Тип вентилятора». В поле «Вентилятор» выберите запись справочника и проверьте «Угол лопаток», «Скорость» и «Число вентиляторов в параллели». Если список пуст, заполните справочник проекта «Вентиляторы» на вкладке «Справочники». В блоке «Программа» проверьте «Остановлен» по фактическому состоянию установки.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-fan-characteristic-filled.png",
+                    "preview_src": "media/guide-20261216-media-fan-characteristic-filled-detail.png",
+                    "caption": "Вентилятор ВЦД-31,5, угол 30° и скорость 600 об/мин"
+                  }
+                ],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -8550,7 +9058,13 @@
                 "title": "Проверьте направление",
                 "navigation_title": "Проверить направление вентилятора",
                 "text": "В блоке «Программа» панели «Свойства» выбранного объекта проверьте «Развёрнут по оси». Установите этот признак, если подача противоположна направлению ветви. Для вентилятора, добавленного прежней командой, этот признак находится в блоке «Положение».",
-                "images": [],
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-fan-program-running.png",
+                    "preview_src": "media/guide-20261216-media-fan-program-running-detail.png",
+                    "caption": "Работающий вентилятор и признак разворота по оси"
+                  }
+                ],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -8596,6 +9110,13 @@
           "ordered": false,
           "blocks": [
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-obstruction.mp4",
+                "caption": "Установка сооружения и задание сопротивления"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -8608,7 +9129,13 @@
                 "title": "Выберите ветвь",
                 "navigation_title": "Выбрать ветвь для сооружения",
                 "text": "На вкладке «Модель» нажмите «Все объекты». В группе перемычек выберите нужный тип сооружения и нажмите на ветвь в месте установки. Для изменения данных включите «Редактирование» в строке состояния. Существующее сооружение выберите по значку на схеме.",
-                "images": [],
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-obstruction-palette.png",
+                    "preview_src": "media/guide-20261216-media-obstruction-palette-detail.png",
+                    "caption": "Дверь с регулируемым окном в палитре объектов"
+                  }
+                ],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -8634,7 +9161,13 @@
                 "title": "Добавьте сооружение",
                 "navigation_title": "Добавить сооружение",
                 "text": "В панели «Свойства» выбранного объекта раскройте «Вентиляция». В поле «Аэродинамическое сопротивление задается» выберите способ задания по исходным данным и заполните доступные поля. Для вентокна проверьте площадь окна или ручное сопротивление R в зависимости от выбранного способа. В карточке сооружения, добавленного прежней командой, задайте тип и добавочное сопротивление в блоке «Сооружение».",
-                "images": [],
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-obstruction-resistance-filled.png",
+                    "preview_src": "media/guide-20261216-media-obstruction-resistance-filled-detail.png",
+                    "caption": "Ручное сопротивление сооружения 0,005 кМюрг"
+                  }
+                ],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -8711,7 +9244,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-sensor-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-sensor-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Замерная станция",
                 "tab": "",
                 "poster": ""
@@ -8735,7 +9268,7 @@
                   {
                     "src": "media/model-20261209-sensor-tool-basic-20261216.png",
                     "caption": "Команда добавления датчика",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-f5e0c15a447e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8767,7 +9300,7 @@
                   {
                     "src": "media/model-20261209-sensor-video-basic-20261216.png",
                     "caption": "Станция на ветви и свойства станции",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-fc50d0af5f89.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8799,7 +9332,7 @@
                   {
                     "src": "media/model-20261209-sensor-quantities-basic-20261216.png",
                     "caption": "Контролируемые величины замерной станции",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-1e204050192e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8876,7 +9409,7 @@
                   {
                     "src": "media/model-20261209-equipment-selected-basic-20261216.png",
                     "caption": "Свойства выбранного оборудования",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-a118f73aa67f.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8908,7 +9441,7 @@
                   {
                     "src": "media/model-20261209-equipment-position-basic-20261216.png",
                     "caption": "Положение оборудования вдоль ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-23cb49abe526.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8940,7 +9473,7 @@
                   {
                     "src": "media/model-20261209-equipment-delete-basic-20261216.png",
                     "caption": "Кнопка удаления оборудования в свойствах",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-797230d3f857.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9037,7 +9570,7 @@
                   {
                     "src": "media/model-20261209-objects-basic-20261216.png",
                     "caption": "Список объектов для размещения на ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-546259b9165d.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9095,7 +9628,7 @@
                   {
                     "src": "media/model-20261209-object-video-basic-20261216.png",
                     "caption": "Условное обозначение на ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4a18cd5878c4.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9127,7 +9660,7 @@
                   {
                     "src": "media/guide-20261216-object-shift-placement.png",
                     "caption": "Развёрнутый при размещении объект",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-142b44885242.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9159,7 +9692,7 @@
                   {
                     "src": "media/guide-20261216-object-no-calculation.png",
                     "caption": "Объект без расчётной части",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-f0f9abe97bcb.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9191,7 +9724,7 @@
                   {
                     "src": "media/guide-20261216-object-calculation-enabled.png",
                     "caption": "Расчётные свойства включённого объекта",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-0578d876375e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9244,7 +9777,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-annotation-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-annotation-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Надписи на схеме",
                 "tab": "",
                 "poster": ""
@@ -9268,7 +9801,7 @@
                   {
                     "src": "media/model-20261209-annotation-tool-basic-20261216.png",
                     "caption": "Инструмент добавления надписи",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-5771fc6c454f.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9326,7 +9859,7 @@
                   {
                     "src": "media/model-20261209-annotation-video-basic-20261216.png",
                     "caption": "Текст и положение надписи",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-e1a0085ca9d5.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9398,6 +9931,13 @@
           "ordered": false,
           "blocks": [
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-supplies.mp4",
+                "caption": "Кабель 6 кВ и отображение коммуникаций"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -9412,9 +9952,9 @@
                 "text": "На вкладке «Модель» откройте меню текущего вида. Включите «Водопровод» и «Электроснабжение».",
                 "images": [
                   {
-                    "src": "media/model-20261209-supplies-menu-basic-20261216.png",
-                    "caption": "Слои водоснабжения и электроснабжения",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-supplies-layers.png",
+                    "preview_src": "media/guide-20261216-media-supplies-layers-detail.png",
+                    "caption": "Включённые слои водопровода и электроснабжения"
                   }
                 ],
                 "images_export_only": false,
@@ -9441,8 +9981,19 @@
                 "id": "model-supplies-s2",
                 "title": "Проверьте данные ветви",
                 "navigation_title": "Проверить данные ветви",
-                "text": "Выберите ветвь на схеме. В блоке «Общие» панели «Свойства» проверьте группу «Электроснабжение». Данные водопровода, загруженные из ERP, находятся в блоке «Трубы» и доступны для просмотра.",
-                "images": [],
+                "text": "Выберите ветвь на схеме. В блоке «Общие» панели «Свойства» проверьте группу «Электроснабжение». Признаки силовых кабелей задаются в этой группе в режиме «Редактирование». При включённом слое кабель виден на ветви и в легенде. Данные водопровода, загруженные из ERP, находятся в блоке «Трубы» и доступны для просмотра.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-supplies-cable6.png",
+                    "preview_src": "media/guide-20261216-media-supplies-cable6-detail.png",
+                    "caption": "Признак силового кабеля 6 кВ"
+                  },
+                  {
+                    "src": "media/guide-20261216-media-supplies-cable-on-plan.png",
+                    "preview_src": "media/guide-20261216-media-supplies-cable-on-plan-detail.png",
+                    "caption": "Кабель на ветви и его обозначение в легенде"
+                  }
+                ],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -9517,7 +10068,7 @@
                   {
                     "src": "media/model-20261209-diagnostics-open-basic-20261216.png",
                     "caption": "Окно диагностики схемы",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-4e9e6ffa3fdf.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9549,7 +10100,7 @@
                   {
                     "src": "media/model-20261209-diagnostics-details-basic-20261216.png",
                     "caption": "Замечания диагностики и переход к ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-ba1368dc69e9.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9708,7 +10259,7 @@
                   {
                     "src": "media/general-20261208-project-save-basic-20261216.png",
                     "caption": "Сохранение проекта через меню «Проект»",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-c27f0c7d2554.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9772,65 +10323,7 @@
         },
         {
           "paragraphs": [],
-          "steps": [
-            {
-              "id": "model-air-density-s1",
-              "title": "Выберите ветвь",
-              "navigation_title": "Выбрать ветвь",
-              "text": "На вкладке «Модель» выберите ветвь в панели «Структура рудника». Для изменения значений включите «Редактирование» в строке состояния.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-air-density-s2",
-              "title": "Задайте плотности",
-              "navigation_title": "Задать плотности",
-              "text": "В панели «Свойства» раскройте «Вентиляция». Заполните «Плотность холодного воздуха, кг/м³» и «Плотность горячего воздуха, кг/м³» по исходным данным. Подтвердите каждое значение клавишей Enter.",
-              "images": [
-                {
-                  "src": "media/basic-20261216-air-density.jpg",
-                  "caption": "Плотности холодного и горячего воздуха в свойствах ветви",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-air-density-s3",
-              "title": "Сохраните и пересчитайте",
-              "navigation_title": "Сохранить и пересчитать",
-              "text": "В меню «Проект» выберите «Сохранить». На вкладке «Расчёты» выполните «Запустить расчёт» и проверьте результат после изменения исходных данных.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            }
-          ],
+          "steps": [],
           "warnings": [],
           "note": null,
           "table": null,
@@ -9839,7 +10332,81 @@
           "videos": [],
           "items": [],
           "ordered": false,
-          "blocks": [],
+          "blocks": [
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-air-density.mp4",
+                "caption": "Плотность воздуха, сохранение и перерасчёт"
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-air-density-s1",
+                "title": "Выберите ветвь",
+                "navigation_title": "Выбрать ветвь",
+                "text": "На вкладке «Модель» выберите ветвь в панели «Структура рудника». Для изменения значений включите «Редактирование» в строке состояния.",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-air-density-s2",
+                "title": "Задайте плотности",
+                "navigation_title": "Задать плотности",
+                "text": "В панели «Свойства» раскройте «Вентиляция». Заполните «Плотность холодного воздуха, кг/м³» и «Плотность горячего воздуха, кг/м³» по исходным данным. Подтвердите каждое значение клавишей Enter.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-air-density-filled.png",
+                    "preview_src": "media/guide-20261216-media-air-density-filled-detail.png",
+                    "caption": "Плотности холодного и горячего воздуха"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-air-density-s3",
+                "title": "Сохраните и пересчитайте",
+                "navigation_title": "Сохранить и пересчитать",
+                "text": "В меню «Проект» выберите «Сохранить». На вкладке «Расчёты» выполните «Запустить расчёт» и проверьте результат после изменения исходных данных.",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            }
+          ],
           "hidden": false,
           "navigation_group": "model-topic-properties",
           "id": "model-air-density",
@@ -9861,68 +10428,8 @@
           "reference_ids": []
         },
         {
-          "paragraphs": [
-            "В свойствах ветви показаны концентрации газов из результата расчёта. Поля предназначены для просмотра."
-          ],
-          "steps": [
-            {
-              "id": "model-air-impurities-s1",
-              "title": "Выберите ветвь",
-              "navigation_title": "Выбрать ветвь",
-              "text": "На вкладке «Модель» выберите ветвь на схеме или в панели «Структура рудника».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-air-impurities-s2",
-              "title": "Откройте концентрации",
-              "navigation_title": "Открыть концентрации",
-              "text": "В панели «Свойства» раскройте блок «Аварии». В группе «Концентрация газов» проверьте CH₄, CO, H₂ и NOₓ в процентах. Блок находится в свойствах ветви и не требует перехода на вкладку «Аварии».",
-              "images": [
-                {
-                  "src": "media/basic-20261216-air-gases.jpg",
-                  "caption": "Концентрации газов в свойствах ветви",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-air-impurities-s3",
-              "title": "Проверьте наличие результата",
-              "navigation_title": "Проверить наличие результата",
-              "text": "Прочерк означает, что для ветви нет однозначного значения в текущем результате. Прочерк не означает нулевую концентрацию. Значения не показываются при неопределённом результате или различающихся концентрациях на входе и выходе ветви.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            }
-          ],
+          "paragraphs": [],
+          "steps": [],
           "warnings": [],
           "note": null,
           "table": null,
@@ -9931,7 +10438,85 @@
           "videos": [],
           "items": [],
           "ordered": false,
-          "blocks": [],
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "В свойствах ветви показаны концентрации газов из результата расчёта. Поля предназначены для просмотра."
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-branch-gases.mp4",
+                "caption": "Просмотр концентраций газов и отсутствующего результата"
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-air-impurities-s1",
+                "title": "Выберите ветвь",
+                "navigation_title": "Выбрать ветвь",
+                "text": "На вкладке «Модель» выберите ветвь на схеме или в панели «Структура рудника».",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-air-impurities-s2",
+                "title": "Откройте концентрации",
+                "navigation_title": "Открыть концентрации",
+                "text": "В панели «Свойства» раскройте блок «Аварии». В группе «Концентрация газов» проверьте CH₄, CO, H₂ и NOₓ в процентах. Блок находится в свойствах ветви и не требует перехода на вкладку «Аварии».",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-branch-gases-current.png",
+                    "preview_src": "media/guide-20261216-media-branch-gases-current-detail.png",
+                    "caption": "Поля концентраций газов без текущего результата"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-air-impurities-s3",
+                "title": "Проверьте наличие результата",
+                "navigation_title": "Проверить наличие результата",
+                "text": "Прочерк означает, что для ветви нет однозначного значения в текущем результате. Прочерк не означает нулевую концентрацию. Значения не показываются при неопределённом результате или различающихся концентрациях на входе и выходе ветви.",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            }
+          ],
           "hidden": false,
           "navigation_group": "model-topic-properties",
           "id": "model-air-impurities",
@@ -9954,111 +10539,7 @@
         },
         {
           "paragraphs": [],
-          "steps": [
-            {
-              "id": "model-locks-s1",
-              "title": "Включите редактирование",
-              "navigation_title": "Включить редактирование",
-              "text": "В строке состояния окна проекта включите «Редактирование».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-locks-s2",
-              "title": "Установите запреты",
-              "navigation_title": "Установить запреты",
-              "text": "В панели «Структура рудника» нажмите «Запретить редактирование всех элементов» или «Запретить перемещение всех элементов». Первый запрет блокирует правку элементов, второй блокирует перемещение. Запрет редактирования также запрещает перемещение.",
-              "images": [
-                {
-                  "src": "media/basic-20261216-locks.jpg",
-                  "caption": "Кнопки запрета редактирования и перемещения в структуре рудника",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-locks-s3",
-              "title": "Снимите запрет",
-              "navigation_title": "Снять запрет",
-              "text": "Повторно нажмите соответствующую кнопку в панели «Структура рудника». После разрешения редактирования отдельно разрешите перемещение, если оно осталось запрещено. Проверьте доступность нужного действия. Переключение общего режима «Просмотр» выполняется отдельно в строке состояния.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-locks-s4",
-              "title": "Запретите правку одного элемента",
-              "navigation_title": "Запретить правку одного элемента",
-              "text": "Наведите курсор на строку элемента в панели «Структура рудника». Нажмите значок «Запретить редактирование» или «Запретить перемещение» в этой строке. При запрете редактирования поля свойств станут недоступны и появится надпись «Запрещено к редактированию».",
-              "images": [
-                {
-                  "src": "media/guide-20261216-tree-object-locked.png",
-                  "caption": "Свойства объекта с запретом редактирования",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-locks-s5",
-              "title": "Проверьте родительский элемент",
-              "navigation_title": "Проверить запрет у родительского элемента",
-              "text": "Запрет горизонта или участка действует на дочерние элементы. Надпись «Запрещено у родительского элемента» указывает на такой запрет. Снимите его в строке родительского элемента. Затем отдельно проверьте запрет перемещения и собственные запреты нужного объекта.",
-              "images": [
-                {
-                  "src": "media/guide-20261216-tree-parent-lock.png",
-                  "caption": "Наследование запрета от участка",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            }
-          ],
+          "steps": [],
           "warnings": [],
           "note": null,
           "table": null,
@@ -10067,7 +10548,140 @@
           "videos": [],
           "items": [],
           "ordered": false,
-          "blocks": [],
+          "blocks": [
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-global-locks.mp4",
+                "caption": "Общие запреты редактирования и перемещения"
+              }
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-parent-lock.mp4",
+                "caption": "Запрет участка и свойства дочернего объекта"
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-locks-s1",
+                "title": "Включите редактирование",
+                "navigation_title": "Включить редактирование",
+                "text": "В строке состояния окна проекта включите «Редактирование».",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-locks-s2",
+                "title": "Установите запреты",
+                "navigation_title": "Установить запреты",
+                "text": "В панели «Структура рудника» нажмите «Запретить редактирование всех элементов» или «Запретить перемещение всех элементов». Первый запрет блокирует правку элементов, второй блокирует перемещение. Запрет редактирования также запрещает перемещение.",
+                "images": [
+                  {
+                    "src": "media/basic-20261216-locks.jpg",
+                    "caption": "Кнопки запрета редактирования и перемещения в структуре рудника",
+                    "preview_src": ""
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-locks-s3",
+                "title": "Снимите запрет",
+                "navigation_title": "Снять запрет",
+                "text": "Повторно нажмите соответствующую кнопку в панели «Структура рудника». После разрешения редактирования отдельно разрешите перемещение, если оно осталось запрещено. Проверьте доступность нужного действия. Переключение общего режима «Просмотр» выполняется отдельно в строке состояния.",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-locks-s4",
+                "title": "Запретите правку одного элемента",
+                "navigation_title": "Запретить правку одного элемента",
+                "text": "Наведите курсор на строку элемента в панели «Структура рудника». Нажмите значок «Запретить редактирование» или «Запретить перемещение» в этой строке. В свойствах объекта на ветви поля станут недоступны и появится надпись «Запрещено к редактированию».",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-tree-object-locked.png",
+                    "caption": "Свойства объекта с запретом редактирования",
+                    "preview_src": "media/guide-20261216-detail-cac73b2eba4e.png"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "model-locks-s5",
+                "title": "Проверьте родительский элемент",
+                "navigation_title": "Проверить запрет у родительского элемента",
+                "text": "Запрет горизонта или участка действует на дочерние элементы. Надпись «Запрещено у родительского элемента» указывает на такой запрет. Снимите его в строке родительского элемента. Затем отдельно проверьте запрет перемещения и собственные запреты нужного объекта.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-tree-parent-locked-new.png",
+                    "preview_src": "media/guide-20261216-media-tree-parent-locked-new-detail.png",
+                    "caption": "Свойства объекта при запрете редактирования участка"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            }
+          ],
           "hidden": false,
           "navigation_group": "model-topic-geometry",
           "id": "model-locks",
@@ -10155,7 +10769,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-solve-basic-20261216-cursor-fixed.mp4",
+                "src": "media/results-20261210-solve-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Запуск расчёта и проверка сходимости",
                 "tab": "",
                 "poster": ""
@@ -10179,7 +10793,7 @@
                   {
                     "src": "media/model-20261209-aero-properties-basic-20261216.png",
                     "caption": "Аэродинамические параметры ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-a44f027864bc.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10211,7 +10825,7 @@
                   {
                     "src": "media/results-20261209-solve-before-basic-20261216.png",
                     "caption": "Кнопка запуска расчёта на вкладке «Расчёты»",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-9a27734feb02.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10313,6 +10927,13 @@
               "step": null
             },
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-branch-resistance.mp4",
+                "caption": "Проверка результата после изменения сопротивления"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -10353,9 +10974,9 @@
                 "text": "В группе «Результаты» проверьте «Воздухораспределение, Q», «Давление, ΔP» и «Скорость воздуха, V, м/с». Единицы указаны у значений. Статус ветви и пояснения к проверкам просмотрите в окне «Результаты воздухораспределения».",
                 "images": [
                   {
-                    "src": "media/basic-20261216-branch-result.jpg",
-                    "caption": "Группа «Результаты» в блоке «Вентиляция»",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-branch-result-manual.png",
+                    "preview_src": "media/guide-20261216-media-branch-result-manual-detail.png",
+                    "caption": "Сопротивление, расход, скорость и давление выбранной ветви"
                   }
                 ],
                 "images_export_only": false,
@@ -10421,7 +11042,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-table-basic-20261216-cursor-fixed.mp4",
+                "src": "media/results-20261210-table-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Просмотр результатов и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -10445,7 +11066,7 @@
                   {
                     "src": "media/guide-20261216-scenario-results.png",
                     "caption": "Результаты текущего сценария проветривания",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-c4fd40236912.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10551,7 +11172,7 @@
                   {
                     "src": "media/guide-20261216-scenario-stale.png",
                     "caption": "Отметка устаревшего результата",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-1720b0d8b7a9.png"
                   }
                 ],
                 "images_export_only": false,
@@ -11090,7 +11711,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-sensors-basic-20261216-cursor-fixed.mp4",
+                "src": "media/results-20261210-sensors-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Показания станций и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -11398,7 +12019,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-diagnostics-basic-20261216-cursor-fixed.mp4",
+                "src": "media/results-20261210-diagnostics-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Разделы диагностики модели",
                 "tab": "",
                 "poster": ""
@@ -11940,6 +12561,13 @@
               "step": null
             },
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-depressiogram.mp4",
+                "caption": "Депрессиограмма маршрута из трёх ветвей"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -11980,9 +12608,9 @@
                 "text": "После выбора ветвей нажмите Enter. Откроется окно «Депрессиограмма». Для выхода из выбора без построения нажмите Esc.",
                 "images": [
                   {
-                    "src": "media/basic-20261216-depressiogram.jpg",
-                    "caption": "Депрессиограмма выбранной ветви",
-                    "preview_src": ""
+                    "src": "media/guide-20261216-media-route-graph.png",
+                    "preview_src": "media/guide-20261216-media-route-graph-detail.png",
+                    "caption": "График и таблица маршрута A, B, C"
                   }
                 ],
                 "images_export_only": false,
@@ -13327,115 +13955,158 @@
           "reference_ids": []
         },
         {
-          "paragraphs": [
-            "Для сравнения нужен проект, импортированный из ERP с сохранённым решением. Сравнение с решением ERP и сверка с натурными замерами выполняют разные задачи."
-          ],
-          "steps": [
-            {
-              "id": "results-erp-comparison-s1",
-              "title": "Проверьте исходные данные",
-              "navigation_title": "Проверить исходные данные",
-              "text": "Импортируйте файл ERP и проверьте отчёт импорта. Для сопоставления сопротивлений выберите нужный источник при импорте. Сохраните проект.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "results-erp-comparison-s2",
-              "title": "Рассчитайте сеть",
-              "navigation_title": "Рассчитать сеть",
-              "text": "На вкладке «Расчёты» нажмите «Запустить расчёт». После успешного расчёта нажмите «Сверка». Откроется «Сверка результатов» с заголовком «Сверка с расчётом источника импорта».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "results-erp-comparison-s3",
-              "title": "Сопоставьте решения",
-              "navigation_title": "Сопоставить решения",
-              "text": "В отчёте просмотрите вкладки «Наш расчёт» и «Расчёт из .erp». Проверьте источник эталона и файл. Во вкладке «Дельта» сравните «Q наш», «Q эталона», «ΔQ» и «Δ, %». Нажмите строку для перехода к ветви на схеме.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "results-erp-comparison-s4",
-              "title": "Проверьте направления и отклонения",
-              "navigation_title": "Проверить направления и отклонения",
-              "text": "Во вкладке «Дельта» наведите указатель на выделенную строку. Сообщение «Встречно» означает противоположное направление потока в сравниваемых решениях. Для проверки требования 5 % сравнивайте числовое значение «Δ, %» с 5. Цветовая подсветка превышения в текущем отчёте включается при превышении 10 %, поэтому отсутствие подсветки не подтверждает выполнение требования 5 %.",
-              "images": [
-                {
-                  "src": "media/basic-20261216-erp-delta.jpg",
-                  "caption": "Числовые отклонения во вкладке «Дельта»",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "results-erp-comparison-s5",
-              "title": "Выгрузите сравнение",
-              "navigation_title": "Выгрузить сравнение",
-              "text": "На нужной вкладке отчёта нажмите «Экспорт CSV». Для вывода отчёта на печать нажмите «Печать».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            }
-          ],
+          "paragraphs": [],
+          "steps": [],
           "warnings": [],
-          "note": "Относительное отклонение мало показательно при малом эталонном расходе. Проверяйте также абсолютное ΔQ. Режим «из решения файла» использует сопротивления, восстановленные из сохранённого решения, и не заменяет независимую проверку геометрии.",
+          "note": null,
           "table": null,
           "images": [],
           "images_export_only": false,
           "videos": [],
           "items": [],
           "ordered": false,
-          "blocks": [],
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Для сравнения нужен проект, импортированный из ERP с сохранённым решением. Сравнение с решением ERP и сверка с натурными замерами выполняют разные задачи."
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-erp-comparison.mp4",
+                "caption": "Расчёт, решение из ERP и числовые отклонения"
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "results-erp-comparison-s1",
+                "title": "Проверьте исходные данные",
+                "navigation_title": "Проверить исходные данные",
+                "text": "Импортируйте файл ERP и проверьте отчёт импорта. Для сопоставления сопротивлений выберите нужный источник при импорте. Сохраните проект.",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "results-erp-comparison-s2",
+                "title": "Рассчитайте сеть",
+                "navigation_title": "Рассчитать сеть",
+                "text": "На вкладке «Расчёты» нажмите «Запустить расчёт». После успешного расчёта нажмите «Сверка». Откроется «Сверка результатов» с заголовком «Сверка с расчётом источника импорта».",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "results-erp-comparison-s3",
+                "title": "Сопоставьте решения",
+                "navigation_title": "Сопоставить решения",
+                "text": "В отчёте просмотрите вкладки «Наш расчёт» и «Расчёт из .erp». Проверьте источник эталона и файл. Во вкладке «Дельта» сравните «Q наш», «Q эталона», «ΔQ» и «Δ, %». Нажмите строку для перехода к ветви на схеме.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-erp-our-calculation.png",
+                    "preview_src": "media/guide-20261216-media-erp-our-calculation-detail.png",
+                    "caption": "Таблица текущего расчёта"
+                  },
+                  {
+                    "src": "media/guide-20261216-media-erp-reference-calculation.png",
+                    "preview_src": "media/guide-20261216-media-erp-reference-calculation-detail.png",
+                    "caption": "Таблица расчёта из исходного ERP"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "results-erp-comparison-s4",
+                "title": "Проверьте направления и отклонения",
+                "navigation_title": "Проверить направления и отклонения",
+                "text": "Во вкладке «Дельта» наведите указатель на выделенную строку. Сообщение «Встречно» означает противоположное направление потока в сравниваемых решениях. Для проверки требования 5 % сравнивайте числовое значение «Δ, %» с 5. Цветовая подсветка превышения в текущем отчёте включается при превышении 10 %, поэтому отсутствие подсветки не подтверждает выполнение требования 5 %.",
+                "images": [
+                  {
+                    "src": "media/guide-20261216-media-erp-delta-numbers.png",
+                    "preview_src": "media/guide-20261216-media-erp-delta-numbers-detail.png",
+                    "caption": "Расходы, абсолютное и относительное отклонения"
+                  }
+                ],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "step",
+              "step": {
+                "id": "results-erp-comparison-s5",
+                "title": "Выгрузите сравнение",
+                "navigation_title": "Выгрузить сравнение",
+                "text": "На нужной вкладке отчёта нажмите «Экспорт CSV». Для вывода отчёта на печать нажмите «Печать».",
+                "images": [],
+                "images_export_only": false,
+                "videos": [],
+                "items": [],
+                "ordered": true,
+                "warnings": [],
+                "note": null,
+                "table": null,
+                "steps": [],
+                "blocks": [],
+                "reference_ids": []
+              }
+            },
+            {
+              "type": "note",
+              "text": "Относительное отклонение мало показательно при малом эталонном расходе. Проверяйте также абсолютное ΔQ. Режим «из решения файла» использует сопротивления, восстановленные из сохранённого решения, и не заменяет независимую проверку геометрии."
+            },
+            {
+              "type": "note",
+              "text": "В отчёте ΔQ и Δ, % вычисляются по расходам, округлённым до 0,1 м³/с. Учитывайте эту точность при проверке малых расходов."
+            }
+          ],
           "hidden": false,
           "navigation_group": "results-network",
           "id": "results-erp-comparison",
-          "title": "Сравнение с расчётом Аэросети из ERP",
+          "title": "Сравнение с расчётом из ERP",
           "navigation_title": "Сравнить с расчётом из ERP",
           "description": "",
           "links": [
@@ -15957,7 +16628,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-connect-basic-20261216-cursor-fixed.mp4",
+                "src": "media/model-20261210-connect-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Соединение и отсоединение ветвей",
                 "tab": "",
                 "poster": ""
@@ -15981,7 +16652,7 @@
                   {
                     "src": "media/model-20261209-connect-video-basic-20261216.png",
                     "caption": "Сведения о соединении ветвей",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-1b8949247049.png"
                   }
                 ],
                 "images_export_only": false,
@@ -16150,7 +16821,7 @@
                   {
                     "src": "media/model-20261209-diagnostics-details-basic-20261216.png",
                     "caption": "Замечания диагностики и переход к ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-ba1368dc69e9.png"
                   }
                 ],
                 "images_export_only": false,
@@ -16267,7 +16938,7 @@
                   {
                     "src": "media/model-20261209-profile-video-basic-20261216.png",
                     "caption": "Форма, размеры и коэффициент сопротивления трения",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-31584c32deb0.png"
                   }
                 ],
                 "images_export_only": false,
@@ -16377,6 +17048,13 @@
               "image": null,
               "video": null,
               "step": null
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-branch-section.mp4",
+                "caption": "Смена сечения и переход к сопротивлению по геометрии"
+              }
             },
             {
               "type": "step",
@@ -16538,7 +17216,7 @@
                   {
                     "src": "media/model-20261209-diagnostics-details-basic-20261216.png",
                     "caption": "Замечания диагностики и переход к ветви",
-                    "preview_src": ""
+                    "preview_src": "media/guide-20261216-detail-ba1368dc69e9.png"
                   }
                 ],
                 "images_export_only": false,
@@ -17463,7 +18141,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-solve-basic-20261216-cursor-fixed.mp4",
+                "src": "media/results-20261210-solve-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Запуск расчёта и проверка сходимости",
                 "tab": "",
                 "poster": ""
@@ -17611,7 +18289,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-table-basic-20261216-cursor-fixed.mp4",
+                "src": "media/results-20261210-table-basic-20261216-cursor-fixed-readable.mp4",
                 "caption": "Просмотр результатов и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -17757,6 +18435,13 @@
               "image": null,
               "video": null,
               "step": null
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/results-20261210-table-basic-20261216-cursor-fixed-readable.mp4",
+                "caption": "Выбор ветви в таблице результатов"
+              }
             },
             {
               "type": "step",
@@ -19001,6 +19686,13 @@
               "step": null
             },
             {
+              "type": "video",
+              "video": {
+                "src": "media/model-20261210-split-basic-20261216-cursor-fixed-readable.mp4",
+                "caption": "Деление ветви и две полученные части"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -19098,6 +19790,13 @@
               "step": null
             },
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-shaft-create.mp4",
+                "caption": "Координаты концов и длина ствола с перепадом отметок"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -19193,6 +19892,13 @@
               "image": null,
               "video": null,
               "step": null
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-obstruction.mp4",
+                "caption": "Поле сопротивления вентиляционного сооружения"
+              }
             },
             {
               "type": "step",
@@ -19581,6 +20287,13 @@
               "step": null
             },
             {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-depressiogram.mp4",
+                "caption": "Потери напора по ветвям выбранного маршрута"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -19678,6 +20391,13 @@
               "step": null
             },
             {
+              "type": "video",
+              "video": {
+                "src": "media/results-20261210-table-basic-20261216-cursor-fixed-readable.mp4",
+                "caption": "Единицы расхода и депрессии в таблице результатов"
+              }
+            },
+            {
               "type": "step",
               "text": "",
               "items": [],
@@ -19773,6 +20493,13 @@
               "image": null,
               "video": null,
               "step": null
+            },
+            {
+              "type": "video",
+              "video": {
+                "src": "media/guide-20261216-media-branch-resistance.mp4",
+                "caption": "Проверка сопротивления и результата расчёта"
+              }
             },
             {
               "type": "step",
