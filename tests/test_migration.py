@@ -70,6 +70,52 @@ class MigrationTests(unittest.TestCase):
         self.assertEqual(allowed.sections[0].articles[0].reference_ids,['ref-pressure'])
         chosen=exports.selected(allowed,articles=a['id'])
         self.assertEqual([r.id for r in chosen.references],['ref-pressure'])
+    def test_hidden_reference_is_author_only_and_restorable(self):
+        a=self.rich()
+        a['reference_ids']=['ref-pressure','ref-hidden']
+        self.data['references'].append({'id':'ref-hidden','title':'HIDDEN_FORMULA',
+            'description':'HIDDEN_DEFINITION','formula':'HIDDEN_EQUATION',
+            'links':[a['id']],'hidden':True,'source':'HIDDEN_SOURCE',
+            'specification_numbers':[9,11]})
+        model=storage.validate(self.data,files=True)
+        _,revision=storage.load();storage.save(self.data,revision)
+        # Hidden is an editorial flag, even an administrator cannot read it in
+        # reader data, search data, a preview, or an offline/export snapshot.
+        for user in (access.Principal(),access.Principal('author',set(access.CATALOG))):
+            allowed=access.visible(model,user)
+            self.assertNotIn('HIDDEN_FORMULA',allowed.model_dump_json())
+            self.assertNotIn('HIDDEN_SOURCE',allowed.model_dump_json())
+            self.assertEqual(allowed.sections[0].articles[0].reference_ids,['ref-pressure'])
+            chosen=exports.selected(allowed,articles=a['id'])
+            self.assertNotIn('HIDDEN_EQUATION',exports.export_html(chosen,Path('/app/web')).decode())
+            xml=zipfile.ZipFile(io.BytesIO(exports.export_docx(chosen))).read('word/document.xml').decode()
+            self.assertNotIn('HIDDEN_EQUATION',xml)
+            pdf=support.PdfReader(io.BytesIO(exports.export_pdf(chosen)))
+            self.assertNotIn('HIDDEN_EQUATION',' '.join(p.extract_text() for p in pdf.pages))
+        self.assertNotIn('HIDDEN_FORMULA',self.client.get('/data.json').text)
+        self.assertIn('HIDDEN_FORMULA',self.fixture.get('/api/editor',self.fixture.key).text)
+        self.data['references'][-1]['hidden']=False
+        restored=access.visible(storage.validate(self.data),access.Principal())
+        self.assertIn('HIDDEN_FORMULA',restored.model_dump_json())
+        self.assertNotIn('HIDDEN_SOURCE',restored.model_dump_json())
+        self.assertEqual(storage.load()[0].references[-1].source,'')
+        self.assertIn('ref-hidden',restored.sections[0].articles[0].reference_ids)
+
+    def test_reference_notes_and_internal_metadata_not_published(self):
+        self.rich()
+        self.data['references'][0].update(directory='formulas',influence='PRIVATE_NOTE',
+            source='PRIVATE_SOURCE',specification_numbers=[9])
+        model=storage.validate(self.data,files=True)
+        allowed=access.visible(model,access.Principal())
+        self.assertNotIn('PRIVATE_NOTE',allowed.model_dump_json())
+        self.assertNotIn('PRIVATE_SOURCE',allowed.model_dump_json())
+        html=exports.export_html(allowed,Path('/app/web')).decode()
+        self.assertNotIn('PRIVATE_NOTE',html)
+        self.assertNotIn('PRIVATE_SOURCE',html)
+        xml=zipfile.ZipFile(io.BytesIO(exports.export_docx(allowed))).read('word/document.xml').decode()
+        self.assertNotIn('PRIVATE_NOTE',xml)
+        self.assertNotIn('PRIVATE_SOURCE',xml)
+
     def test_gif_and_video_parts_and_offline(self):
         from PIL import Image
         out=io.BytesIO();Image.new('RGB',(5,5),'red').save(out,format='GIF')

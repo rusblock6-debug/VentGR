@@ -133,10 +133,12 @@ def visible(documentation, user, variant=None):
         for article in section.articles:
             article.links = [key for key in article.links if key in ids]
     for name in ("terms", "references", "documents", "catalog", "changelog"):
-        collection = [item for item in getattr(result, name) if allowed(item.requires, user)]
+        collection = [item for item in getattr(result, name) if not getattr(item, "hidden", False) and allowed(item.requires, user)]
         for item in collection:
             if hasattr(item, "links"):
                 item.links = [key for key in item.links if key in ids]
+            if name == "references" and item.directory == "formulas":
+                item.influence = ""
         if name == "changelog":
             kept=[]
             for item in collection:

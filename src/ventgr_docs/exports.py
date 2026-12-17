@@ -252,7 +252,7 @@ def appendices(documentation):
     # These are data-backed sections, not additional authored product instructions.
     result = []
     if documentation.references:
-        result.append(("Справочники", [(r.title, [r.group, r.symbol, r.unit, r.description, r.formula, r.influence, *[x.tag+" "+x.text for x in r.shown_in], *[x.tag+" "+x.text for x in r.impact]]) for r in documentation.references]))
+        result.append(("Справочники", [(r.title, [r.group, r.symbol, r.unit, r.description, r.formula, *([r.influence] if r.directory != "formulas" else []), *[x.tag+" "+x.text for x in r.shown_in], *[x.tag+" "+x.text for x in r.impact]]) for r in documentation.references]))
     if documentation.terms:
         result.append(("Термины", [(t.term, [t.definition]) for t in documentation.terms]))
     if documentation.catalog:

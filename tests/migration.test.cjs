@@ -1,4 +1,4 @@
-/* Additional migration checks; original reader.test.cjs is unchanged. */
+/* Migration regression checks. */
 const fs=require('node:fs');
 const harness=fs.readFileSync('/tests/reader.test.cjs','utf8').split('(async()=>{')[0];
 new Function('require',harness+String.raw`
@@ -6,6 +6,38 @@ return (async()=>{
  async function bounded(p){let timer;try{return await Promise.race([p,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Office check timeout')),10000);})]);}finally{clearTimeout(timer);}}
 
  run('appData=JSON.parse(JSON.stringify(fixture));sessionContext={editor:true,authenticated:true};renderRoute();');
+ assert.ok(w.document.querySelector('#section-tabs a[href="#@references/parameters"]'));
+ w.location.hash='#@references';await tick();
+ assert.equal(w.document.querySelector('#section-tabs a[href="#@references/parameters"]').getAttribute('aria-current'),'page');
+ assert.equal(w.location.hash,'#@references/parameters');assert.ok(w.document.querySelector('#reference-search'));assert.equal(w.document.getElementById('reference-index-results'),null);assert.equal(w.document.querySelector('.directory-back-btn'),null);
+ run('appData.references.push({...appData.references[0],id:"ref-other-book",directory:"other",directory_title:"Другой справочник"})');w.location.hash='#@references';await tick();assert.equal(w.document.querySelectorAll('#reference-index-results a').length,2);run('appData.references.pop()');w.location.hash='#@references/parameters';await tick();
+ w.location.hash='#article-one';await tick();
+ run('appData.references[0].directory="formulas";appData.references[0].directory_title="Формулы";appData.sections[0].articles[0].reference_ids=["ref-one"];renderRoute()');
+ assert.ok(w.document.querySelector('#article-one > a.reference-corner'));
+ assert.equal(w.document.querySelector('#article-one > a.reference-corner').getAttribute('aria-label'),'Формулы');
+ click('#article-one > a.reference-corner');
+ assert.equal(w.document.querySelector('#references-dialog .dir-panel-title').textContent,'Формулы');
+ assert.deepEqual([...w.document.querySelectorAll('#references-dialog thead th')].map(e=>e.textContent),['Параметр','Обозначения']);
+ click('#references-dialog .pdocs-link');await tick();
+ assert.equal(w.location.hash,'#@references/formulas');
+ assert.ok(!w.document.getElementById('references-dialog').open);
+ assert.ok(w.document.querySelector('#sidebar-nav a[href="#@references/formulas/ref-one"]'));
+ run('appData.references[0].formula="Q_r = <img src=x onerror=alert(1)>";renderRoute()');
+ assert.equal(w.document.querySelector('#reference-results sub').textContent,'r');
+ assert.equal(w.document.querySelector('#reference-results img'),null);
+ assert.equal(run('referenceMath("L_план²")'),'L<sub>план</sub>²');
+ run('Object.assign(appData.references[0],{title:"Ячейка",group:"Расчёт",influence:"Условие применения",source:"Источник расчёта"});appData.references.push({...appData.references[0],id:"ref-alpha",title:"Баланс"},{...appData.references[0],id:"ref-geometry",title:"Длина",group:"Геометрия"});renderRoute()');
+ assert.deepEqual([...w.document.querySelectorAll('#reference-results .dir-param-row')].map(e=>e.id),['ref-alpha','ref-one','ref-geometry']);
+ assert.deepEqual([...w.document.querySelectorAll('#reference-results .dir-group-row h2')].map(e=>e.textContent),['Расчёт','Геометрия']);
+ assert.deepEqual([...w.document.querySelectorAll('#sidebar-nav [data-page-anchor]')].map(e=>e.dataset.pageAnchor),['ref-alpha','ref-one','ref-geometry']);
+ assert.ok(!w.document.querySelector('#ref-one td:nth-child(2)').textContent.includes('Условие применения'));
+ assert.equal(w.document.querySelectorAll('#reference-results #ref-one td').length,2);
+ assert.ok(w.document.querySelector('#ref-one td:nth-child(2) .dir-reference-links .doc-link'));
+ assert.ok(!w.document.querySelector('#ref-one').textContent.includes('Источник расчёта'));
+ w.document.getElementById('reference-search').value='Длина';w.document.getElementById('reference-search').dispatchEvent(new w.Event('input',{bubbles:true}));
+ assert.equal(w.document.querySelectorAll('#reference-results .dir-param-row').length,1);assert.equal(w.document.querySelector('#reference-results .dir-group-row h2').textContent,'Геометрия');
+ click('[data-reading-return]');await tick();assert.equal(w.location.hash,'#article-one');
+ run('appData=JSON.parse(JSON.stringify(fixture));renderRoute()');
  const key=extra=>{const e=new w.KeyboardEvent('keydown',{code:'KeyO',key:'Щ',ctrlKey:true,shiftKey:true,bubbles:true,cancelable:true,...extra});w.dispatchEvent(e);return e;};
  run('appData.documents=[];closeLibrary(false,true)');assert.equal(key().defaultPrevented,true);assert.ok(w.document.getElementById('pdocs').open);key({repeat:true});assert.ok(w.document.getElementById('pdocs').open);key();assert.ok(!w.document.getElementById('pdocs').open);key({altKey:true});assert.ok(!w.document.getElementById('pdocs').open);
  run('appData=JSON.parse(JSON.stringify(fixture));renderRoute();');
@@ -22,7 +54,7 @@ return (async()=>{
  run('appData.sections[0].articles[0].videos=[{src:"media/a.mp4",caption:"Video",tab:"Part 1"},{src:"media/b.mp4",caption:"Video",tab:"Part 2"}];renderRoute()');assert.equal(w.document.querySelectorAll('.demo-tab').length,2);
  const figure=w.document.querySelector('.demo-inline'),video=figure.querySelector('video');observations.at(-1).cb([{target:figure,intersectionRatio:0.5}]);assert.equal(video.paused,false);observations.at(-1).cb([{target:figure,intersectionRatio:0}]);assert.equal(video.paused,true);observations.at(-1).cb([{target:figure,intersectionRatio:0.6}]);assert.equal(video.paused,false);
  click('.demo-tab[data-src="media/b.mp4"]');assert.ok(video.src.includes('media/b.mp4'));assert.equal(w.document.querySelector('.demo-tab[data-src="media/b.mp4"]').getAttribute('aria-selected'),'true');
- run('appData.sections[0].articles[0].reference_ids=["ref-one"];renderRoute()');w.document.getElementById('content-view').scrollTop=77;click('[data-reference-ids]');assert.ok(w.document.querySelector('#references-dialog table.dir-table #ref-one'));assert.equal(w.document.querySelectorAll('#references-dialog .reference-card').length,0);w.document.getElementById('references-dialog').close();
+ run('appData.sections[0].articles[0].reference_ids=["ref-one"];renderRoute()');w.document.getElementById('content-view').scrollTop=77;click('[data-reference-ids]');assert.ok(w.document.querySelector('#references-dialog table.dir-table #ref-one'));assert.equal(w.document.querySelectorAll('#references-dialog .reference-card').length,0);click('#references-dialog .doc-link');await tick();assert.ok(!w.document.getElementById('references-dialog').open);
  w.location.hash='#@references/ref-one';await tick();click('[data-reading-return]');await tick();assert.equal(w.location.hash,'#article-one');assert.equal(w.document.getElementById('content-view').scrollTop,77);
  const beforeCounts=w.fetch;w.fetch=async(url,options)=>url==='api/export/pages'?{ok:true,status:200,json:async()=>({sections:{'section-one':7},articles:{'article-one':4,'article-two':3}})}:beforeCounts(url,options);run('pdfPageCounts=null;pdfPageCountsRun=null;openPdfExportModal()');await tick();assert.equal(w.document.querySelector('.pdf-export-group summary .pdf-export-count').textContent,'7 стр.');assert.equal(w.document.querySelector('.pdf-export-cb[value="article-one"]').closest('label').querySelector('.pdf-export-count').textContent,'4 стр.');run('closePdfExportModal()');w.fetch=beforeCounts;
  const requestCount=requests.length;click('[data-toc-menu]');assert.ok(w.document.querySelector('.toc-item-download.visible'));click('.toc-item-download.visible');await tick();assert.ok(requests.slice(requestCount).some(r=>r.url.startsWith('api/export/pdf?section=')));

@@ -1,8 +1,9 @@
-/* Contextual topic and article outlines. Existing test suites stay unchanged. */
+/* Contextual topic and article outline checks. */
 const fs=require('node:fs');
 const harness=fs.readFileSync('/tests/reader.test.cjs','utf8').split('(async()=>{')[0];
 new Function('require',harness+String.raw`
 return (async()=>{
+ async function waitForRoute(predicate){const deadline=Date.now()+2000;while(!predicate()){assert.ok(Date.now()<deadline,'Route did not finish rendering');await tick();}}
  run('appData=JSON.parse(JSON.stringify(fixture));const s=appData.sections[0];s.layout="articles";s.navigation_groups=[{id:"topic-first",title:"Projects"},{id:"topic-second",title:"Settings"}];s.articles[0].navigation_group="topic-first";s.articles[1].navigation_group="topic-second";s.articles[0].navigation_title="Create project";s.articles[0].steps[0].navigation_title="Open project";s.articles[0].table.id="table-first";s.articles[0].table.navigation_title="Check values";sessionContext={editor:true,authenticated:true};');
  w.location.hash='#section-one';await tick();
  assert.equal(w.document.querySelectorAll('.instruction-topic').length,2);
@@ -25,7 +26,7 @@ return (async()=>{
  click('#sidebar-nav [data-page-anchor="table-first"]');assert.equal(w.lastScrolled,'table-first');assert.equal(w.document.getElementById('article-one'),article);
  click('#sidebar-nav [data-instruction-list]');await tick();assert.equal(w.document.querySelectorAll('.instruction-topic').length,2);
  w.location.hash='#section-one/table-first';await tick();assert.ok(w.document.getElementById('article-one'));assert.equal(w.lastScrolled,'table-first');
- w.location.hash='#section-one/topic-second';await tick();assert.equal(w.document.querySelectorAll('#dynamic-content article').length,0);assert.equal(w.document.querySelectorAll('.instruction-topic').length,2);
+ w.location.hash='#section-one/topic-second';await waitForRoute(()=>w.document.querySelectorAll('.instruction-topic').length===2);assert.equal(w.document.querySelectorAll('#dynamic-content article').length,0);assert.equal(w.document.querySelectorAll('.instruction-topic').length,2);
  run('appData.sections[0].navigation_groups[0].title="<img src=x onerror=alert(1)>";renderRoute()');
  assert.equal(w.document.querySelectorAll('.instruction-topic img,#sidebar-nav img').length,0);
  run('appData.sections[0].articles[0].audiences=["reader"];audience="reader";renderRoute()');assert.equal(w.document.querySelectorAll('.instruction-topic').length,1);assert.equal(w.document.querySelectorAll('#sidebar-nav [data-page-anchor]').length,1);

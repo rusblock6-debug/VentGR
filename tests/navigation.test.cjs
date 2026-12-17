@@ -1,4 +1,4 @@
-/* Separate article navigation regression checks. Existing suites are unchanged. */
+/* Article navigation regression checks. */
 const fs=require('node:fs');
 const harness=fs.readFileSync('/tests/reader.test.cjs','utf8').split('(async()=>{')[0];
 new Function('require',harness+String.raw`
@@ -30,6 +30,22 @@ return (async()=>{
  run('editorState={data:appData,permissions:[],dirty:false};editorPage="articles";editorSection=0;editorArticle=0;byId("dynamic-content").innerHTML=editorPageHtml();');
  assert.ok(w.document.querySelector('[data-field="sections/0/layout"]'));assert.ok(w.document.querySelector('[data-field="sections/0/articles/0/navigation_title"]'));
  run('appData.sections[0].layout="continuous";renderRoute()');assert.equal(w.document.querySelectorAll('#dynamic-content article').length,2);assert.equal(w.document.querySelectorAll('#sidebar-nav details.toc-group').length,2);
- console.log('Navigation DOM: instruction index, isolated article, infinitive labels, unchanged body, old step links, related links, search, active selection, escaped labels and editor fields - OK');dom.window.close();
+ run('appData=JSON.parse(JSON.stringify(fixture));appData.sections[0].layout="articles";Object.assign(appData.references[0],{directory:"formulas",directory_title:"Формулы"});readingReturn=null;referenceReturn=null;pendingReferenceReturn=null;history.replaceState({},"","#@references/formulas");renderRoute()');
+ const field=w.document.getElementById('reference-search');field.value='Расход';field.dispatchEvent(new w.Event('input',{bubbles:true}));w.document.getElementById('content-view').scrollTop=137;
+ click('#reference-results #ref-one .doc-link');await tick();
+ assert.equal(w.document.querySelectorAll('[data-reference-return]').length,3);assert.equal(w.document.querySelectorAll('[data-instruction-list]').length,0);
+ assert.equal(w.document.querySelector('#dynamic-content [data-reference-return]').getAttribute('href'),'#@references/formulas/ref-one');
+ assert.ok(w.document.querySelector('#dynamic-content [data-reference-return]').textContent.includes('Назад к справочнику «Формулы»'));
+ run('referenceReturn=null;pendingReferenceReturn=null;renderRoute()');assert.ok(w.document.querySelector('[data-reference-return]'));
+ w.location.hash='#section-one/step-start';await tick();assert.ok(w.document.querySelector('[data-reference-return]'));
+ click('#article-one .reader-related a');await tick();assert.ok(w.document.getElementById('article-two'));assert.ok(w.document.querySelector('[data-reference-return]'));
+ click('#dynamic-content [data-reference-return]');await tick();assert.equal(w.location.hash,'#@references/formulas/ref-one');assert.equal(w.document.getElementById('reference-search').value,'Расход');assert.equal(w.document.getElementById('content-view').scrollTop,137);
+ w.history.back();await tick();await tick();assert.ok(w.document.getElementById('article-two'));assert.ok(w.document.querySelector('[data-reference-return]'));
+ w.history.forward();await tick();await tick();assert.equal(w.location.hash,'#@references/formulas/ref-one');assert.equal(w.document.getElementById('reference-search').value,'Расход');
+ click('#section-tabs a[href="#section-one"]');await tick();click('.instruction-index a[href="#article-one"]');await tick();assert.equal(w.document.querySelectorAll('[data-reference-return]').length,0);assert.ok(w.document.querySelector('[data-instruction-list]'));
+ run('appData.sections[0].articles[0].reference_ids=["ref-one"];renderRoute()');click('[data-reference-ids]');click('#references-dialog #ref-one .doc-link');await tick();
+ assert.ok(!w.document.getElementById('references-dialog').open);assert.ok(w.document.querySelector('[data-reference-return]'));
+ click('#dynamic-content [data-reference-return]');await tick();assert.equal(w.location.hash,'#@references/formulas/ref-one');
+ console.log('Navigation DOM: article routes, reference origin, selected formula, retained filter/scroll, history, reload context, related articles and panel links - OK');dom.window.close();
 })();
 `)(require).catch(error=>{console.error(error);process.exitCode=1;});

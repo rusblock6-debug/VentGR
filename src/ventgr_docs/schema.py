@@ -182,12 +182,17 @@ class ReferenceItem(ContentModel):
 
 class Reference(ContentModel):
     id: Identifier
+    hidden: bool = False
+    directory: Annotated[str, Field(pattern=r"^(?:[a-z][a-z0-9-]{0,79})?$")] = ""
+    directory_title: str = Field(default="", max_length=1000)
     title: Text
     symbol: str = Field(default="", max_length=1000)
     unit: str = Field(default="", max_length=1000)
     description: Text
     formula: str = Field(default="", max_length=3000)
     influence: str = Field(default="", max_length=3000)
+    source: str = Field(default="", max_length=3000, exclude=True)
+    specification_numbers: list[Annotated[int, Field(ge=1, le=1000)]] = Field(default_factory=list, max_length=100, exclude=True)
     group: str = Field(default="", max_length=1000)
     shown_in: list[ReferenceItem] = Field(default_factory=list, max_length=100)
     impact: list[ReferenceItem] = Field(default_factory=list, max_length=100)

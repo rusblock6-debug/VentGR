@@ -1,8 +1,0 @@
-reader.test.cjs
-DOM: reader routes, XSS, terms, source gallery/player/icons/export modal and spinner, PDF/Word/HTML selections and failures, reference panel, search, reading position, library, catalog, editor forms, variants, preview, conflict header, invalid JSON, offline controls and access loss — OK
-
-migration.test.cjs
-Migration DOM: empty-library shortcut, retained document, search, completions, image folding, viewport video, parts, contextual references, reading return, TOC PDF, journal, blocks/editor preview and actual XLSX/DOCX libraries — OK
-
-navigation.test.cjs
-Navigation DOM: instruction index, isolated article, infinitive labels, unchanged body, old step links, related links, search, active selection, escaped labels and editor fields - OK

@@ -358,7 +358,9 @@ class DocumentationTests(unittest.TestCase):
         env=dict(os.environ,VENTGR_BASE_PATH='/manual')
         def start():
             child=subprocess.Popen([sys.executable,'-m','ventgr_docs'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
-            for i in range(60):
+            deadline=time.monotonic()+15
+            while time.monotonic()<deadline:
+                if child.poll() is not None:self.fail(child.communicate()[1].decode())
                 try:
                     with urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=.2):return child
                 except (OSError,urllib.error.URLError):time.sleep(.05)

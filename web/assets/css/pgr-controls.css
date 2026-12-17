@@ -548,6 +548,38 @@ dialog:is(.img-modal,.demo-player,.pdf-modal,.pdocs,.dir-panel):not([open]) { di
         .dir-table td, .dir-table th { padding: 16px; vertical-align: top; line-height: 1.6; }
 .dir-table th:first-child, .dir-table td:first-child { white-space: normal; width: 42%; padding-right: 16px; }
 .dir-table th:last-child, .dir-table td:last-child { width: 58%; }
+.dir-formula-table { table-layout: fixed; }
+.dir-formula-table thead th:first-child, .dir-formula-table .dir-param-row td:first-child { width: 42%; }
+.dir-formula-table thead th:last-child, .dir-formula-table .dir-param-row td:last-child { width: 58%; }
+.dir-formula-table td { overflow-wrap: anywhere; }
+.dir-formula-table .dir-group-row th { position: static; width: auto; text-align: left; background: var(--doc-panel-alt); padding: 18px 16px 12px; box-shadow: none; }
+.dir-formula-table .dir-group-row h2 { margin: 0; color: var(--doc-heading); font-size: 18px; font-weight: 600; }
+.dir-reference-links { margin-top: 12px; font-size: 14px; line-height: 1.55; }
+.dir-reference-links .dir-cell-label { display: block; }
+.reference-topic { margin-top: 18px; font-size: 11px; }
+.dir-panel .dir-formula-table th, .dir-panel .dir-formula-table td { padding-left: 12px; padding-right: 12px; }
+.has-reference { position: relative; }
+.has-reference > h1, .has-reference > h2, .has-reference > h3 { padding-right: 40px; }
+.reference-corner { position: absolute; top: 16px; right: 16px; }
+.reference-heading { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.reference-heading h1 { width: 100%; color: var(--doc-heading); font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; }
+#dir-index.reference-heading h1 { width: auto; }
+#dir-view #reference-search.dir-search { padding: 10px 14px 10px 38px; border-radius: 8px; }
+.dir-panel .demo-icon-btn { color: var(--doc-heading); }
+.reference-heading p { max-width: 42rem; font-size: 18px; }
+.dir-panel .reference-heading p { font-size: 16px; }
+.reference-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 24px; }
+.reference-toolbar .breadcrumbs { margin: 0; }
+.directory-back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px; background: rgb(var(--doc-accent-rgb) / .1); border: 1px solid rgb(var(--doc-accent-rgb) / .3); color: var(--doc-accent-text); font-size: 14px; font-weight: 500; }
+.directory-back-btn:hover { background: rgb(var(--doc-accent-rgb) / .2); border-color: rgb(var(--doc-accent-rgb) / .5); }
+.dir-list-row { display: flex; align-items: baseline; gap: 12px; padding: 7px 0; cursor: pointer; }
+.dir-list-row:focus-visible { outline: none; }
+.dir-list-title { font-size: 15px; font-weight: 500; color: var(--doc-heading); transition: color .15s ease; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dir-list-row:hover .dir-list-title, .dir-list-row:focus-visible .dir-list-title { color: var(--doc-accent-text); }
+.dir-list-dots { flex: 1; min-width: 12px; border-bottom: 1px dotted var(--doc-border); transform: translateY(-4px); }
+.dir-list-count { font-size: 12px; color: var(--doc-muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.dir-cell-list li::marker { color: var(--doc-accent-text); }
+.dir-table sub, .dir-table sup { font-size: .75em; line-height: 0; }
 .shot-grid:not(.is-expanded) .shot-tile.is-hidden { display:none; }
 
 .pdocs-view #document-frame { height:100%; border:0; }
