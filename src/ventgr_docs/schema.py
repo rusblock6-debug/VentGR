@@ -57,8 +57,8 @@ class Step(ContentModel):
     reference_ids: list[Identifier] = Field(default_factory=list, max_length=100)
     @model_validator(mode="after")
     def readable_step(self):
-        if not any((self.text,self.blocks,self.steps,self.items,self.warnings,self.note,self.table,self.images,self.videos)):
-            raise ValueError("Empty instruction step")
+        if not self.title.strip():
+            raise ValueError("Empty instruction step title")
         return self
 
 class Table(ContentModel):

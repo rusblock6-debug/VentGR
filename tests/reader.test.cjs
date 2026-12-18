@@ -275,6 +275,33 @@ const {
   assert.equal(w.document.getElementById('references-dialog'), null);
   assert.equal(w.document.getElementById('pdocs-list').childElementCount, 0);
   assert.equal(w.document.getElementById('img-modal-src').getAttribute('src'), null);
+  run(`
+    appData=JSON.parse(JSON.stringify(fixture));
+    sessionContext={editor:false,authenticated:false};
+    appData.sections[0].layout='articles';
+    appData.sections[0].navigation_groups=[{id:'topic-actions',title:'Действия'}];
+    Object.assign(appData.sections[0].articles[0],{
+      navigation_group:'topic-actions',
+      paragraphs:[],items:[],blocks:[],images:[],videos:[],table:null,note:null,
+      steps:[
+        {id:'sign-in-action',title:'Введите данные и нажмите «Войти».',navigation_title:'Войти',text:'',
+         images:[{src:'media/login-full.png',preview_src:'media/login-fields.png',caption:'Вход'}]},
+        {id:'sign-out-action',title:'Выберите «Выйти».',navigation_title:'Выйти',text:''},
+        {id:'detailed-step',title:'Проверьте параметры',navigation_title:'Проверить параметры',text:'Сохранённые значения относятся к выбранному сценарию.'}
+      ]
+    });
+    history.replaceState({},'','#article-one');renderRoute();
+  `);
+  assert.equal(w.document.querySelectorAll('#article-one .reader-action-line').length,2);
+  assert.equal(w.document.querySelectorAll('#sign-in-action :is(h2,h3),#sign-out-action :is(h2,h3)').length,0);
+  assert.ok(w.document.querySelector('#sign-in-action').textContent.includes('Введите данные и нажмите «Войти».'));
+  assert.ok(w.document.querySelector('#detailed-step :is(h2,h3)'));
+  assert.equal(w.document.querySelector('#sign-in-action img').getAttribute('src'),'media/login-fields.png');
+  click('#sign-in-action [data-image]');
+  assert.equal(w.document.getElementById('img-modal-src').getAttribute('src'),'media/login-full.png');
+  run('closeImageModal()');
+  click('#sidebar-nav [data-page-anchor="sign-out-action"]');
+  assert.ok(w.document.getElementById('sign-out-action'));
   console.log(
     'DOM: reader routes, XSS, terms, source gallery/player/icons/export modal and spinner, PDF/Word/HTML selections and failures, reference panel, search, reading position, library, catalog, editor forms, variants, preview, conflict header, invalid JSON, offline controls and access loss — OK',
   );

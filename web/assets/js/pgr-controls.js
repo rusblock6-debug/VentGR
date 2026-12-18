@@ -657,7 +657,8 @@ function releaseInlineDemos() {
 function renderShotGrid(shots, inStep = false) {
   if (!shots.length) return '';
   const collapsed = shots.length > 3;
-  let html = '<div class="shot-grid' + (inStep ? ' step-shots' : '') + '">';
+  let html = '<div class="shot-grid' + (inStep ? ' step-shots' : '') +
+    (shots.length === 1 ? ' shot-grid-single' : '') + '">';
   shots.forEach((shot, i) => {
     html +=
       '<button type="button" class="shot-tile text-left' +
@@ -667,7 +668,7 @@ function renderShotGrid(shots, inStep = false) {
       '" data-caption="' +
       escapeHtml(shot.caption) +
       '"><img src="' +
-      escapeHtml(mediaHref(shot.src)) +
+      escapeHtml(mediaHref(shot.preview_src || shot.src)) +
       '" loading="lazy"' +
       ' alt="' +
       escapeHtml(shot.caption) +

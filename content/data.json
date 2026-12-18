@@ -386,15 +386,13 @@
       "icon": "file-text",
       "articles": [
         {
-          "paragraphs": [
-            "До начала работы получите у администратора адрес ВентГРАФа, логин и пароль. Логин должен быть адресом электронной почты."
-          ],
+          "paragraphs": [],
           "steps": [
             {
               "id": "guide-login-s1",
-              "title": "Откройте страницу входа",
-              "navigation_title": "Открыть страницу входа",
-              "text": "В браузере перейдите по адресу ВентГРАФа, полученному от администратора.",
+              "title": "Откройте страницу входа, укажите учётные данные и нажмите «Войти».",
+              "navigation_title": "Войти в систему",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-login.png",
@@ -414,50 +412,10 @@
               "reference_ids": []
             },
             {
-              "id": "guide-login-s2",
-              "title": "Укажите учётные данные",
-              "navigation_title": "Указать учётные данные",
-              "text": "На странице входа заполните поля «Логин» и «Пароль».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "guide-login-s3",
-              "title": "Войдите в систему",
-              "navigation_title": "Войти в систему",
-              "text": "На странице входа нажмите «Войти». После входа откроется страница проектов.",
-              "images": [
-                {
-                  "src": "media/general-20261208-login-result.png",
-                  "caption": "Страница проектов после входа",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
               "id": "guide-login-s4",
-              "title": "Завершите сеанс",
-              "navigation_title": "Завершить сеанс",
-              "text": "В шапке страницы откройте меню учётной записи и выберите «Выйти». Перед выходом сохраните изменения открытого проекта.",
+              "title": "Для выхода выберите «Выйти» в меню учётной записи.",
+              "navigation_title": "Выйти через меню учётной записи",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -492,7 +450,7 @@
           "id": "guide-login",
           "title": "Вход и выход из системы",
           "navigation_title": "Вход и выход из системы",
-          "description": "Войти в систему, завершить сеанс или повторить вход.",
+          "description": "",
           "links": [
             "project-overview",
             "project-save",
@@ -515,7 +473,7 @@
               "id": "project-overview-s1",
               "title": "Найдите проект",
               "navigation_title": "Найти проект",
-              "text": "На странице «Мои проекты» введите часть названия в поле «Поиск среди проектов».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-projects.png",
@@ -536,9 +494,9 @@
             },
             {
               "id": "project-overview-s2",
-              "title": "Выберите представление",
+              "title": "Выберите «Список» или «Карточки»",
               "navigation_title": "Выбрать представление",
-              "text": "На странице «Мои проекты» нажмите «Список» или «Карточки».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-projects-list.png",
@@ -559,9 +517,9 @@
             },
             {
               "id": "project-overview-s3",
-              "title": "Задайте порядок",
-              "navigation_title": "Задать порядок",
-              "text": "В списке сортировки страницы «Мои проекты» выберите «По наименованию», «По времени создания» или «По последнему изменению».",
+              "title": "Выберите порядок сортировки",
+              "navigation_title": "Выбрать порядок сортировки",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-projects-sort.png",
@@ -584,7 +542,7 @@
               "id": "project-overview-s4",
               "title": "Откройте проект",
               "navigation_title": "Открыть проект",
-              "text": "На странице «Мои проекты» нажмите название проекта.",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -619,7 +577,7 @@
           "id": "project-overview",
           "title": "Поиск и открытие проекта",
           "navigation_title": "Найти и открыть проект",
-          "description": "Найти проект в карточках или списке.",
+          "description": "",
           "links": [
             "project-create",
             "project-rename",
@@ -641,26 +599,9 @@
           "steps": [
             {
               "id": "project-create-1",
-              "title": "Откройте список проектов",
-              "navigation_title": "Открыть список проектов",
-              "text": "В интерфейсе ВентГРАФа перейдите на страницу «Мои проекты».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-create-2",
-              "title": "Создайте проект",
+              "title": "На странице «Мои проекты» нажмите «Создать проект»",
               "navigation_title": "Создать проект",
-              "text": "На странице «Мои проекты» нажмите «Создать проект». В окне проекта появятся рудник, «Горизонт 1» и «Участок 1».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-project-create-basic-20261216.png",
@@ -681,26 +622,9 @@
             },
             {
               "id": "project-create-s2",
-              "title": "Перейдите к свойствам рудника",
-              "navigation_title": "Перейти к свойствам рудника",
-              "text": "В панели «Структура рудника» нажмите название рудника. В строке состояния включите «Редактирование».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-create-s3",
-              "title": "Задайте название",
-              "navigation_title": "Задать название",
-              "text": "В панели «Свойства» заполните поле «Наименование» и нажмите Enter.",
+              "title": "Задайте название рудника",
+              "navigation_title": "Задать название рудника",
+              "text": "В панели «Структура рудника» нажмите название рудника. В строке состояния включите «Редактирование». В панели «Свойства» заполните поле «Наименование» и нажмите Enter.",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -715,9 +639,9 @@
             },
             {
               "id": "project-create-s4",
-              "title": "Сохраните проект",
+              "title": "В меню «Проект» выберите «Сохранить»",
               "navigation_title": "Сохранить проект",
-              "text": "В меню «Проект» выберите «Сохранить».",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -732,9 +656,9 @@
             },
             {
               "id": "project-create-3",
-              "title": "Откройте построение",
-              "navigation_title": "Открыть построение",
-              "text": "В окне проекта выберите вкладку «Модель».",
+              "title": "Откройте вкладку «Модель»",
+              "navigation_title": "Открыть вкладку «Модель»",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -796,26 +720,9 @@
           "steps": [
             {
               "id": "project-rename-s1",
-              "title": "Выберите переименование",
-              "navigation_title": "Выбрать переименование",
-              "text": "На странице «Мои проекты» откройте «Действия с проектом» у нужного проекта и выберите «Переименовать».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-rename-s2",
-              "title": "Задайте название в списке",
-              "navigation_title": "Задать название в списке",
-              "text": "В поле названия проекта на странице «Мои проекты» введите новое название и нажмите Enter. Для отмены ввода нажмите Esc.",
+              "title": "Переименуйте проект в списке",
+              "navigation_title": "Переименовать проект в списке",
+              "text": "На странице «Мои проекты» откройте «Действия с проектом» и выберите «Переименовать». Введите новое название и нажмите Enter. Для отмены ввода нажмите Esc.",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -853,9 +760,9 @@
             },
             {
               "id": "project-rename-s4",
-              "title": "Сохраните изменение из окна проекта",
+              "title": "В меню «Проект» выберите «Сохранить»",
               "navigation_title": "Сохранить изменение из окна проекта",
-              "text": "В меню «Проект» выберите «Сохранить».",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -913,7 +820,7 @@
           "id": "project-rename",
           "title": "Переименование и сведения о проекте",
           "navigation_title": "Переименовать проект и посмотреть сведения",
-          "description": "Изменить название и посмотреть автора и даты.",
+          "description": "",
           "links": [
             "project-overview",
             "project-save"
@@ -935,9 +842,9 @@
           "steps": [
             {
               "id": "project-delete-s1",
-              "title": "Откройте действия проекта",
-              "navigation_title": "Открыть действия проекта",
-              "text": "На странице «Мои проекты» откройте «Действия с проектом» у нужного проекта и выберите «Удалить».",
+              "title": "Удалите проект",
+              "navigation_title": "Удалить проект",
+              "text": "На странице «Мои проекты» откройте «Действия с проектом» и выберите «Удалить». При отказе из-за открытого проекта сначала закройте проект у работающих пользователей.",
               "images": [
                 {
                   "src": "media/general-20261208-project-actions.png",
@@ -957,33 +864,10 @@
               "reference_ids": []
             },
             {
-              "id": "project-delete-s2",
-              "title": "Подтвердите удаление",
-              "navigation_title": "Подтвердить удаление",
-              "text": "В окне «Удалить проект?» проверьте название и нажмите «Удалить». При отказе из-за открытого проекта сначала закройте проект у работающих пользователей.",
-              "images": [
-                {
-                  "src": "media/general-20261208-project-delete-confirm.png",
-                  "caption": "Подтверждение удаления проекта",
-                  "preview_src": "media/guide-20261216-detail-06472721850d.png"
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
               "id": "project-delete-s3",
-              "title": "Восстановите проект",
+              "title": "Нажмите «Восстановить» у удалённого проекта",
               "navigation_title": "Восстановить проект",
-              "text": "На странице «Мои проекты» у удалённого проекта нажмите «Восстановить».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-project-deleted.png",
@@ -1018,29 +902,6 @@
               "steps": [],
               "blocks": [],
               "reference_ids": []
-            },
-            {
-              "id": "project-delete-s5",
-              "title": "Проверьте восстановление",
-              "navigation_title": "Проверить восстановление",
-              "text": "На странице «Мои проекты» откройте восстановленный проект.",
-              "images": [
-                {
-                  "src": "media/general-20261208-project-restored.png",
-                  "caption": "Проект после восстановления",
-                  "preview_src": "media/guide-20261216-detail-078dbde6f301.png"
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
             }
           ],
           "warnings": [],
@@ -1064,7 +925,7 @@
           "id": "project-delete",
           "title": "Удаление и восстановление проекта",
           "navigation_title": "Удалить и восстановить проект",
-          "description": "Удалить проект из списка или вернуть удалённый проект.",
+          "description": "",
           "links": [
             "project-overview",
             "project-files"
@@ -1080,27 +941,8 @@
           "reference_ids": []
         },
         {
-          "paragraphs": [
-            "Черновик и копия в браузере не заменяют сохранение проекта."
-          ],
+          "paragraphs": [],
           "steps": [
-            {
-              "id": "project-save-1",
-              "title": "Откройте проект",
-              "navigation_title": "Открыть проект",
-              "text": "На странице «Мои проекты» выберите проект.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
             {
               "id": "project-save-2",
               "title": "Сохраните изменения",
@@ -1126,43 +968,9 @@
             },
             {
               "id": "project-save-3",
-              "title": "Вернитесь к списку",
-              "navigation_title": "Вернуться к списку",
-              "text": "В шапке окна проекта нажмите кнопку «Мои проекты».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-save-s3",
-              "title": "Выберите сохранение при выходе",
-              "navigation_title": "Выбрать сохранение при выходе",
-              "text": "Если открылось окно «Сохранить изменения?», нажмите «Сохранить и выйти».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-save-s4",
-              "title": "Проверьте сохранённую версию",
-              "navigation_title": "Проверить сохранённую версию",
-              "text": "На странице «Мои проекты» снова откройте проект и проверьте изменённые значения в панели «Свойства».",
+              "title": "Вернитесь к списку проектов",
+              "navigation_title": "Вернуться к списку проектов",
+              "text": "В шапке окна проекта нажмите кнопку «Мои проекты». Если открылось окно «Сохранить изменения?», нажмите «Сохранить и выйти».",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -1197,7 +1005,7 @@
           "id": "project-save",
           "title": "Сохранение проекта и выход к списку",
           "navigation_title": "Сохранить проект и вернуться к списку",
-          "description": "Сохранить правки в проекте и вернуться к проектам.",
+          "description": "",
           "links": [
             "project-drafts",
             "project-conflict",
@@ -1241,9 +1049,9 @@
             },
             {
               "id": "project-drafts-s2",
-              "title": "Откройте проект повторно",
-              "navigation_title": "Открыть проект повторно",
-              "text": "После повторного входа или перезагрузки страницы откройте проект на странице «Мои проекты». Если появилось окно «Несохранённые правки», проверьте дату и состав правок.",
+              "title": "Восстановите несохранённые правки",
+              "navigation_title": "Восстановить несохранённые правки",
+              "text": "После повторного входа или перезагрузки страницы откройте проект на странице «Мои проекты». Если появилось окно «Несохранённые правки», проверьте дату и состав правок. В окне «Несохранённые правки» нажмите «Восстановить». Закрытие окна без выбора сохраняет копию только до первой новой правки.",
               "images": [
                 {
                   "src": "media/general-20261208-draft-recovery-basic-20261216.png",
@@ -1263,34 +1071,11 @@
               "reference_ids": []
             },
             {
-              "id": "project-drafts-s3",
-              "title": "Восстановите нужные правки",
-              "navigation_title": "Восстановить нужные правки",
-              "text": "В окне «Несохранённые правки» нажмите «Восстановить». Команда «Удалить» удаляет предложенный черновик. Закрытие окна без выбора сохраняет копию только до первой новой правки.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
               "id": "project-drafts-s4",
-              "title": "Сохраните восстановленный проект",
+              "title": "В меню «Проект» выберите «Сохранить»",
               "navigation_title": "Сохранить восстановленный проект",
-              "text": "В меню «Проект» выберите «Сохранить».",
-              "images": [
-                {
-                  "src": "media/general-20261208-draft-saved-basic-20261216.png",
-                  "caption": "Проект после сохранения восстановленных правок",
-                  "preview_src": "media/guide-20261216-detail-ab19049107ec.png"
-                }
-              ],
+              "text": "",
+              "images": [],
               "images_export_only": false,
               "videos": [],
               "items": [],
@@ -1346,32 +1131,9 @@
           "steps": [
             {
               "id": "project-conflict-s1",
-              "title": "Проверьте автора и время",
-              "navigation_title": "Проверить автора и время",
-              "text": "В окне «Проект изменён» прочитайте сведения о последнем изменении.",
-              "images": [
-                {
-                  "src": "media/general-20261208-save-conflict-basic-20261216.png",
-                  "caption": "Окно конфликта сохранения",
-                  "preview_src": "media/guide-20261216-detail-069069082a38.png"
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-conflict-s2",
               "title": "Скачайте копию правок",
               "navigation_title": "Скачать копию правок",
-              "text": "В окне «Проект изменён» нажмите «Скачать копию проекта». В загрузках браузера проверьте наличие файла JSON.",
+              "text": "В окне «Проект изменён» нажмите «Скачать копию проекта».",
               "images": [
                 {
                   "src": "media/general-20261208-conflict-copy-basic-20261216.png",
@@ -1392,26 +1154,9 @@
             },
             {
               "id": "project-conflict-s3",
-              "title": "Согласуйте замену версии",
-              "navigation_title": "Согласовать замену версии",
-              "text": "После сохранения копии согласуйте замену с автором последнего изменения. Для возврата к проекту без перезаписи нажмите «Отмена» в окне конфликта.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-conflict-s4",
-              "title": "Подтвердите согласованную замену",
-              "navigation_title": "Подтвердить согласованную замену",
-              "text": "Для замены сохранённого проекта текущими правками нажмите «Перезаписать моими правками» в окне «Проект изменён».",
+              "title": "Выберите действие",
+              "navigation_title": "Выбрать действие",
+              "text": "Для замены сохранённого проекта текущими правками нажмите «Перезаписать моими правками» в окне «Проект изменён». Для возврата к проекту без перезаписи нажмите «Отмена».",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -1471,7 +1216,7 @@
               "id": "project-files-s1",
               "title": "Скачайте проект",
               "navigation_title": "Скачать проект",
-              "text": "В окне проекта выберите «Проект» → «Экспортировать проект…». В загрузках браузера проверьте файл JSON. На странице «Мои проекты» ту же сохранённую версию можно получить командой «Скачать проект» в меню «Действия с проектом».",
+              "text": "В окне проекта выберите «Проект» → «Экспортировать проект…». На странице «Мои проекты» ту же сохранённую версию можно получить командой «Скачать проект» в меню «Действия с проектом».",
               "images": [
                 {
                   "src": "media/general-20261208-project-export-basic-20261216.png",
@@ -1492,60 +1237,14 @@
             },
             {
               "id": "project-files-s2",
-              "title": "Откройте импорт",
-              "navigation_title": "Открыть импорт",
-              "text": "На странице «Мои проекты» нажмите «Открыть из файла».",
-              "images": [
-                {
-                  "src": "media/general-20261208-project-file-dialog.png",
-                  "caption": "Окно «Импорт проекта»",
-                  "preview_src": "media/guide-20261216-detail-1fa7be466b6b.png"
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-files-s3",
-              "title": "Выберите JSON",
-              "navigation_title": "Выбрать JSON",
-              "text": "В окне «Импорт проекта» выберите файл JSON или перетащите файл в область загрузки.",
+              "title": "Откройте проект из JSON",
+              "navigation_title": "Открыть проект из JSON",
+              "text": "На странице «Мои проекты» нажмите «Открыть из файла». В окне «Импорт проекта» выберите файл JSON или перетащите его в область загрузки и нажмите «Готово».",
               "images": [
                 {
                   "src": "media/general-20261208-project-file-picked.png",
                   "caption": "Выбранный файл проекта",
                   "preview_src": "media/guide-20261216-detail-60d88e17a477.png"
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-files-s4",
-              "title": "Загрузите проект",
-              "navigation_title": "Загрузить проект",
-              "text": "В окне «Импорт проекта» нажмите «Готово». После загрузки проверьте название и структуру в окне проекта.",
-              "images": [
-                {
-                  "src": "media/general-20261208-project-file-result-basic-20261216.png",
-                  "caption": "Проект, открытый из JSON",
-                  "preview_src": "media/guide-20261216-detail-394cdfe38ff7.png"
                 }
               ],
               "images_export_only": false,
@@ -1602,26 +1301,9 @@
           "steps": [
             {
               "id": "project-import-s1",
-              "title": "Откройте импорт",
-              "navigation_title": "Открыть импорт",
-              "text": "На странице «Мои проекты» нажмите «Открыть из файла». В открытом проекте можно выбрать «Проект» → «Импорт схемы (ERP)…».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-import-s2",
-              "title": "Выберите файл ERP",
-              "navigation_title": "Выбрать файл ERP",
-              "text": "В окне «Импорт проекта» выберите файл ERP или перетащите файл в область загрузки.",
+              "title": "Выберите файл ERP для импорта",
+              "navigation_title": "Выбрать файл ERP для импорта",
+              "text": "На странице «Мои проекты» нажмите «Открыть из файла». В открытом проекте можно выбрать «Проект» → «Импорт схемы (ERP)…». В окне «Импорт проекта» выберите файл ERP или перетащите файл в область загрузки.",
               "images": [
                 {
                   "src": "media/general-20261208-erp-picked.png",
@@ -1794,26 +1476,9 @@
             },
             {
               "id": "project-import-report-s2",
-              "title": "Просмотрите сообщения",
-              "navigation_title": "Просмотреть сообщения",
-              "text": "В окне «Отчёт импорта» нажмите «Посмотреть лог». Проверьте разделы с предупреждениями, пропущенными объектами и неперенесёнными параметрами.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-import-report-s3",
-              "title": "Скопируйте сообщения",
-              "navigation_title": "Скопировать сообщения",
-              "text": "В окне «Отчёт импорта» нажмите «Копировать лог» для передачи сообщений при разборе ошибки.",
+              "title": "Просмотрите и скопируйте сообщения",
+              "navigation_title": "Просмотреть и скопировать сообщения",
+              "text": "В окне «Отчёт импорта» нажмите «Посмотреть лог». Проверьте разделы с предупреждениями, пропущенными объектами и неперенесёнными параметрами. В окне «Отчёт импорта» нажмите «Копировать лог».",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -1828,9 +1493,9 @@
             },
             {
               "id": "project-import-report-s4",
-              "title": "Вернитесь к проекту",
+              "title": "Нажмите «Открыть проект»",
               "navigation_title": "Вернуться к проекту",
-              "text": "В окне «Отчёт импорта» нажмите «Открыть проект».",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -2006,7 +1671,7 @@
               "id": "model-navigation-s1",
               "title": "Найдите элемент в структуре",
               "navigation_title": "Найти элемент в структуре",
-              "text": "В панели «Структура рудника» введите часть наименования или типа элемента в поле «Поиск по наименованию/типу».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-tree-search-basic-20261216.png",
@@ -2029,7 +1694,7 @@
               "id": "model-navigation-s2",
               "title": "Покажите элемент",
               "navigation_title": "Показать элемент",
-              "text": "В результатах поиска панели «Структура рудника» дважды нажмите строку элемента. В рабочей области появится выбранный элемент, в панели «Свойства» откроются параметры.",
+              "text": "В результатах поиска панели «Структура рудника» дважды нажмите строку элемента.",
               "images": [
                 {
                   "src": "media/general-20261208-tree-focus-basic-20261216.png",
@@ -2050,9 +1715,9 @@
             },
             {
               "id": "model-navigation-s3",
-              "title": "Верните полный вид",
-              "navigation_title": "Вернуть полный вид",
-              "text": "В строке состояния окна проекта нажмите «Показать все».",
+              "title": "В строке состояния нажмите «Показать все»",
+              "navigation_title": "Показать всю схему",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-navigation-fit-basic-20261216.png",
@@ -2162,7 +1827,7 @@
           "id": "model-navigation",
           "title": "Поиск элемента и масштаб схемы",
           "navigation_title": "Найти элемент и изменить масштаб",
-          "description": "Найти ветвь в структуре и показать на схеме.",
+          "description": "",
           "links": [
             "model-views",
             "model-selection",
@@ -2183,40 +1848,13 @@
           "steps": [
             {
               "id": "model-views-s1",
-              "title": "Откройте меню вида",
-              "navigation_title": "Открыть меню вида",
-              "text": "На вкладке «Модель» окна проекта откройте меню кнопки текущего вида в группе «Вид». Кнопка подписана названием выбранного вида.",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "model-views-s2",
               "title": "Выберите проекцию",
               "navigation_title": "Выбрать проекцию",
-              "text": "В меню вида выберите «Аксонометрия», «Профиль» или «3D».",
+              "text": "На вкладке «Модель» окна проекта откройте меню кнопки текущего вида в группе «Вид». Кнопка подписана названием выбранного вида. В меню вида выберите «Аксонометрия», «Профиль» или «3D».",
               "images": [
                 {
                   "src": "media/general-20261208-view-axono-basic-20261216.png",
                   "caption": "Аксонометрия схемы",
-                  "preview_src": ""
-                },
-                {
-                  "src": "media/general-20261208-view-profile-basic-20261216.png",
-                  "caption": "Профиль схемы",
-                  "preview_src": ""
-                },
-                {
-                  "src": "media/general-20261208-view-3d-basic-20261216.png",
-                  "caption": "Схема в режиме 3D",
                   "preview_src": ""
                 }
               ],
@@ -2233,9 +1871,9 @@
             },
             {
               "id": "model-views-s4",
-              "title": "Впишите схему в рабочую область",
+              "title": "В строке состояния нажмите «Показать все»",
               "navigation_title": "Вписать схему в рабочую область",
-              "text": "В строке состояния окна проекта нажмите «Показать все».",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -2291,9 +1929,9 @@
           "steps": [
             {
               "id": "model-layers-s1",
-              "title": "Откройте параметры вида",
-              "navigation_title": "Открыть параметры вида",
-              "text": "На вкладке «Модель» окна проекта откройте меню кнопки текущего вида в группе «Вид».",
+              "title": "Настройте слои схемы",
+              "navigation_title": "Настроить слои схемы",
+              "text": "На вкладке «Модель» окна проекта откройте меню кнопки текущего вида в группе «Вид». В группе «Общее» меню вида включите или отключите нужные пункты. «Подписи» управляют подписями элементов, «Аннотации» управляют надписями оформления.",
               "images": [
                 {
                   "src": "media/general-20261208-view-menu-basic-20261216.png",
@@ -2313,33 +1951,10 @@
               "reference_ids": []
             },
             {
-              "id": "model-layers-s2",
-              "title": "Настройте слои",
-              "navigation_title": "Настроить слои",
-              "text": "В группе «Общее» меню вида включите или отключите нужные пункты. «Подписи» управляют подписями элементов, «Аннотации» управляют надписями оформления.",
-              "images": [
-                {
-                  "src": "media/general-20261208-layers-no-labels-basic-20261216.png",
-                  "caption": "Схема с отключёнными подписями",
-                  "preview_src": ""
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
               "id": "model-layers-s3",
               "title": "Выберите размер элементов",
               "navigation_title": "Выбрать размер элементов",
-              "text": "В группе «Размер элементов» меню вида выберите «Реальные размеры», «× 0,5», «× 0,25» или «Схема». Выбор меняет изображение ветвей и объектов. Расчётные размеры сечений не меняются.",
+              "text": "В группе «Размер элементов» меню вида выберите «Реальные размеры», «× 0,5», «× 0,25» или «Схема». Расчётные размеры сечений не меняются.",
               "images": [
                 {
                   "src": "media/general-20261208-layers-schematic-basic-20261216.png",
@@ -2360,9 +1975,9 @@
             },
             {
               "id": "model-layers-s4",
-              "title": "Включите или отключите сетку",
+              "title": "В строке состояния нажмите «Настроить отображение сетки»",
               "navigation_title": "Включить или отключить сетку",
-              "text": "В строке состояния окна проекта нажмите «Настроить отображение сетки».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-grid-settings-basic-20261216.png",
@@ -2426,9 +2041,9 @@
           "steps": [
             {
               "id": "model-3d-s1",
-              "title": "Выберите вид 3D",
+              "title": "В меню вида выберите «3D»",
               "navigation_title": "Выбрать вид 3D",
-              "text": "В меню вида окна проекта выберите «3D».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-3d-menu-basic-20261216.png",
@@ -2656,9 +2271,9 @@
             },
             {
               "id": "model-selection-s5",
-              "title": "Снимите выделение",
+              "title": "Снимите выделение клавишей Esc",
               "navigation_title": "Снять выделение",
-              "text": "В окне проекта нажмите Esc.",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -2673,9 +2288,9 @@
             },
             {
               "id": "model-selection-s6",
-              "title": "Сохраните правки",
+              "title": "В меню «Проект» выберите «Сохранить»",
               "navigation_title": "Сохранить правки",
-              "text": "После изменения свойств в меню «Проект» выберите «Сохранить».",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -2710,7 +2325,7 @@
           "id": "model-selection",
           "title": "Выделение и просмотр свойств",
           "navigation_title": "Выделить элементы и посмотреть свойства",
-          "description": "Выбрать один элемент или несколько элементов схемы.",
+          "description": "",
           "links": [
             "model-history",
             "model-properties",
@@ -2728,7 +2343,7 @@
         },
         {
           "paragraphs": [
-            "В журнал действий попадают изменения состава и соединений схемы, в том числе создание, удаление и перемещение ветвей. Изменения свойств элементов в журнал не попадают и при отмене схемы сохраняются."
+            "Изменения свойств элементов в журнал не попадают и при отмене схемы сохраняются."
           ],
           "steps": [
             {
@@ -2796,9 +2411,9 @@
             },
             {
               "id": "model-history-s4",
-              "title": "Сохраните результат",
+              "title": "В меню «Проект» выберите «Сохранить»",
               "navigation_title": "Сохранить результат",
-              "text": "В меню «Проект» выберите «Сохранить».",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -2833,7 +2448,7 @@
           "id": "model-history",
           "title": "Отмена и повтор действий",
           "navigation_title": "Отменить и повторить действие",
-          "description": "Отменить изменение схемы или повторить отменённое действие.",
+          "description": "",
           "links": [
             "project-save",
             "admin-events"
@@ -2855,7 +2470,7 @@
               "id": "model-panels-s1",
               "title": "Сверните панель",
               "navigation_title": "Свернуть панель",
-              "text": "В панели «Структура рудника» или «Свойства» нажмите кнопку «Свернуть панель» на внутреннем крае панели.",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-panel-collapsed-basic-20261216.png",
@@ -3010,7 +2625,7 @@
         },
         {
           "paragraphs": [
-            "Записи справочника относятся к открытому проекту. Каталог хранится отдельно от справочников проектов.\nДля правки справочника включите «Редактирование» в строке состояния окна проекта."
+            "Каталог хранится отдельно от справочников проектов.\nДля правки справочника включите «Редактирование» в строке состояния окна проекта."
           ],
           "steps": [
             {
@@ -3063,11 +2678,6 @@
                   "src": "media/general-20261208-refbook-new-row-basic-20261216.png",
                   "caption": "Новая строка справочника",
                   "preview_src": "media/guide-20261216-detail-1baff67c36e5.png"
-                },
-                {
-                  "src": "media/general-20261208-refbook-row-saved-basic-20261216.png",
-                  "caption": "Сохранённая запись справочника",
-                  "preview_src": "media/guide-20261216-detail-e1762362870d.png"
                 }
               ],
               "images_export_only": false,
@@ -3252,26 +2862,9 @@
             },
             {
               "id": "project-refbook-apply-s4",
-              "title": "Сохраните проект",
-              "navigation_title": "Сохранить проект",
-              "text": "В меню «Проект» выберите «Сохранить».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-refbook-apply-s5",
-              "title": "Повторите расчёт",
-              "navigation_title": "Повторить расчёт",
-              "text": "На вкладке «Расчёты» окна проекта нажмите «Запустить расчёт». Проверьте обновлённые результаты.",
+              "title": "Сохраните проект и повторите расчёт",
+              "navigation_title": "Сохранить проект и повторить расчёт",
+              "text": "В меню «Проект» выберите «Сохранить». На вкладке «Расчёты» окна проекта нажмите «Запустить расчёт».",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -3354,7 +2947,7 @@
               "id": "project-catalogs-s2",
               "title": "Выберите каталог",
               "navigation_title": "Выбрать каталог",
-              "text": "На странице «Настройки» в разделе «Каталоги» выберите «Стволы и ветви», «Перемычки», «Вентиляторы», «Трубы», «Насосы» или «Транспорт».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-catalog-pipes.png",
@@ -3377,7 +2970,7 @@
               "id": "project-catalogs-s3",
               "title": "Найдите запись",
               "navigation_title": "Найти запись",
-              "text": "В выбранном каталоге заполните поле «Поиск».",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-catalog-search.png",
@@ -3499,7 +3092,7 @@
               "id": "project-refbook-files-s2",
               "title": "Выгрузите записи",
               "navigation_title": "Выгрузить записи",
-              "text": "Над таблицей справочника или каталога нажмите «Экспорт». В загрузках браузера проверьте файл XLSX. Поисковый фильтр не ограничивает состав выгрузки.",
+              "text": "Над таблицей справочника или каталога нажмите «Экспорт». Поисковый фильтр не ограничивает состав выгрузки.",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -3516,7 +3109,7 @@
               "id": "project-refbook-files-s3",
               "title": "Получите шаблон",
               "navigation_title": "Получить шаблон",
-              "text": "Над таблицей справочника или каталога нажмите «Скачать шаблон». В Microsoft Excel заполните строки файла, сохранив состав и названия столбцов. Сохраните файл в формате XLSX.",
+              "text": "Над таблицей справочника или каталога нажмите «Скачать шаблон». В Microsoft Excel заполните строки файла, сохранив состав и названия столбцов.",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -3591,7 +3184,7 @@
           "id": "project-refbook-files",
           "title": "Обмен справочниками через Excel",
           "navigation_title": "Выгрузить и загрузить справочник Excel",
-          "description": "Скачать таблицу или шаблон и импортировать XLSX.",
+          "description": "",
           "links": [
             "project-refbooks",
             "project-catalogs",
@@ -3875,7 +3468,7 @@
               "id": "project-print-s3",
               "title": "Настройте лист",
               "navigation_title": "Настроить лист",
-              "text": "В окне «Печать схемы» задайте формат, ориентацию и поля. При выборе формата «Свой» задайте ширину и высоту листа.",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -3930,9 +3523,9 @@
             },
             {
               "id": "project-print-s6",
-              "title": "Сохраните PDF",
+              "title": "Нажмите «В файл», чтобы сохранить PDF",
               "navigation_title": "Сохранить PDF",
-              "text": "В окне «Печать схемы» нажмите «В файл». Проверьте PDF в загрузках браузера.",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -3947,9 +3540,9 @@
             },
             {
               "id": "project-print-s7",
-              "title": "Напечатайте на бумаге",
+              "title": "Нажмите «Печать» для печати на бумаге",
               "navigation_title": "Напечатать на бумаге",
-              "text": "Для печати на бумаге нажмите «Печать» в окне «Печать схемы». В системном окне печати выберите принтер, бумагу того же формата, число копий и двустороннюю печать.",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -4006,7 +3599,7 @@
               "id": "project-png-s1",
               "title": "Подготовьте изображение",
               "navigation_title": "Подготовить изображение",
-              "text": "В окне проекта выберите нужную проекцию и горизонт. Настройте масштаб, подписи и слои схемы.",
+              "text": "",
               "images": [
                 {
                   "src": "media/general-20261208-png-view-basic-20261216.png",
@@ -4027,26 +3620,9 @@
             },
             {
               "id": "project-png-s2",
-              "title": "Откройте меню вида",
-              "navigation_title": "Открыть меню вида",
-              "text": "На вкладке «Модель» окна проекта откройте меню кнопки текущего вида в группе «Вид».",
-              "images": [],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "project-png-s3",
-              "title": "Скачайте изображение",
-              "navigation_title": "Скачать изображение",
-              "text": "В меню вида окна проекта выберите «Экспорт PNG». В загрузках браузера откройте полученный PNG и проверьте состав изображения.",
+              "title": "Выгрузите PNG через меню вида",
+              "navigation_title": "Выгрузить PNG через меню вида",
+              "text": "На вкладке «Модель» окна проекта откройте меню кнопки текущего вида в группе «Вид». В меню вида окна проекта выберите «Экспорт PNG».",
               "images": [
                 {
                   "src": "media/general-20261208-png-command-basic-20261216.png",
@@ -4067,7 +3643,7 @@
             }
           ],
           "warnings": [],
-          "note": "В изображение PNG не входят панель свойств, дерево рудника, мини-карта и легенда окна проекта.",
+          "note": "В PNG не входят мини-карта и легенда.",
           "table": null,
           "images": [],
           "images_export_only": false,
@@ -4087,7 +3663,7 @@
           "id": "project-png",
           "title": "Сохранение изображения PNG",
           "navigation_title": "Сохранить схему в PNG",
-          "description": "Выгрузить изображение выбранного вида схемы.",
+          "description": "",
           "links": [
             "model-layers",
             "model-views",
@@ -4108,37 +3684,14 @@
           "steps": [
             {
               "id": "settings-hotkeys-s1",
-              "title": "Откройте настройку",
-              "navigation_title": "Открыть настройку",
-              "text": "В шапке страницы откройте меню учётной записи и выберите «Настройки». На странице «Настройки» выберите «Горячие клавиши».",
+              "title": "Откройте настройку нужной команды",
+              "navigation_title": "Открыть настройку нужной команды",
+              "text": "В шапке страницы откройте меню учётной записи и выберите «Настройки». На странице «Настройки» выберите «Горячие клавиши». В разделе «Горячие клавиши» заполните поле «Поиск команды или сочетания». Для ограничения списка выберите категорию.",
               "images": [
                 {
                   "src": "media/general-20261208-hotkeys.png",
                   "caption": "Сочетания клавиш в настройках",
                   "preview_src": "media/guide-20261216-detail-0ea1217a9aa6.png"
-                }
-              ],
-              "images_export_only": false,
-              "videos": [],
-              "items": [],
-              "ordered": true,
-              "warnings": [],
-              "note": null,
-              "table": null,
-              "steps": [],
-              "blocks": [],
-              "reference_ids": []
-            },
-            {
-              "id": "settings-hotkeys-s2",
-              "title": "Найдите команду",
-              "navigation_title": "Найти команду",
-              "text": "В разделе «Горячие клавиши» заполните поле «Поиск команды или сочетания». Для ограничения списка выберите категорию.",
-              "images": [
-                {
-                  "src": "media/general-20261208-hotkey-search.png",
-                  "caption": "Поиск команды по названию",
-                  "preview_src": "media/guide-20261216-detail-d0582c66de32.png"
                 }
               ],
               "images_export_only": false,
@@ -4194,9 +3747,9 @@
             },
             {
               "id": "settings-hotkeys-s5",
-              "title": "Верните исходные сочетания",
+              "title": "Нажмите «Вернуть к исходным», чтобы сбросить назначения",
               "navigation_title": "Вернуть исходные сочетания",
-              "text": "Для сброса всех назначений в разделе «Горячие клавиши» нажмите «Вернуть к исходным» и подтвердите замену в открывшемся окне.",
+              "text": "",
               "images": [],
               "images_export_only": false,
               "videos": [],
@@ -4942,7 +4495,7 @@
             "rows": [
               [
                 "Не удаётся войти",
-                "На странице входа проверьте адрес электронной почты и пароль. Наберите логин заново при сообщении о невидимых символах. При блокировке учётной записи обратитесь к администратору."
+                "Наберите логин заново при сообщении о невидимых символах. При блокировке учётной записи обратитесь к администратору."
               ],
               [
                 "Сеанс завершился во время работы",
@@ -4950,7 +4503,7 @@
               ],
               [
                 "Нет вкладки или команды",
-                "Проверьте выбранную вкладку, выделение и вид схемы. Для изменения данных включите «Редактирование». Если нужная команда отсутствует, сообщите название команды и действие, которое требуется выполнить, ответственному за работу системы."
+                "Проверьте выбранную вкладку, выделение и вид схемы. Для изменения данных включите «Редактирование»."
               ],
               [
                 "Нельзя изменить значение",
@@ -4962,11 +4515,11 @@
               ],
               [
                 "Не сохраняется проект",
-                "В окне проекта прочитайте причину ошибки сохранения. Проверьте соединение и название проекта. При окне «Проект изменён» сначала скачайте копию правок."
+                "При окне «Проект изменён» сначала скачайте копию правок."
               ],
               [
                 "Файл ERP не импортируется",
-                "В окне «Импорт проекта» проверьте расширение и сообщения обработки. При сообщении об отсутствии распознанных элементов выберите другой файл. Передайте сообщения из «Посмотреть лог» ответственному за исходные данные."
+                "В окне «Импорт проекта» откройте «Посмотреть лог» и проверьте сообщения обработки. При сообщении об отсутствии распознанных элементов выберите другой файл."
               ],
               [
                 "JSON отклонён при открытии",
@@ -4975,10 +4528,6 @@
               [
                 "Нельзя закрыть справочник",
                 "В таблице справочника исправьте или удалите строки с ошибочными значениями из файла Excel. Проверьте сообщение окна «Есть ошибочные значения»."
-              ],
-              [
-                "Файл не появился в загрузках",
-                "В браузере откройте список загрузок и проверьте сообщения о блокировке скачивания. Повторите выгрузку после устранения указанной браузером причины."
               ],
               [
                 "Нет потоков на схеме",
@@ -5001,7 +4550,7 @@
           "id": "guide-troubleshooting",
           "title": "Если действие не выполняется",
           "navigation_title": "Проверить причину ошибки",
-          "description": "Проверить вход, разрешения, загрузку, импорт и сохранение.",
+          "description": "",
           "links": [
             "guide-login",
             "project-conflict",
@@ -5031,16 +4580,6 @@
           "items": [],
           "ordered": false,
           "blocks": [
-            {
-              "type": "paragraph",
-              "text": "Изменённые сочетания клавиш проверяйте на странице «Настройки» в разделе «Горячие клавиши».",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": null
-            },
             {
               "type": "table",
               "text": "",
@@ -5176,7 +4715,7 @@
           "id": "guide-reference",
           "title": "Форматы файлов и исходные сочетания клавиш",
           "navigation_title": "Проверить форматы и сочетания клавиш",
-          "description": "Проверить назначение файлов и сочетания команд.",
+          "description": "",
           "links": [
             "settings-hotkeys",
             "settings-units",
@@ -5414,41 +4953,9 @@
               "video": null,
               "step": {
                 "id": "model-levels-1",
-                "title": "Выберите горизонт",
-                "navigation_title": "Выбрать горизонт",
-                "text": "В панели «Структура рудника» нажмите название созданного горизонта. В панели «Свойства» откроются параметры горизонта.",
-                "images": [
-                  {
-                    "src": "media/model-20261209-t03_new_level-basic-20261216.png",
-                    "caption": "Свойства нового горизонта",
-                    "preview_src": "media/guide-20261216-detail-78636d65f293.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-levels-s3",
-                "title": "Задайте название и отметку",
-                "navigation_title": "Задать название и отметку",
-                "text": "В блоке «Общие» панели «Свойства» заполните «Наименование» и «Высотная отметка, м». Подтвердите каждое значение клавишей Enter.",
+                "title": "Задайте название и отметку горизонта",
+                "navigation_title": "Задать название и отметку горизонта",
+                "text": "В панели «Структура рудника» нажмите название созданного горизонта. В блоке «Общие» панели «Свойства» заполните «Наименование» и «Высотная отметка, м». Подтвердите каждое значение клавишей Enter.",
                 "images": [
                   {
                     "src": "media/model-20261209-t02_level_props-basic-20261216.png",
@@ -5480,7 +4987,7 @@
                 "id": "model-levels-s4",
                 "title": "Удалите горизонт",
                 "navigation_title": "Удалить горизонт",
-                "text": "В панели «Структура рудника» нажмите правой кнопкой мыши ненужный горизонт и выберите «Удалить». В подтверждении проверьте название. При нажатии «Да» удаляются горизонт и его дочерние элементы, включая участки, ветви и объекты. Последний горизонт удалить нельзя.",
+                "text": "В панели «Структура рудника» нажмите правой кнопкой мыши ненужный горизонт и выберите «Удалить». При нажатии «Да» удаляются горизонт и его дочерние элементы, включая участки, ветви и объекты. Последний горизонт удалить нельзя.",
                 "images": [
                   {
                     "src": "media/guide-20261216-level-delete.png",
@@ -5557,35 +5064,9 @@
               "video": null,
               "step": {
                 "id": "model-districts-s1",
-                "title": "Выберите горизонт",
-                "navigation_title": "Выбрать горизонт",
-                "text": "В панели «Структура рудника» выберите горизонт для нового участка.",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-districts-s2",
-                "title": "Создайте участок",
-                "navigation_title": "Создать участок",
-                "text": "В панели «Структура рудника» нажмите «Создать» и выберите «Участок». Выберите созданный участок. В блоке «Общие» панели «Свойства» заполните «Наименование» и нажмите Enter.",
+                "title": "Создайте участок на выбранном горизонте",
+                "navigation_title": "Создать участок на выбранном горизонте",
+                "text": "В панели «Структура рудника» выберите горизонт для нового участка. В панели «Структура рудника» нажмите «Создать» и выберите «Участок». Выберите созданный участок. В блоке «Общие» панели «Свойства» заполните «Наименование» и нажмите Enter.",
                 "images": [
                   {
                     "src": "media/model-20261209-district-video-basic-20261216.png",
@@ -5654,7 +5135,7 @@
                 "id": "model-districts-s5",
                 "title": "Удалите участок",
                 "navigation_title": "Удалить участок",
-                "text": "В панели «Структура рудника» нажмите правой кнопкой мыши ненужный участок и выберите «Удалить». Проверьте название и состав участка перед подтверждением. При нажатии «Да» участок удаляется вместе с дочерними элементами. Последний участок горизонта удалить нельзя.",
+                "text": "В панели «Структура рудника» нажмите правой кнопкой мыши ненужный участок и выберите «Удалить». При нажатии «Да» участок удаляется вместе с дочерними элементами. Последний участок горизонта удалить нельзя.",
                 "images": [
                   {
                     "src": "media/guide-20261216-district-delete.png",
@@ -5729,72 +5210,14 @@
               "video": null,
               "step": {
                 "id": "model-profile-s1",
-                "title": "Выберите ветвь",
-                "navigation_title": "Выбрать ветвь",
-                "text": "Выберите ветвь на схеме или в панели «Структура рудника».",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-profile-s2",
-                "title": "Откройте сечение",
-                "navigation_title": "Открыть сечение ветви",
-                "text": "В панели «Свойства» раскройте «Сечение и поверхность». У поля «Поперечное сечение» нажмите кнопку выбора из справочника.",
+                "title": "Выберите сечение ветви из справочника",
+                "navigation_title": "Выбрать сечение ветви из справочника",
+                "text": "Выберите ветвь на схеме или в панели «Структура рудника». В панели «Свойства» раскройте «Сечение и поверхность». У поля «Поперечное сечение» нажмите кнопку выбора из справочника. В открывшемся справочнике дважды нажмите строку сечения.",
                 "images": [
                   {
                     "src": "media/model-20261209-t19_section-basic-20261216.png",
                     "caption": "Выбор сечения в свойствах ветви",
                     "preview_src": "media/guide-20261216-detail-720d124880b3.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-profile-s3",
-                "title": "Выберите запись",
-                "navigation_title": "Выбрать запись сечения",
-                "text": "В открывшемся справочнике дважды нажмите строку сечения.",
-                "images": [
-                  {
-                    "src": "media/model-20261209-profile-picked-basic-20261216.png",
-                    "caption": "Сечение после выбора записи справочника",
-                    "preview_src": "media/guide-20261216-detail-5d56c8946cb0.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5873,9 +5296,9 @@
               "video": null,
               "step": {
                 "id": "model-branch-edit",
-                "title": "Включите редактирование",
-                "navigation_title": "Включить редактирование",
-                "text": "В окне проекта откройте вкладку «Модель». В строке состояния нажмите «Просмотр». На кнопке появится «Редактирование».",
+                "title": "Включите редактирование и выберите участок",
+                "navigation_title": "Включить редактирование и выбрать участок",
+                "text": "В окне проекта откройте вкладку «Модель». В строке состояния нажмите «Просмотр». В панели «Структура рудника» выберите участок нужного горизонта.",
                 "images": [
                   {
                     "src": "media/model-20261209-t01_empty-basic-20261216.png",
@@ -5883,32 +5306,6 @@
                     "preview_src": "media/guide-20261216-detail-c1f3d8111103.png"
                   }
                 ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-branch-1",
-                "title": "Выберите участок",
-                "navigation_title": "Выбрать участок",
-                "text": "В панели «Структура рудника» выберите участок нужного горизонта.",
-                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -6187,9 +5584,9 @@
               "video": null,
               "step": {
                 "id": "model-chain-s3",
-                "title": "Завершите режим",
-                "navigation_title": "Завершить режим построения",
-                "text": "В рабочей области нажмите Esc.",
+                "title": "Завершите режим клавишей Esc",
+                "navigation_title": "Завершить режим",
+                "text": "",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -6258,41 +5655,9 @@
               "video": null,
               "step": {
                 "id": "model-coordinates-s1",
-                "title": "Откройте окно координат",
-                "navigation_title": "Открыть окно координат",
-                "text": "На вкладке «Модель» нажмите стрелку у «Добавить ветвь» и выберите «Добавить по координатам».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-coords-empty-basic-20261216.png",
-                    "caption": "Окно создания ветви по координатам",
-                    "preview_src": "media/guide-20261216-detail-04b3e4585dfc.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-coordinates-s2",
-                "title": "Введите точки",
-                "navigation_title": "Ввести координаты узлов",
-                "text": "В окне «Создание ветви по координатам» заполните наименование ветви, координаты X и Y и отметку Z начального и следующего узлов в метрах.",
+                "title": "Откройте ввод ветви по координатам",
+                "navigation_title": "Открыть ввод ветви по координатам",
+                "text": "На вкладке «Модель» нажмите стрелку у «Добавить ветвь» и выберите «Добавить по координатам». В окне «Создание ветви по координатам» заполните наименование ветви, координаты X и Y и отметку Z начального и следующего узлов в метрах.",
                 "images": [
                   {
                     "src": "media/model-20261209-t04_coords-basic-20261216.png",
@@ -6348,16 +5713,10 @@
               "video": null,
               "step": {
                 "id": "model-coordinates-s4",
-                "title": "Создайте ветвь",
+                "title": "Нажмите «Сохранить», чтобы создать ветвь",
                 "navigation_title": "Создать ветвь",
-                "text": "В окне «Создание ветви по координатам» нажмите «Сохранить».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-t05_drift680-basic-20261216.png",
-                    "caption": "Ветвь, созданная по координатам",
-                    "preview_src": "media/guide-20261216-detail-52ddd8dc796e.png"
-                  }
-                ],
+                "text": "",
+                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -6442,35 +5801,9 @@
               "video": null,
               "step": {
                 "id": "model-shafts-s1",
-                "title": "Выберите исходный горизонт",
-                "navigation_title": "Выбрать исходный горизонт",
-                "text": "В панели «Структура рудника» выберите горизонт начала ствола.",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-shafts-s2",
-                "title": "Включите инструмент",
-                "navigation_title": "Включить инструмент ствола",
-                "text": "На вкладке «Модель» откройте «Другое» и выберите «Ствол».",
+                "title": "Выберите исходный горизонт и включите инструмент «Ствол»",
+                "navigation_title": "Выбрать горизонт и включить инструмент ствола",
+                "text": "В панели «Структура рудника» выберите горизонт начала ствола. На вкладке «Модель» откройте «Другое» и выберите «Ствол».",
                 "images": [
                   {
                     "src": "media/model-20261209-t10a_shaft_tool-basic-20261216.png",
@@ -6502,7 +5835,7 @@
                 "id": "model-shafts-s3",
                 "title": "Укажите положение ствола",
                 "navigation_title": "Указать положение ствола",
-                "text": "В рабочей области нажмите в точке ствола. В списке «Ствол на горизонт» выберите второй горизонт клавишами ↑ и ↓ или цифрой. Нажмите Enter для создания. Если доступен один горизонт, он уже выбран. Для отмены нажмите Esc.",
+                "text": "В рабочей области нажмите в точке ствола. В списке «Ствол на горизонт» выберите второй горизонт клавишами ↑ и ↓ или цифрой. Нажмите Enter для создания. Для отмены нажмите Esc.",
                 "images": [
                   {
                     "src": "media/guide-20261216-shaft-target.png",
@@ -6768,35 +6101,9 @@
               "video": null,
               "step": {
                 "id": "model-junction-s1",
-                "title": "Начните ветвь в точке примыкания",
-                "navigation_title": "Начать ветвь в точке примыкания",
-                "text": "На вкладке «Модель» нажмите «Добавить ветвь». В рабочей области нажмите на конец или середину существующей ветви.",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-junction-s2",
-                "title": "Завершите новую ветвь",
-                "navigation_title": "Завершить новую ветвь",
-                "text": "В рабочей области поставьте остальные точки и нажмите Enter. При примыкании к середине существующая ветвь разделится в общем узле.",
+                "title": "Постройте ветвь от точки примыкания",
+                "navigation_title": "Построить ветвь от точки примыкания",
+                "text": "На вкладке «Модель» нажмите «Добавить ветвь». В рабочей области нажмите на конец или середину существующей ветви. В рабочей области поставьте остальные точки и нажмите Enter. При примыкании к середине существующая ветвь разделится в общем узле.",
                 "images": [
                   {
                     "src": "media/model-20261209-junction-video-basic-20261216.png",
@@ -6905,46 +6212,14 @@
               "video": null,
               "step": {
                 "id": "model-move-s1",
-                "title": "Выберите элемент",
-                "navigation_title": "Выбрать элемент",
-                "text": "В рабочей области выберите ветвь или узел при включённом инструменте «Выделить» вкладки «Модель».",
+                "title": "Переместите ветвь или узел",
+                "navigation_title": "Переместить ветвь или узел",
+                "text": "В рабочей области выберите ветвь или узел при включённом инструменте «Выделить» вкладки «Модель». В рабочей области перетащите узел в новое положение. Для переноса ветви целиком включите «Переместить» на вкладке «Модель» и перетащите ветвь. При перемещении общего узла изменяются все ветви в узле. Для отмены нажмите Ctrl+Z.",
                 "images": [
                   {
                     "src": "media/model-20261209-geometry-points-basic-20261216.png",
                     "caption": "Узлы выбранной ветви",
                     "preview_src": "media/guide-20261216-detail-66c562a14049.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-move-s2",
-                "title": "Переместите элемент",
-                "navigation_title": "Переместить элемент",
-                "text": "В рабочей области перетащите узел в новое положение. Для переноса ветви целиком включите «Переместить» на вкладке «Модель» и перетащите ветвь. При перемещении общего узла изменяются все ветви в узле. Для отмены нажмите Ctrl+Z.",
-                "images": [
-                  {
-                    "src": "media/model-20261209-move-video-basic-20261216.png",
-                    "caption": "Ветвь после перемещения",
-                    "preview_src": "media/guide-20261216-detail-4e4bc527f571.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7014,9 +6289,9 @@
               "video": null,
               "step": {
                 "id": "model-nodes-s1",
-                "title": "Откройте геометрию",
-                "navigation_title": "Открыть геометрию ветви",
-                "text": "Выберите ветвь в рабочей области. В панели «Свойства» раскройте «Общие» и найдите таблицу точек.",
+                "title": "Измените координаты узлов",
+                "navigation_title": "Изменить координаты узлов",
+                "text": "Выберите ветвь в рабочей области. В панели «Свойства» раскройте «Общие» и найдите таблицу точек. В таблице точек блока «Общие» измените координаты узла и подтвердите ввод клавишей Enter. При прочерке в столбце Z высота внутреннего узла неизвестна. При изменении координат внешнего узла перемещаются все соединённые ветви.",
                 "images": [
                   {
                     "src": "media/model-20261209-geometry-points-basic-20261216.png",
@@ -7024,32 +6299,6 @@
                     "preview_src": "media/guide-20261216-detail-66c562a14049.png"
                   }
                 ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-nodes-s2",
-                "title": "Измените координаты",
-                "navigation_title": "Изменить координаты узла",
-                "text": "В таблице точек блока «Общие» измените координаты узла и подтвердите ввод клавишей Enter. При прочерке в столбце Z высота внутреннего узла неизвестна. При изменении координат внешнего узла перемещаются все соединённые ветви.",
-                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -7104,9 +6353,9 @@
               "video": null,
               "step": {
                 "id": "model-nodes-s4",
-                "title": "Удалите внутренний узел",
+                "title": "Удалите выбранный внутренний узел клавишей Delete",
                 "navigation_title": "Удалить внутренний узел",
-                "text": "В рабочей области выберите внутренний узел ветви и нажмите Delete.",
+                "text": "",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -7177,41 +6426,9 @@
               "video": null,
               "step": {
                 "id": "model-split-s1",
-                "title": "Включите деление",
-                "navigation_title": "Включить деление ветви",
-                "text": "На вкладке «Модель» нажмите «Разделить ветвь».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-split-tool-basic-20261216.png",
-                    "caption": "Кнопка деления ветви",
-                    "preview_src": "media/guide-20261216-detail-b8af87d417f6.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-split-s2",
-                "title": "Укажите точку деления",
-                "navigation_title": "Указать точку деления",
-                "text": "В рабочей области нажмите на ветвь в точке деления. На месте одной ветви появятся две ветви с общим внешним узлом. После деления во внутреннем узле проверьте координаты соседних узлов. Если они совпали и появился нулевой сегмент, отмените действие Ctrl+Z и разделите ветвь на отрезке между узлами.",
+                "title": "Разделите ветвь в нужной точке",
+                "navigation_title": "Разделить ветвь в нужной точке",
+                "text": "На вкладке «Модель» нажмите «Разделить ветвь». В рабочей области нажмите на ветвь в точке деления. После деления во внутреннем узле проверьте координаты соседних узлов. Если они совпали и появился нулевой сегмент, отмените действие Ctrl+Z и разделите ветвь на отрезке между узлами.",
                 "images": [
                   {
                     "src": "media/model-20261209-split-video-basic-20261216.png",
@@ -7347,16 +6564,10 @@
               "video": null,
               "step": {
                 "id": "model-merge-s2",
-                "title": "Объедините ветви",
+                "title": "На вкладке «Ветви» нажмите «Объединить ветви»",
                 "navigation_title": "Объединить ветви",
-                "text": "В окне проекта откройте вкладку «Ветви» и нажмите «Объединить ветви».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-merge-video-basic-20261216.png",
-                    "caption": "Ветвь после объединения",
-                    "preview_src": "media/guide-20261216-detail-dc6220ff858b.png"
-                  }
-                ],
+                "text": "",
+                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -7427,41 +6638,9 @@
               "video": null,
               "step": {
                 "id": "model-connect-s1",
-                "title": "Выделите ветви",
-                "navigation_title": "Выделить ветви для соединения",
-                "text": "В рабочей области выделите ветви с нажатой клавишей Ctrl. Концы соединяемых ветвей должны находиться в одной точке или в пределах допуска соединения.",
-                "images": [
-                  {
-                    "src": "media/model-20261209-branches-context-basic-20261216.png",
-                    "caption": "Выделение ветвей и команды соединения",
-                    "preview_src": "media/guide-20261216-detail-0c9d357c8b31.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-connect-s2",
-                "title": "Соедините ветви",
-                "navigation_title": "Соединить ветви",
-                "text": "В окне проекта откройте вкладку «Ветви» и нажмите «Соединить ветви».",
+                "title": "Соедините выбранные ветви",
+                "navigation_title": "Соединить выбранные ветви",
+                "text": "В рабочей области выделите ветви с нажатой клавишей Ctrl. Концы соединяемых ветвей должны находиться в одной точке или в пределах допуска соединения. В окне проекта откройте вкладку «Ветви» и нажмите «Соединить ветви».",
                 "images": [
                   {
                     "src": "media/model-20261209-connect-video-basic-20261216.png",
@@ -7570,33 +6749,7 @@
               "video": null,
               "step": {
                 "id": "model-reverse-s1",
-                "title": "Выберите ветвь",
-                "navigation_title": "Выбрать ветвь",
-                "text": "В рабочей области выберите ветвь.",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-reverse-s2",
-                "title": "Смените направление",
+                "title": "Смените направление выбранной ветви",
                 "navigation_title": "Сменить направление ветви",
                 "text": "В окне проекта откройте вкладку «Ветви» и нажмите «Сменить направление».",
                 "images": [
@@ -7656,7 +6809,7 @@
                 "id": "model-reverse-s4",
                 "title": "Разверните объект",
                 "navigation_title": "Развернуть объект на ветви",
-                "text": "Выберите объект на схеме или в панели «Структура рудника». На контекстной вкладке «Объекты» нажмите «Сменить направление». В блоке «Программа» панели «Свойства» проверьте изменение признака «Развёрнут по оси». Повторное нажатие возвращает прежнее направление.",
+                "text": "Выберите объект на схеме или в панели «Структура рудника». На контекстной вкладке «Объекты» нажмите «Сменить направление». В блоке «Программа» панели «Свойства» проверьте изменение признака «Развёрнут по оси».",
                 "images": [
                   {
                     "src": "media/guide-20261216-object-direction-command.png",
@@ -7731,35 +6884,9 @@
               "video": null,
               "step": {
                 "id": "model-clipboard-s1",
-                "title": "Выделите элементы",
-                "navigation_title": "Выделить элементы",
-                "text": "В рабочей области выберите ветви и объекты для копирования. Для добавления элементов к выделению удерживайте Ctrl.",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-clipboard-s2",
-                "title": "Скопируйте элементы",
-                "navigation_title": "Скопировать элементы",
-                "text": "На вкладке «Модель» нажмите «Копировать», затем «Вставить». В рабочей области укажите положение копии. Для отмены вставки нажмите Esc.",
+                "title": "Скопируйте выделенные элементы",
+                "navigation_title": "Скопировать выделенные элементы",
+                "text": "В рабочей области выберите ветви и объекты для копирования. Для добавления элементов к выделению удерживайте Ctrl. На вкладке «Модель» нажмите «Копировать», затем «Вставить». В рабочей области укажите положение копии. Для отмены вставки нажмите Esc.",
                 "images": [
                   {
                     "src": "media/model-20261209-clipboard-video-basic-20261216.png",
@@ -7791,7 +6918,7 @@
                 "id": "model-clipboard-s3",
                 "title": "Удалите элементы",
                 "navigation_title": "Удалить элементы",
-                "text": "В рабочей области выделите ненужные элементы и нажмите Delete. В окне «Подтверждение удаления» проверьте названия элементов и нажмите «Да». Ошибочное действие отмените клавишами Ctrl+Z.",
+                "text": "В рабочей области выделите ненужные элементы и нажмите Delete. В окне «Подтверждение удаления» нажмите «Да». Ошибочное действие отмените клавишами Ctrl+Z.",
                 "images": [
                   {
                     "src": "media/model-20261209-delete-confirm-basic-20261216.png",
@@ -7880,41 +7007,9 @@
               "video": null,
               "step": {
                 "id": "model-measure-s1",
-                "title": "Включите измерение",
-                "navigation_title": "Включить измерение расстояния",
-                "text": "На вкладке «Модель» откройте «Другое» и выберите «Измерить».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-measure-tool-basic-20261216.png",
-                    "caption": "Инструмент измерения расстояния",
-                    "preview_src": "media/guide-20261216-detail-083ad151c465.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-measure-s2",
-                "title": "Укажите точки",
-                "navigation_title": "Указать точки измерения",
-                "text": "В рабочей области нажмите в начальной и конечной точках. Расстояние появится у измерительной линии.",
+                "title": "Измерьте расстояние между точками",
+                "navigation_title": "Измерить расстояние между точками",
+                "text": "На вкладке «Модель» откройте «Другое» и выберите «Измерить». В рабочей области нажмите в начальной и конечной точках. Расстояние появится у измерительной линии.",
                 "images": [
                   {
                     "src": "media/model-20261209-measure-video-basic-20261216.png",
@@ -7944,9 +7039,9 @@
               "video": null,
               "step": {
                 "id": "model-measure-s3",
-                "title": "Завершите измерение",
+                "title": "Завершите измерение клавишей Esc",
                 "navigation_title": "Завершить измерение",
-                "text": "В рабочей области нажмите Esc.",
+                "text": "",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -8030,40 +7125,8 @@
               "video": null,
               "step": {
                 "id": "model-branch-4",
-                "title": "Выберите ветвь",
-                "navigation_title": "Выбрать ветвь",
-                "text": "Выберите ветвь на схеме или в панели «Структура рудника».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-branch-general-basic-20261216.png",
-                    "caption": "Общие свойства ветви",
-                    "preview_src": "media/guide-20261216-detail-7650c6dcc7f9.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-properties-s2",
-                "title": "Задайте сечение",
-                "navigation_title": "Задать сечение и крепь",
+                "title": "Задайте сечение и поверхность ветви",
+                "navigation_title": "Задать сечение и поверхность ветви",
                 "text": "В панели «Свойства» раскройте «Сечение и поверхность». Выберите поперечное сечение. В группе «Крепь» выберите поверхность и задайте коэффициент шероховатости.",
                 "images": [
                   {
@@ -8217,7 +7280,7 @@
                 "id": "model-ventilation-mode-s2",
                 "title": "Пересчитайте сеть",
                 "navigation_title": "Пересчитать сеть",
-                "text": "На вкладке «Расчёты» нажмите «Запустить расчёт» или нажмите F9 в окне проекта. Дождитесь сообщения о завершении расчёта. После смены режима прежние результаты требуют обновления.",
+                "text": "На вкладке «Расчёты» нажмите «Запустить расчёт» или нажмите F9 в окне проекта. После смены режима прежние результаты требуют обновления.",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -8453,7 +7516,7 @@
                 "id": "model-ventilation-scenarios-s4",
                 "title": "Примените сценарий",
                 "navigation_title": "Применить сценарий",
-                "text": "В окне «Сценарии проветривания» нажмите переключатель слева от нужного названия. Проверьте отметку «Текущий» и название на вкладке «Модель». Программа применит свойства объектов выбранного сценария. Для получения результатов выбранного сценария повторите расчёт на вкладке «Расчёты».",
+                "text": "В окне «Сценарии проветривания» нажмите переключатель слева от нужного названия. Проверьте отметку «Текущий» и название на вкладке «Модель». Для получения результатов выбранного сценария повторите расчёт на вкладке «Расчёты».",
                 "images": [
                   {
                     "src": "media/guide-20261216-media-scenarios-applied.png",
@@ -8483,9 +7546,9 @@
               "video": null,
               "step": {
                 "id": "model-ventilation-scenarios-s5",
-                "title": "Сохраните изменения",
-                "navigation_title": "Сохранить сценарии",
-                "text": "Закройте окно сценариев. Откройте меню «Проект» и нажмите «Сохранить» или используйте Ctrl+S.",
+                "title": "В меню «Проект» выберите «Сохранить» или нажмите Ctrl+S",
+                "navigation_title": "Сохранить изменения",
+                "text": "",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -8511,7 +7574,7 @@
                 "id": "model-ventilation-scenarios-s6",
                 "title": "Удалите ненужный сценарий",
                 "navigation_title": "Удалить сценарий",
-                "text": "В окне «Сценарии проветривания» нажмите «Удалить» в строке ненужного сценария. Проверьте название в подтверждении и нажмите «Да». При удалении текущего сценария программа применит оставшийся сценарий. Последний сценарий удалить нельзя.",
+                "text": "В окне «Сценарии проветривания» нажмите «Удалить» в строке ненужного сценария. В окне подтверждения нажмите «Да». При удалении текущего сценария программа применит оставшийся сценарий. Последний сценарий удалить нельзя.",
                 "images": [
                   {
                     "src": "media/guide-20261216-media-scenarios-delete-confirm.png",
@@ -8593,41 +7656,9 @@
               "video": null,
               "step": {
                 "id": "model-scenario-properties-s1",
-                "title": "Выберите объект",
-                "navigation_title": "Выбрать объект",
-                "text": "Включите «Редактирование» и выберите объект на схеме или в панели «Структура рудника». В панели «Свойства» раскройте блок «Вентиляция».",
-                "images": [
-                  {
-                    "src": "media/guide-20261216-media-scenario-pressure-working.png",
-                    "caption": "Напор вентилятора в рабочем режиме",
-                    "preview_src": "media/guide-20261216-media-scenario-pressure-working-detail.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-scenario-properties-s2",
-                "title": "Выберите сценарий свойств",
-                "navigation_title": "Выбрать сценарий свойств",
-                "text": "В поле «Сценарий проветривания» выберите сценарий, свойства которого нужно изменить. Этот выбор относится к карточке объекта. Текущий сценарий всей сети меняется в окне «Сценарии проветривания» на вкладке «Модель».",
+                "title": "Выберите объект и сценарий его свойств",
+                "navigation_title": "Выбрать объект и сценарий его свойств",
+                "text": "Включите «Редактирование» и выберите объект на схеме или в панели «Структура рудника». В панели «Свойства» раскройте блок «Вентиляция». В поле «Сценарий проветривания» выберите сценарий, свойства которого нужно изменить. Этот выбор относится к карточке объекта. Текущий сценарий всей сети меняется в окне «Сценарии проветривания» на вкладке «Модель».",
                 "images": [
                   {
                     "src": "media/guide-20261216-scenario-property-select.png",
@@ -8776,35 +7807,9 @@
               "video": null,
               "step": {
                 "id": "model-ventilation-s1",
-                "title": "Откройте параметры",
-                "navigation_title": "Открыть вентиляционные параметры",
-                "text": "Выберите ветвь на схеме. В панели «Свойства» раскройте «Вентиляция».",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-ventilation-s2",
-                "title": "Задайте состояние и ограничения",
-                "navigation_title": "Задать состояние и ограничения",
-                "text": "В блоке «Общие» панели «Свойства» задайте состояние ветви. В блоке «Вентиляция» задайте допустимую скорость. Связь с атмосферой задаётся в свойствах внешнего узла.",
+                "title": "Задайте вентиляционные параметры ветви",
+                "navigation_title": "Задать вентиляционные параметры ветви",
+                "text": "Выберите ветвь на схеме. В панели «Свойства» раскройте «Вентиляция». В блоке «Общие» панели «Свойства» задайте состояние ветви. В блоке «Вентиляция» задайте допустимую скорость. Связь с атмосферой задаётся в свойствах внешнего узла.",
                 "images": [
                   {
                     "src": "media/guide-20261216-media-branch-state-filled.png",
@@ -9302,9 +8307,9 @@
               "video": null,
               "step": {
                 "id": "model-obstruction-s3",
-                "title": "Переместите сооружение",
+                "title": "Перетащите сооружение инструментом «Переместить»",
                 "navigation_title": "Переместить сооружение",
-                "text": "Для перемещения вдоль ветви включите «Переместить» на вкладке «Модель» и перетащите значок.",
+                "text": "",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -9380,41 +8385,9 @@
               "video": null,
               "step": {
                 "id": "model-sensor-s1",
-                "title": "Включите добавление станции",
-                "navigation_title": "Включить добавление станции",
-                "text": "На вкладке «Модель» откройте «Другое» и выберите «Датчик».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-sensor-tool-basic-20261216.png",
-                    "caption": "Команда добавления датчика",
-                    "preview_src": "media/guide-20261216-detail-f5e0c15a447e.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-sensor-s2",
-                "title": "Разместите станцию",
-                "navigation_title": "Разместить станцию",
-                "text": "В рабочей области нажмите на ветвь в месте установки станции. Нажмите Esc для завершения добавления.",
+                "title": "Разместите замерную станцию",
+                "navigation_title": "Разместить замерную станцию",
+                "text": "На вкладке «Модель» откройте «Другое» и выберите «Датчик». В рабочей области нажмите на ветвь в месте установки станции. Нажмите Esc для завершения добавления.",
                 "images": [
                   {
                     "src": "media/model-20261209-sensor-video-basic-20261216.png",
@@ -9523,40 +8496,8 @@
               "video": null,
               "step": {
                 "id": "model-equipment-edit-s1",
-                "title": "Выберите оборудование",
-                "navigation_title": "Выбрать оборудование",
-                "text": "В рабочей области нажмите значок вентилятора, сооружения или станции.",
-                "images": [
-                  {
-                    "src": "media/model-20261209-equipment-selected-basic-20261216.png",
-                    "caption": "Свойства выбранного оборудования",
-                    "preview_src": "media/guide-20261216-detail-a118f73aa67f.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-equipment-edit-s2",
-                "title": "Переместите оборудование",
-                "navigation_title": "Переместить оборудование",
+                "title": "Переместите оборудование вдоль ветви",
+                "navigation_title": "Переместить оборудование вдоль ветви",
                 "text": "В панели «Свойства» выбранного объекта раскройте «Программа» и измените «Положение вдоль ветви». Если в карточке оборудования есть блок «Положение», используйте ползунок этого блока.",
                 "images": [
                   {
@@ -9587,16 +8528,10 @@
               "video": null,
               "step": {
                 "id": "model-equipment-edit-s3",
-                "title": "Удалите оборудование",
+                "title": "Удалите оборудование кнопкой в блоке «Общие»",
                 "navigation_title": "Удалить оборудование",
-                "text": "Для удаления выбранного оборудования нажмите кнопку удаления в блоке «Общие» панели «Свойства».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-equipment-delete-basic-20261216.png",
-                    "caption": "Кнопка удаления оборудования в свойствах",
-                    "preview_src": "media/guide-20261216-detail-797230d3f857.png"
-                  }
-                ],
+                "text": "",
+                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -9674,9 +8609,9 @@
               "video": null,
               "step": {
                 "id": "model-symbols-s1",
-                "title": "Откройте список объектов",
-                "navigation_title": "Открыть список объектов",
-                "text": "На вкладке «Модель» в группе «Оформление и объекты» нажмите «Все объекты».",
+                "title": "Найдите обозначение в списке объектов",
+                "navigation_title": "Найти обозначение в списке объектов",
+                "text": "На вкладке «Модель» в группе «Оформление и объекты» нажмите «Все объекты». В списке объектов заполните «Поиск объекта» или выберите группу.",
                 "images": [
                   {
                     "src": "media/model-20261209-objects-basic-20261216.png",
@@ -9684,32 +8619,6 @@
                     "preview_src": "media/guide-20261216-detail-546259b9165d.png"
                   }
                 ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-symbols-s2",
-                "title": "Найдите обозначение",
-                "navigation_title": "Найти обозначение",
-                "text": "В списке объектов заполните «Поиск объекта» или выберите группу.",
-                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -9798,7 +8707,7 @@
                 "id": "model-symbols-s5",
                 "title": "Проверьте участие в расчёте",
                 "navigation_title": "Проверить участие объекта в расчёте",
-                "text": "Выберите объект в панели «Структура рудника». Если в его свойствах есть блок «Не участвует в расчёте», раскройте его. У такого объекта отсутствует расчётная часть. Для её создания включите «Редактирование», проверьте сценарий проветривания в карточке и нажмите «Включить в расчёт».",
+                "text": "Выберите объект в панели «Структура рудника». Если в его свойствах есть блок «Не участвует в расчёте», раскройте его. Для создания расчётной части включите «Редактирование», проверьте сценарий проветривания в карточке и нажмите «Включить в расчёт».",
                 "images": [
                   {
                     "src": "media/guide-20261216-object-no-calculation.png",
@@ -9905,67 +8814,9 @@
               "video": null,
               "step": {
                 "id": "model-annotation-s1",
-                "title": "Включите добавление надписи",
-                "navigation_title": "Включить добавление надписи",
-                "text": "На вкладке «Модель» в группе «Оформление и объекты» нажмите значок T с подсказкой «Аннотация».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-annotation-tool-basic-20261216.png",
-                    "caption": "Инструмент добавления надписи",
-                    "preview_src": "media/guide-20261216-detail-5771fc6c454f.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-annotation-s2",
-                "title": "Разместите надпись",
-                "navigation_title": "Разместить надпись",
-                "text": "В рабочей области нажмите в месте размещения надписи.",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-annotation-s3",
-                "title": "Введите текст",
-                "navigation_title": "Ввести текст надписи",
-                "text": "В поле «Текст» панели «Свойства» введите надпись. Для новой строки нажмите Enter.",
+                "title": "Добавьте надпись на схему",
+                "navigation_title": "Добавить надпись на схему",
+                "text": "На вкладке «Модель» в группе «Оформление и объекты» нажмите значок T с подсказкой «Аннотация». В рабочей области нажмите в месте размещения надписи. В поле «Текст» панели «Свойства» введите надпись. Для новой строки нажмите Enter.",
                 "images": [
                   {
                     "src": "media/model-20261209-annotation-video-basic-20261216.png",
@@ -10180,41 +9031,9 @@
               "video": null,
               "step": {
                 "id": "model-check-s1",
-                "title": "Откройте диагностику",
-                "navigation_title": "Открыть диагностику",
-                "text": "В строке состояния окна проекта нажмите «Диагностика».",
-                "images": [
-                  {
-                    "src": "media/model-20261209-diagnostics-open-basic-20261216.png",
-                    "caption": "Окно диагностики схемы",
-                    "preview_src": "media/guide-20261216-detail-4e9e6ffa3fdf.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-check-s2",
-                "title": "Просмотрите замечания",
-                "navigation_title": "Просмотреть замечания диагностики",
-                "text": "В окне «Диагностика» раскройте «Висячие внешние узлы» и «Наложения». Нажмите запись висячего узла или наложения, чтобы найти ветвь или объект в рабочей области.",
+                "title": "Откройте диагностику и найдите проблемный объект",
+                "navigation_title": "Открыть диагностику и найти проблемный объект",
+                "text": "В строке состояния окна проекта нажмите «Диагностика». В окне «Диагностика» раскройте «Висячие внешние узлы» и «Наложения». Нажмите запись висячего узла или наложения, чтобы найти ветвь или объект в рабочей области.",
                 "images": [
                   {
                     "src": "media/model-20261209-diagnostics-details-basic-20261216.png",
@@ -10270,9 +9089,9 @@
               "video": null,
               "step": {
                 "id": "model-check-s4",
-                "title": "Повторите проверку",
+                "title": "Повторно откройте «Диагностику»",
                 "navigation_title": "Повторить проверку",
-                "text": "Откройте «Диагностика» в строке состояния окна проекта повторно. Проверьте, что исправленные замечания исчезли.",
+                "text": "",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -10451,35 +9270,9 @@
               "video": null,
               "step": {
                 "id": "model-air-density-s1",
-                "title": "Выберите ветвь",
-                "navigation_title": "Выбрать ветвь",
-                "text": "На вкладке «Модель» выберите ветвь в панели «Структура рудника». Для изменения значений включите «Редактирование» в строке состояния.",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-air-density-s2",
-                "title": "Задайте плотности",
-                "navigation_title": "Задать плотности",
-                "text": "В панели «Свойства» раскройте «Вентиляция». Заполните «Плотность холодного воздуха, кг/м³» и «Плотность горячего воздуха, кг/м³». Подтвердите каждое значение клавишей Enter.",
+                "title": "Задайте плотности воздуха в свойствах ветви",
+                "navigation_title": "Задать плотности воздуха в свойствах ветви",
+                "text": "На вкладке «Модель» выберите ветвь в панели «Структура рудника». Для изменения значений включите «Редактирование» в строке состояния. В панели «Свойства» раскройте «Вентиляция». Заполните «Плотность холодного воздуха, кг/м³» и «Плотность горячего воздуха, кг/м³». Подтвердите каждое значение клавишей Enter.",
                 "images": [
                   {
                     "src": "media/guide-20261216-media-air-density-filled.png",
@@ -10588,34 +9381,8 @@
               "video": null,
               "step": {
                 "id": "model-air-impurities-s1",
-                "title": "Выберите ветвь",
-                "navigation_title": "Выбрать ветвь",
-                "text": "На вкладке «Модель» выберите ветвь на схеме или в панели «Структура рудника».",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-air-impurities-s2",
-                "title": "Откройте концентрации",
-                "navigation_title": "Открыть концентрации",
+                "title": "Откройте концентрации газов в свойствах ветви",
+                "navigation_title": "Открыть концентрации газов в свойствах ветви",
                 "text": "В панели «Свойства» раскройте блок «Аварии». В группе «Концентрация газов» показаны расчётные концентрации CH₄, CO, H₂ и NOₓ в процентах. Поля доступны только для просмотра.",
                 "images": [
                   {
@@ -10739,35 +9506,9 @@
               "video": null,
               "step": {
                 "id": "model-locks-s1",
-                "title": "Включите редактирование",
-                "navigation_title": "Включить редактирование",
-                "text": "В строке состояния окна проекта включите «Редактирование».",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "model-locks-s2",
-                "title": "Установите запреты",
-                "navigation_title": "Установить запреты",
-                "text": "В панели «Структура рудника» нажмите «Запретить редактирование всех элементов» или «Запретить перемещение всех элементов». Запрет редактирования также запрещает перемещение.",
+                "title": "Установите запреты редактирования или перемещения",
+                "navigation_title": "Установить запреты редактирования или перемещения",
+                "text": "В строке состояния окна проекта включите «Редактирование». В панели «Структура рудника» нажмите «Запретить редактирование всех элементов» или «Запретить перемещение всех элементов». Запрет редактирования также запрещает перемещение.",
                 "images": [
                   {
                     "src": "media/basic-20261216-locks.jpg",
@@ -10948,16 +9689,6 @@
           "ordered": false,
           "blocks": [
             {
-              "type": "paragraph",
-              "text": "Расчёт выполняется по построенной схеме. После изменения исходных данных расчёт нужно повторить.",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": null
-            },
-            {
               "type": "video",
               "text": "",
               "items": [],
@@ -11014,9 +9745,9 @@
               "video": null,
               "step": {
                 "id": "results-solve-2",
-                "title": "Запустите расчёт",
+                "title": "Запустите расчёт или нажмите F9",
                 "navigation_title": "Запустить расчёт",
-                "text": "В окне проекта откройте вкладку «Расчёты». Нажмите «Запустить расчёт» или F9. Дождитесь сообщения о завершении расчёта.",
+                "text": "",
                 "images": [
                   {
                     "src": "media/results-20261209-solve-before-basic-20261216.png",
@@ -11070,7 +9801,7 @@
             },
             {
               "type": "note",
-              "text": "Цвет ветви показывает результат проверок скорости и достаточности расхода.\nЦвет не заменяет проверку сходимости и исходных данных.",
+              "text": "Цвет ветви показывает результат проверок скорости и достаточности расхода.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -11126,16 +9857,6 @@
           "ordered": false,
           "blocks": [
             {
-              "type": "paragraph",
-              "text": "Перед просмотром результатов выполните расчёт воздухораспределения.",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": null
-            },
-            {
               "type": "video",
               "text": "",
               "items": [],
@@ -11160,35 +9881,9 @@
               "video": null,
               "step": {
                 "id": "results-branch-1",
-                "title": "Выберите ветвь",
-                "navigation_title": "Выбрать ветвь",
-                "text": "В структуре рудника выберите выработку или нажмите на ветвь на схеме. В панели «Свойства» откройте блок «Вентиляция».",
-                "images": [],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "results-branch-2",
-                "title": "Проверьте показатели",
-                "navigation_title": "Проверить показатели",
-                "text": "В группе «Результаты» проверьте «Воздухораспределение, Q», «Давление, ΔP» и «Скорость воздуха, V, м/с». Единицы указаны у значений. Статус ветви и пояснения к проверкам просмотрите в окне «Результаты воздухораспределения».",
+                "title": "Проверьте результаты выбранной ветви",
+                "navigation_title": "Проверить результаты выбранной ветви",
+                "text": "В структуре рудника выберите выработку или нажмите на ветвь на схеме. В панели «Свойства» откройте блок «Вентиляция». В группе «Результаты» проверьте «Воздухораспределение, Q», «Давление, ΔP» и «Скорость воздуха, V, м/с». Статус ветви и пояснения к проверкам просмотрите в окне «Результаты воздухораспределения».",
                 "images": [
                   {
                     "src": "media/guide-20261216-media-branch-result-manual.png",
@@ -11246,16 +9941,6 @@
           "items": [],
           "ordered": false,
           "blocks": [
-            {
-              "type": "paragraph",
-              "text": "Окно «Результаты воздухораспределения» содержит результаты по ветвям рассчитанной сети.",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": null
-            },
             {
               "type": "video",
               "text": "",
@@ -11345,16 +10030,10 @@
               "video": null,
               "step": {
                 "id": "results-table-3",
-                "title": "Выгрузите таблицу",
+                "title": "Выгрузите таблицу через «Экспорт CSV»",
                 "navigation_title": "Выгрузить таблицу",
-                "text": "В окне «Результаты воздухораспределения» нажмите «Экспорт CSV». Браузер скачает файл с названием проекта. Подписи столбцов CSV содержат выбранные единицы расхода и депрессии.",
-                "images": [
-                  {
-                    "src": "media/results-20261209-table-basic-20261216.png",
-                    "caption": "Таблица результатов воздухораспределения",
-                    "preview_src": "media/results-20261209-table-detail.png"
-                  }
-                ],
+                "text": "Файл получает название проекта. Подписи столбцов CSV содержат выбранные единицы расхода и депрессии.",
+                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -11389,7 +10068,7 @@
                 "id": "results-table-s4",
                 "title": "Обновите устаревший результат",
                 "navigation_title": "Обновить устаревший результат",
-                "text": "Если над таблицей показано «Сохранённый результат устарел», свойства сценария менялись после расчёта. Нажмите «Запустить расчёт» на вкладке «Расчёты» или F9. После завершения проверьте сходимость и обновлённые значения. Отметка устаревшего результата должна исчезнуть.",
+                "text": "Если над таблицей показано «Сохранённый результат устарел», свойства сценария менялись после расчёта. Нажмите «Запустить расчёт» на вкладке «Расчёты» или F9. После завершения проверьте сходимость и обновлённые значения.",
                 "images": [
                   {
                     "src": "media/guide-20261216-scenario-stale.png",
@@ -11447,16 +10126,6 @@
           "ordered": false,
           "blocks": [
             {
-              "type": "paragraph",
-              "text": "Параметры отображения находятся на вкладке «Расчёты» в меню «Другое».",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": null
-            },
-            {
               "type": "video",
               "text": "",
               "items": [],
@@ -11481,41 +10150,9 @@
               "video": null,
               "step": {
                 "id": "results-parameters-1",
-                "title": "Откройте параметры",
-                "navigation_title": "Открыть параметры",
+                "title": "Настройте потоки, струи и подписи",
+                "navigation_title": "Настроить потоки, струи и подписи",
                 "text": "На вкладке «Расчёты» откройте «Другое». Наведите курсор на «Параметры».",
-                "images": [
-                  {
-                    "src": "media/results-20261209-parameters-basic-20261216.png",
-                    "caption": "Слои и автоматический расчёт в параметрах",
-                    "preview_src": "media/results-20261209-parameters-detail.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "results-parameters-2",
-                "title": "Выберите слои",
-                "navigation_title": "Выбрать слои",
-                "text": "В подменю «Параметры» включите или отключите «Потоки», «Струи» и «Подписи». Проверьте изменение обозначений на схеме.",
                 "images": [
                   {
                     "src": "media/results-20261209-parameters-basic-20261216.png",
@@ -11548,13 +10185,7 @@
                 "title": "Проверьте автоматический расчёт",
                 "navigation_title": "Проверить автоматический расчёт",
                 "text": "В подменю «Параметры» проверьте пункт «Авторасчёт». После включения программа повторяет расчёт при изменении схемы. При отключённом авторасчёте запускайте расчёт кнопкой «Запустить расчёт» или F9.",
-                "images": [
-                  {
-                    "src": "media/results-20261209-parameters-basic-20261216.png",
-                    "caption": "Слои и автоматический расчёт в параметрах",
-                    "preview_src": "media/results-20261209-parameters-detail.png"
-                  }
-                ],
+                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -11919,16 +10550,6 @@
           "ordered": false,
           "blocks": [
             {
-              "type": "paragraph",
-              "text": "Перед просмотром показаний добавьте замерные станции на ветви и рассчитайте схему.",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": null
-            },
-            {
               "type": "video",
               "text": "",
               "items": [],
@@ -11955,7 +10576,7 @@
                 "id": "results-sensors-1",
                 "title": "Откройте таблицу датчиков",
                 "navigation_title": "Открыть таблицу датчиков",
-                "text": "На вкладке «Расчёты» откройте «Другое» и выберите «Датчики». В окне «Датчики» проверьте станцию, ветвь и позицию станции на ветви.",
+                "text": "На вкладке «Расчёты» откройте «Другое» и выберите «Датчики».",
                 "images": [
                   {
                     "src": "media/results-20261209-sensors-basic-20261216.png",
@@ -12017,16 +10638,10 @@
               "video": null,
               "step": {
                 "id": "results-sensors-3",
-                "title": "Выгрузите показания",
+                "title": "Выгрузите показания через «Экспорт CSV»",
                 "navigation_title": "Выгрузить показания",
-                "text": "В окне «Датчики» нажмите «Экспорт CSV». Браузер скачает таблицу показаний станций.",
-                "images": [
-                  {
-                    "src": "media/results-20261209-sensors-basic-20261216.png",
-                    "caption": "Таблица показаний замерных станций",
-                    "preview_src": "media/results-20261209-sensors-detail.png"
-                  }
-                ],
+                "text": "",
+                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -12230,7 +10845,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Окно «Диагностика» содержит сообщения о соединениях, наложениях и импорте. Сходимость расчёта проверяется отдельно в окне результатов.",
+              "text": "Сходимость расчёта проверяется отдельно в окне результатов.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -12263,41 +10878,9 @@
               "video": null,
               "step": {
                 "id": "results-diagnostics-1",
-                "title": "Откройте диагностику",
-                "navigation_title": "Открыть диагностику",
-                "text": "В строке состояния окна проекта нажмите «Диагностика». Раскройте нужный раздел окна «Диагностика».",
-                "images": [
-                  {
-                    "src": "media/results-20261209-diagnostics-basic-20261216.png",
-                    "caption": "Разделы диагностики модели",
-                    "preview_src": "media/results-20261209-diagnostics-detail.png"
-                  }
-                ],
-                "images_export_only": false,
-                "videos": [],
-                "items": [],
-                "ordered": true,
-                "warnings": [],
-                "note": null,
-                "table": null,
-                "steps": [],
-                "blocks": [],
-                "reference_ids": []
-              }
-            },
-            {
-              "type": "step",
-              "text": "",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": {
-                "id": "results-diagnostics-2",
-                "title": "Проверьте сообщения",
-                "navigation_title": "Проверить сообщения",
-                "text": "В окне «Диагностика» проверьте разделы «Висячие внешние узлы», «Наложения» и «Ошибки при импорте». Для перехода к объекту нажмите сообщение со ссылкой на ветвь или пару объектов.",
+                "title": "Откройте диагностику и перейдите к объекту",
+                "navigation_title": "Открыть диагностику и перейти к объекту",
+                "text": "В строке состояния окна проекта нажмите «Диагностика». Для перехода к объекту нажмите сообщение со ссылкой на ветвь или пару объектов.",
                 "images": [
                   {
                     "src": "media/results-20261209-diagnostics-expanded-basic-20261216.png",
@@ -12330,13 +10913,7 @@
                 "title": "Исправьте исходные данные",
                 "navigation_title": "Исправить исходные данные",
                 "text": "На вкладке «Модель» включите «Редактирование». Исправьте соединение или параметры указанного объекта на схеме и в панели «Свойства». Повторно проверьте диагностику и запустите расчёт.",
-                "images": [
-                  {
-                    "src": "media/results-20261209-diagnostics-expanded-basic-20261216.png",
-                    "caption": "Сообщения о соединениях, наложениях и импорте",
-                    "preview_src": "media/results-20261209-diagnostics-expanded-detail.png"
-                  }
-                ],
+                "images": [],
                 "images_export_only": false,
                 "videos": [],
                 "items": [],
@@ -12351,7 +10928,7 @@
             },
             {
               "type": "note",
-              "text": "Отметка сообщения прочитанным не исправляет модель.\nОтчёт импорта описывает результат загрузки файла и сохраняет сообщения после дальнейшей правки схемы.",
+              "text": "Сообщения отчёта импорта сохраняются после правки схемы.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -12783,16 +11360,6 @@
           "ordered": false,
           "blocks": [
             {
-              "type": "paragraph",
-              "text": "Депрессиограмма показывает изменение депрессии вдоль выбранного маршрута движения воздуха.",
-              "items": [],
-              "ordered": false,
-              "table": null,
-              "image": null,
-              "video": null,
-              "step": null
-            },
-            {
               "type": "video",
               "text": "",
               "items": [],
@@ -12843,9 +11410,9 @@
               "video": null,
               "step": {
                 "id": "results-route-2",
-                "title": "Постройте график",
+                "title": "Нажмите Enter, чтобы построить график",
                 "navigation_title": "Построить график",
-                "text": "После выбора ветвей нажмите Enter. Откроется окно «Депрессиограмма». Для выхода из выбора без построения нажмите Esc.",
+                "text": "Для выхода из выбора без построения нажмите Esc.",
                 "images": [
                   {
                     "src": "media/guide-20261216-media-route-graph.png",
@@ -12875,9 +11442,9 @@
               "video": null,
               "step": {
                 "id": "results-route-3",
-                "title": "Проверьте график",
-                "navigation_title": "Проверить график",
-                "text": "В окне «Депрессиограмма» сопоставьте график напора с выбранными ветвями и проверьте таблицу с наименованием, длиной и напором. Команда «Скачать» сохраняет график. После изменения схемы выполните расчёт повторно перед построением нового графика.",
+                "title": "Обновите график после изменения схемы",
+                "navigation_title": "Обновить график после изменения схемы",
+                "text": "После изменения схемы выполните расчёт повторно перед построением нового графика.",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -14999,7 +13566,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Для сравнения нужен проект, импортированный из ERP с сохранённым решением. Сравнение с решением ERP и сверка с натурными замерами выполняют разные задачи.",
+              "text": "Для сравнения нужен проект, импортированный из ERP с сохранённым решением.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -15123,7 +13690,7 @@
                 "id": "results-erp-comparison-s4",
                 "title": "Проверьте направления и отклонения",
                 "navigation_title": "Проверить направления и отклонения",
-                "text": "Во вкладке «Дельта» наведите указатель на выделенную строку. Сообщение «Встречно» означает противоположное направление потока в сравниваемых решениях. Для проверки требования 5 % сравнивайте числовое значение «Δ, %» с 5. Цветовая подсветка превышения в текущем отчёте включается при превышении 10 %, поэтому отсутствие подсветки не подтверждает выполнение требования 5 %.",
+                "text": "Во вкладке «Дельта» наведите указатель на выделенную строку. Сообщение «Встречно» означает противоположное направление потока в сравниваемых решениях. Цветовая подсветка превышения в текущем отчёте включается при превышении 10 %.",
                 "images": [
                   {
                     "src": "media/guide-20261216-media-erp-delta-numbers.png",
@@ -15153,9 +13720,9 @@
               "video": null,
               "step": {
                 "id": "results-erp-comparison-s5",
-                "title": "Выгрузите сравнение",
-                "navigation_title": "Выгрузить сравнение",
-                "text": "На нужной вкладке отчёта нажмите «Экспорт CSV». Для вывода отчёта на печать нажмите «Печать».",
+                "title": "Нажмите «Экспорт CSV» или «Печать»",
+                "navigation_title": "Выгрузить или распечатать сравнение",
+                "text": "",
                 "images": [],
                 "images_export_only": false,
                 "videos": [],
@@ -15171,7 +13738,7 @@
             },
             {
               "type": "note",
-              "text": "Относительное отклонение мало показательно при малом эталонном расходе.\nПроверяйте также абсолютное ΔQ.\nРежим «из решения файла» использует сопротивления, восстановленные из сохранённого решения, и не заменяет независимую проверку геометрии.",
+              "text": "Относительное отклонение мало показательно при малом эталонном расходе.\nПроверяйте также абсолютное ΔQ.\nРежим «из решения файла» использует сопротивления, восстановленные из сохранённого решения.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -15181,7 +13748,7 @@
             },
             {
               "type": "note",
-              "text": "В отчёте ΔQ и Δ, % вычисляются по расходам, округлённым до 0,1 м³/с.\nУчитывайте эту точность при проверке малых расходов.",
+              "text": "В отчёте ΔQ и Δ, % вычисляются по расходам, округлённым до 0,1 м³/с.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -15191,7 +13758,7 @@
             },
             {
               "type": "note",
-              "text": "В показателе «Δ, %» знаменатель ограничен снизу значением 1 м³/с.\nПри эталонном расходе меньше 1 м³/с показатель отличается от обычной относительной ошибки.\nФормула приведена в справочнике.",
+              "text": "В показателе «Δ, %» знаменатель ограничен снизу значением 1 м³/с.\nПри эталонном расходе меньше 1 м³/с показатель отличается от обычной относительной ошибки.",
               "items": [],
               "ordered": false,
               "table": null,
@@ -17673,7 +16240,7 @@
       }
     },
     {
-      "hidden": false,
+      "hidden": true,
       "navigation_groups": [
         {
           "id": "faq-topic-network",

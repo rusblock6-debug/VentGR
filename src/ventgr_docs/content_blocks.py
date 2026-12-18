@@ -17,7 +17,10 @@ def blocks(article, prefix="", *, styled=False):
                 yield block.type, getattr(block, block.type)
 
     def step_blocks(step, number):
-        yield "step", number + " " + step.title
+        action_only = not any((step.text.strip(),step.note,step.table,step.items,step.warnings,step.steps)) and all(
+            block.type in {"image","video"} for block in step.blocks
+        )
+        yield "text" if styled and action_only else "step", number + " " + step.title
         if step.text:
             yield "text", step.text
         yield from blocks(step, number, styled=styled)

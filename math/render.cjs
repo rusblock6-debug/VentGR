@@ -9,7 +9,33 @@ const {MathJaxNewcmFont} = require('@mathjax/mathjax-newcm-font/js/svg.js');
 require('@mathjax/src/js/util/asyncLoad/node.js');
 const adaptor = liteAdaptor();
 RegisterHTMLHandler(adaptor);
-const document = mathjax.document('', {InputJax: new AsciiMath(), OutputJax: new SVG({fontCache: 'none', linebreaks: {inline:false}, font: new MathJaxNewcmFont()})});
+class ReferenceAsciiMath extends AsciiMath {
+  compile(math, document) {
+    const root = super.compile(math, document);
+    root.walkTree(node => {
+      const positions = {
+        msub: [1], msup: [1], msubsup: [1, 2],
+        munder: [1], mover: [1], munderover: [1, 2],
+      }[node.kind];
+      if (!positions) return;
+      for (const position of positions) {
+        let hasLabel = false;
+        node.childNodes[position].walkTree(index => {
+          if (index.kind === 'mtext' && /\p{L}/u.test(index.getText())) {
+            // Text labels use one size regardless of spelling, language or capitalization.
+            index.attributes.set('mathsize', '75%');
+            hasLabel = true;
+          }
+        });
+        if (hasLabel && position === 1 && (node.kind === 'msub' || node.kind === 'msubsup')) {
+          node.attributes.set('subscriptshift', '0.22em');
+        }
+      }
+    });
+    return root;
+  }
+}
+const document = mathjax.document('', {InputJax: new ReferenceAsciiMath(), OutputJax: new SVG({fontCache: 'none', linebreaks: {inline:false}, font: new MathJaxNewcmFont()})});
 const visitor = new SerializedMmlVisitor();
 const greek = {α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'epsilon',θ:'theta',λ:'lambda',μ:'mu',π:'pi',ρ:'rho',φ:'phi',Σ:'sum',Δ:'Delta',Ω:'Omega',η:'eta',τ:'tau',σ:'sigma',ω:'omega',ν:'nu',ζ:'zeta',κ:'kappa',ψ:'psi',χ:'chi'};
 const supers = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+','ᵀ':'T'};

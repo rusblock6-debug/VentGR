@@ -69,6 +69,37 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(sum(len(s.articles) for s in model.sections),14)
         self.assertEqual(sum(len(a.steps) for s in model.sections for a in s.articles),18)
         self.assertEqual(model.introduction,[])
+    def test_title_only_instruction_survives_reading_and_exports(self):
+        title='В меню учётной записи выберите «Выйти»'
+        article=self.data['sections'][0]['articles'][0]
+        article.update(paragraphs=[],blocks=[],steps=[{'id':'short-action','title':title}])
+        storage.validate(self.data)
+        self.publish(self.data)
+        visible=self.get('/data.json').json()
+        step=visible['sections'][0]['articles'][0]['steps'][0]
+        self.assertEqual(step['title'],title)
+        self.assertEqual(step['text'],'')
+        response=self.get('/api/export/html')
+        self.assertEqual(response.status_code,200)
+        self.assertIn(title,response.text)
+        response=self.get('/api/export/word')
+        self.assertEqual(response.status_code,200)
+        with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+            from xml.etree import ElementTree
+            xml=archive.read('word/document.xml')
+            ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+            paragraph=next(p for p in ElementTree.fromstring(xml).findall('.//w:p',ns)
+                           if ''.join(t.text or '' for t in p.findall('.//w:t',ns))=='1. '+title)
+            style=paragraph.find('w:pPr/w:pStyle',ns)
+            self.assertFalse(style is not None and style.get('{'+ns['w']+'}val','').startswith('Heading'))
+        response=self.get('/api/export/pdf')
+        self.assertEqual(response.status_code,200)
+        text=''.join(page.extract_text() or '' for page in PdfReader(io.BytesIO(response.content)).pages)
+        self.assertIn('В меню учётной записи',text)
+        article['steps'][0]['title']='   '
+        with self.assertRaises(storage.HTTPException) as error:
+            storage.validate(self.data)
+        self.assertEqual(error.exception.status_code,422)
     def test_hidden_articles_keep_source_and_filter_every_reader_surface(self):
         article=self.data['sections'][0]['articles'][0]
         article.update(hidden=True, title='HIDDEN_DRAFT_ARTICLE', paragraphs=['HIDDEN_DRAFT_BODY'])

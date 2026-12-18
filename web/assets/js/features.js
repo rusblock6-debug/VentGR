@@ -128,9 +128,16 @@ function referenceTitle(heading, ids, title) {
 }
 function renderStep(s, number, level = 0) {
   const heading = 'h' + (level || 3);
-  const title = '<' + heading + '><span>' + number + '.</span> ' + escapeHtml(s.title) + '</' + heading + '>';
+  const actionOnly = !s.text?.trim() && !s.note?.trim() && !s.table &&
+    !array(s.items).length && !array(s.warnings).length && !array(s.steps).length &&
+    array(s.blocks).every((block) => ['image', 'video'].includes(block.type));
+  const title = actionOnly
+    ? '<p class="reader-action-line"><span class="reader-step-number">' + number +
+      '.</span><span class="reader-action-text">' + readerText(s.title, !!level) + '</span></p>'
+    : '<' + heading + '><span>' + number + '.</span> ' + escapeHtml(s.title) + '</' + heading + '>';
   return (
     '<section id="' + s.id + '" class="reader-step' +
+    (actionOnly ? ' reader-action' : '') +
     (s.reference_ids?.length ? ' has-reference' : '') + '">' +
     referenceTitle(title, s.reference_ids, s.title) +
     (s.text ? '<p class="reader-paragraph">' + readerText(s.text, !!level) + '</p>' : '') +
@@ -830,7 +837,7 @@ function referenceIndexHtml() {
   return (
     '<div id="dir-view">' +
     renderReadingReturnButton() +
-    '<div id="dir-index" class="reference-heading"><h1>Справочники параметров</h1><span class="text-xs text-pgr-muted">Справочников: ' +
+    '<div id="dir-index" class="reference-heading"><div class="doc-heading-with-icon">' + sectionIcon('book') + '<h1>Справочники параметров</h1></div><span class="text-xs text-pgr-muted">Справочников: ' +
     dirs.length +
     ' · параметров: ' +
     array(appData.references).length +
@@ -844,7 +851,7 @@ function referenceIndexHtml() {
 function referenceSummary(title, count, inPanel = false) {
   return (
     '<div class="reference-heading">' +
-    (inPanel ? '' : '<h1>' + escapeHtml(title) + '</h1>') +
+    (inPanel ? '' : '<div class="doc-heading-with-icon">' + sectionIcon('book') + '<h1>' + escapeHtml(title) + '</h1></div>') +
     '<p class="text-pgr-text leading-relaxed">Параметры справочника и их влияние на систему.</p><span class="text-xs text-pgr-muted">Всего параметров: ' +
     count +
     '</span></div>'
@@ -897,27 +904,22 @@ function referencesHtml(query = '', ids = null) {
       ? '<div class="dir-reference-links"><div>' + linksHtml(r.links) + '</div></div>'
       : '') +
     '</td></tr>';
-  const body = formula
-    ? referenceGroups(records)
-        .map(
-          (g) =>
-            '<tbody><tr class="dir-group-row"><th colspan="2" scope="rowgroup"><h2>' +
-            escapeHtml(g.title) +
-            '</h2></th></tr>' +
-            g.records.map(row).join('') +
-            '</tbody>',
-        )
-        .join('')
-    : '<tbody>' + records.map(row).join('') + '</tbody>';
-  return (
+  const table = (items, title = '') => (
     '<div class="glass-card rounded-xl overflow-hidden"><div class="dir-table-wrap"><table class="w-full border-collapse dir-table' +
     (formula ? ' dir-formula-table' : '') +
-    '"><thead><tr><th scope="col" class="text-left p-4 text-xs font-semibold text-pgr-muted uppercase tracking-wider">Параметр</th><th scope="col" class="text-left p-4 text-xs font-semibold text-pgr-muted uppercase tracking-wider">' +
+    '"' + (title ? ' aria-label="' + escapeHtml(title) + '"' : '') +
+    '><thead><tr><th scope="col" class="text-left p-4 text-xs font-semibold text-pgr-muted uppercase tracking-wider">Параметр</th><th scope="col" class="text-left p-4 text-xs font-semibold text-pgr-muted uppercase tracking-wider">' +
     (formula ? 'Обозначения' : 'Влияние на результаты') +
-    '</th></tr></thead>' +
-    body +
+    '</th></tr></thead><tbody>' +
+    items.map(row).join('') + '</tbody>' +
     '</table></div></div>'
   );
+  return formula
+    ? '<div class="dir-formula-groups">' + referenceGroups(records).map((g) =>
+        '<section class="dir-formula-group"><h2>' + escapeHtml(g.title) + '</h2>' +
+        table(g.records, g.title) + '</section>',
+      ).join('') + '</div>'
+    : table(records);
 }
 function referencePageHtml(directory) {
   const view = referenceViewState(directory),

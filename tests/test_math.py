@@ -85,6 +85,48 @@ class FormulaTests(unittest.TestCase):
         self.assertEqual([p.get('math') for p in inline_parts('R_i — сопротивление, даПа·с²/м⁶.') if 'math' in p], ['R_i', 'даПа·с²/м⁶'])
         self.assertEqual(inline_parts('OZDistortion/GeolocationScale'), [{'text':'OZDistortion/GeolocationScale'}])
 
+    def test_text_labels_use_one_size_regardless_of_case_or_spelling(self):
+        ns = {'m': 'http://www.w3.org/1998/Math/MathML'}
+        for inline in (False, True):
+            line = render_formulas(['α_кн = α_СИ/10'], inline=inline)['α_кн = α_СИ/10'][0]
+            root = etree.fromstring(line['mathml'].encode())
+            indices = root.findall('.//m:msub', ns)
+            self.assertEqual([''.join(index[0].itertext()) for index in indices], ['α', 'α'])
+            labels = root.findall('.//m:mtext', ns)
+            self.assertEqual([''.join(label.itertext()) for label in labels], ['кн', 'СИ'])
+            for label in labels:
+                self.assertEqual(label.get('mathsize'), '75%')
+            for index in indices:
+                self.assertGreater(float(index.get('subscriptshift').removesuffix('em')), 0.15)
+            self.assertIn('10', [number.text for number in root.findall('.//m:mn', ns)])
+            if not inline:
+                self.assertEqual(root.find('.//m:mfrac/m:mn', ns).text, '10')
+        for source in ('Q_i', 'R_1'):
+            root = etree.fromstring(render_formulas([source])[source][0]['mathml'].encode())
+            self.assertFalse(root.xpath('//*[@mathsize or @subscriptshift]'))
+
+        sources = ['R_даПа', 'h_Па', 'L_расч', 'L_заданная', 'Q_(i,нов)',
+                   'p_("otherLabel")', 'X^(режим)', 'max_вентиляторы(Q_в + 1)']
+        for inline in (False, True):
+            for source, lines in render_formulas(sources, inline=inline).items():
+                root = etree.fromstring(lines[0]['mathml'].encode())
+                labels = root.findall('.//m:mtext', ns)
+                self.assertTrue(labels, source)
+                for label in labels:
+                    self.assertEqual(label.get('mathsize'), '75%', source)
+
+    def test_every_text_index_in_real_content_uses_the_shared_rule(self):
+        for source, lines in self.formulas.items():
+            for line in lines:
+                root = etree.fromstring(line['mathml'].encode())
+                for label in root.xpath('//*[local-name()="mtext"]'):
+                    is_index = any(etree.QName(parent).localname in {
+                        'msub', 'msup', 'msubsup', 'munder', 'mover', 'munderover'
+                    } and parent.index(child) > 0
+                        for parent, child in zip(label.iterancestors(), [label, *label.iterancestors()]))
+                    if is_index and any(c.isalpha() for c in ''.join(label.itertext())):
+                        self.assertEqual(label.get('mathsize'), '75%', source)
+
     def test_inline_word_and_pdf_wrap_with_native_equations_and_vectors(self):
         from docx import Document
         from reportlab.platypus import SimpleDocTemplate

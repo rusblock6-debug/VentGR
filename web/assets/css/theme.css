@@ -70,7 +70,9 @@ body { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 1
   font-weight: 500;
 }
 .nav-active, .nav-active.sidebar-link-child { background: var(--color-orange-25) !important; color: var(--color-text-primary) !important; }
-.doc-section-icon { color: var(--color-base-orange); background: var(--color-orange-25); border-color: var(--color-orange-50); }
+.doc-section-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 40px; width: 40px; height: 40px; color: var(--color-base-orange); background: transparent; border: 0; }
+.doc-section-icon svg { width: 40px; height: 40px; }
+.doc-heading-with-icon { display: flex; align-items: center; gap: 16px; }
 .search-dropdown { border-radius: var(--radius-s); box-shadow: 0 4px 16px rgb(16 24 40 / 12%); }
 .doc-table th { background: var(--color-neutral-50); font-weight: 700; }
 .doc-table th, .doc-table td { border-color: var(--color-neutral-100); }
