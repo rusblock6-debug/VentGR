@@ -274,10 +274,17 @@ def export_docx(documentation):
         lvl = OxmlElement("w:lvl"); lvl.set(qn("w:ilvl"),"0")
         for tag, val in (("start","1"),("numFmt","decimal" if ordered else "bullet"),("lvlText","%1." if ordered else "•")):
             node=OxmlElement("w:"+tag); node.set(qn("w:val"),val); lvl.append(node)
+        if not ordered:
+            run_props=OxmlElement("w:rPr");color=OxmlElement("w:color");color.set(qn("w:val"),"FF6F31")
+            run_props.append(color);lvl.append(run_props)
         abstract.append(lvl); numbering.append(abstract)
         num=numbering.add_num(abstract_id)
         for text in items:
             p=doc.add_paragraph(style="List Number" if ordered else "List Bullet");rich(p,text)
+            if not ordered:
+                p.paragraph_format.left_indent=Pt(36)
+                p.paragraph_format.first_line_indent=Pt(-9)
+                p.paragraph_format.space_after=Pt(6)
             props=p._p.get_or_add_pPr().get_or_add_numPr()
             props.get_or_add_ilvl().val=0; props.get_or_add_numId().val=num.numId
     compact=sum(len(s.articles) for s in documentation.sections)==1
@@ -393,6 +400,7 @@ def export_pdf(documentation, *, count_pages=False):
         styles.add(ParagraphStyle("Metadata",parent=styles["Normal"],alignment=1))
         styles.add(ParagraphStyle("Cell", parent=styles["Normal"], fontSize=8, leading=11))
         styles.add(ParagraphStyle("Callout",parent=styles["Normal"],leftIndent=10,rightIndent=8))
+        styles.add(ParagraphStyle("ActionBullet",parent=styles["Normal"],leftIndent=36,firstLineIndent=-9))
         def title_rule(thickness):
             rule=HRFlowable(width="100%",thickness=thickness,color=colors.HexColor("#ff6f31"),spaceAfter=12)
             rule.keepWithNext=True
@@ -454,7 +462,8 @@ def export_pdf(documentation, *, count_pages=False):
                     elif kind=="list":
                         items,ordered=value
                         for i,text in enumerate(items):
-                            story += [Paragraph(escape((str(i+1)+". " if ordered else "• ")+text),styles["Normal"]),Spacer(1,2*mm)]
+                            marker=escape(str(i+1)+". ") if ordered else '<font color="#ff6f31">•</font> '
+                            story += [Paragraph(marker+escape(text),styles["Normal" if ordered else "ActionBullet"]),Spacer(1,2*mm if ordered else 6)]
                     elif kind=="table":
                         rows=[[Paragraph(escape(cell),styles["Cell"]) for cell in row] for row in [value.columns,*value.rows]]
                         table=Table(rows,colWidths=[doc.width/len(value.columns)]*len(value.columns),repeatRows=1,hAlign="LEFT",splitInRow=1)

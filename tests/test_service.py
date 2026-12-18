@@ -335,11 +335,16 @@ class DocumentationTests(unittest.TestCase):
         article['items']=['Первый пункт','Второй пункт'];article['ordered']=True
         article['warnings']=['Важное условие']
         article['steps'][0]['images']=[{'src':'media/projects.png','caption':'Иллюстрация действия'}]
+        article['steps'][0]['items']=['Включить «Редактирование».','Нажать кнопку сценариев.']
+        article['steps'][0]['ordered']=False
         model=storage.validate(data,files=True)
         word=exports.export_docx(model)
         document=Document(io.BytesIO(word))
         xml=document.element.xml
         self.assertIn('numPr',xml);self.assertEqual(len(document.inline_shapes),3)
+        numbering=document.part.numbering_part.element
+        bullets=numbering.xpath('./w:abstractNum/w:lvl[w:numFmt/@w:val="bullet"]')
+        self.assertTrue(any(lvl.xpath('./w:rPr/w:color[@w:val="FF6F31"]',namespaces={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}) for lvl in bullets))
         self.assertIn('Важное условие',xml)
         self.assertLess(xml.index('Иллюстрация действия'),xml.index('Важное условие'))
         path=storage.ROOT/'documents'/'preview.docx';path.write_bytes(word)

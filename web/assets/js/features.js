@@ -29,12 +29,12 @@ function mediaHref(src) {
 function array(value) {
   return Array.isArray(value) ? value : [];
 }
-function listHtml(items, ordered) {
+function listHtml(items, ordered, enhanced = false) {
   return items?.length
     ? '<' +
         (ordered ? 'ol' : 'ul') +
         ' class="reader-list">' +
-        items.map((t) => '<li>' + readerText(t) + '</li>').join('') +
+        items.map((t) => '<li>' + readerText(t, enhanced) + '</li>').join('') +
         '</' +
         (ordered ? 'ol' : 'ul') +
         '>'
@@ -172,7 +172,7 @@ function renderBody(body, prefix = '', level = 0) {
             readerText(b.text, !!level, !prefix && b.type === 'paragraph') +
             '</p>'
           );
-        if (b.type === 'list') return listHtml(b.items, b.ordered);
+        if (b.type === 'list') return listHtml(b.items, b.ordered, !!prefix);
         if (b.table) return tableHtml(b.table);
         if (b.image)
           return mediaHtml({ images: [b.image], images_export_only: body.images_export_only }, !!prefix);
@@ -191,7 +191,7 @@ function renderBody(body, prefix = '', level = 0) {
     array(body.paragraphs)
       .map((p) => !prefix ? noteHtml(p) : '<p class="reader-paragraph">' + readerText(p, !!level) + '</p>')
       .join('') +
-    listHtml(body.items, body.ordered) +
+    listHtml(body.items, body.ordered, !!prefix) +
     array(body.steps)
       .map((s, i) => renderStep(s, prefix + (i + 1), level))
       .join('') +

@@ -20,6 +20,10 @@
 .reader-article-page .reader-step>h2>span,.reader-article-page .reader-step>.reference-title-row>h2>span{color:var(--doc-accent);margin-right:6px}
 .reader-article-page .reader-step>.reader-paragraph{font-size:16px;line-height:1.625;text-indent:0;margin:0 0 20px;max-width:none}
 .reader-article-page .reader-paragraph strong{font-weight:600;color:var(--doc-heading)}
+.reader-article-page .reader-step>.reader-list{font-size:16px;line-height:1.625;margin:0 0 20px 24px;padding-left:24px}
+.reader-article-page .reader-step>.reader-list>li+li{margin-top:8px}
+.reader-article-page .reader-step>ul.reader-list>li::marker{color:var(--doc-accent);font-size:.8em}
+.reader-article-page .reader-list strong{font-weight:600;color:var(--doc-heading)}
 .reader-step.reader-action,.reader-article-page>.reader-step.reader-action{margin:24px 0 0}
 .reader-step .reader-action-line{display:flex;align-items:baseline;gap:8px;margin:0;font-size:16px;line-height:1.625;font-weight:600;color:var(--doc-heading)}
 .reader-step-number{flex-shrink:0;color:var(--doc-accent)}

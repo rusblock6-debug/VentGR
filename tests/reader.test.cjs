@@ -287,7 +287,8 @@ const {
         {id:'sign-in-action',title:'Введите данные и нажмите «Войти».',navigation_title:'Войти',text:'',
          images:[{src:'media/login-full.png',preview_src:'media/login-fields.png',caption:'Вход'}]},
         {id:'sign-out-action',title:'Выберите «Выйти».',navigation_title:'Выйти',text:''},
-        {id:'detailed-step',title:'Проверьте параметры',navigation_title:'Проверить параметры',text:'Сохранённые значения относятся к выбранному сценарию.'}
+        {id:'detailed-step',title:'Проверьте параметры',navigation_title:'Проверить параметры',text:'',
+         items:['Включить «Редактирование».','Нажать «Сценарии проветривания».'],ordered:false}
       ]
     });
     history.replaceState({},'','#article-one');renderRoute();
@@ -296,6 +297,8 @@ const {
   assert.equal(w.document.querySelectorAll('#sign-in-action :is(h2,h3),#sign-out-action :is(h2,h3)').length,0);
   assert.ok(w.document.querySelector('#sign-in-action').textContent.includes('Введите данные и нажмите «Войти».'));
   assert.ok(w.document.querySelector('#detailed-step :is(h2,h3)'));
+  assert.equal(w.document.querySelectorAll('#detailed-step ul.reader-list > li').length,2);
+  assert.equal(w.document.querySelector('#detailed-step li strong').textContent,'«Редактирование»');
   assert.equal(w.document.querySelector('#sign-in-action img').getAttribute('src'),'media/login-fields.png');
   click('#sign-in-action [data-image]');
   assert.equal(w.document.getElementById('img-modal-src').getAttribute('src'),'media/login-full.png');

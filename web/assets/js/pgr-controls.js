@@ -1851,7 +1851,7 @@ document.addEventListener('click', (e) => {
   if (part) switchDemoPart(part);
 });
 document.addEventListener('keydown', (e) => {
-  const tab = e.target.closest('[data-demo-part]');
+  const tab = e.target instanceof Element ? e.target.closest('[data-demo-part]') : null;
   if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
   const tabs = Array.from(tab.closest('[role="tablist"]').querySelectorAll('[data-demo-part]'));
   let index = tabs.indexOf(tab);
