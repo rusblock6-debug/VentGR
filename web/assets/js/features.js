@@ -1,5 +1,6 @@
 let tocOpen = new Map(),
-  pageAnchorSelection = null;
+  pageAnchorSelection = null,
+  sidebarMarkup = null;
 /* Reader tools use the server-filtered model. No permission decisions are made here. */
 let sessionContext = {},
   offline = window.__VENTGR_OFFLINE__ || null,
@@ -353,144 +354,58 @@ function sidebarParentLink(section) {
   const group = sectionGroupFor(section.id);
   return group ? sidebarReturnLink('#' + group.id, 'Назад') : sidebarHomeLink();
 }
-function sectionGroupSidebar(group) {
-  return (
-    '<div class="sidebar-section" style="position:relative"><a href="#' + group.id +
-    '" data-anchor="' + group.id + '">' + escapeHtml(group.title) + '</a>' +
-    tocDownloadHtml(group.id, true) + '</div>' +
-    group.sections.map((section) =>
-      '<a class="sidebar-link" href="#' + section.id + '">' + escapeHtml(section.title) + '</a>',
-    ).join('') + sidebarHomeLink()
-  );
+function sidebarLink(id, title, href, child = false, pageAnchor = false) {
+  return '<a class="' + (child ? 'sidebar-link-child' : 'sidebar-link') +
+    '" href="' + escapeHtml(href) + '" data-anchor="' + escapeHtml(id) + '"' +
+    (pageAnchor ? ' data-page-anchor="' + escapeHtml(id) + '"' : '') + '>' +
+    escapeHtml(title) + '</a>';
 }
-function contextualSidebar(section, article) {
-  const groups = visibleNavigationGroups(section);
-  return (
-    '<div class="sidebar-section" style="position:relative"><a href="#' +
-    section.id +
-    '" data-anchor="' +
-    section.id +
-    '">' +
-    escapeHtml(section.title) +
-    '</a>' +
-    (article ? '' : tocDownloadHtml(section.id, true)) +
-    '</div>' +
-    (article
-      ? '<div class="sidebar-section toc-article">Содержание' +
-        tocDownloadHtml(article.id) +
-        '</div>' +
-        instructionContents(article)
-          .map(
-            (item) =>
-              '<a class="sidebar-link" href="#' +
-              section.id +
-              '/' +
-              item.id +
-              '" data-anchor="' +
-              item.id +
-              '" data-page-anchor="' +
-              item.id +
-              '">' +
-              escapeHtml(item.title) +
-              '</a>',
-          )
-          .join('') +
-        instructionListLink(section, 'sidebar-link')
-      : groups
-          .map(
-            (group) =>
-              '<a class="sidebar-link" href="#' +
-              section.id +
-              '/' +
-              group.id +
-              '" data-anchor="' +
-              group.id +
-              '" data-page-anchor="' +
-              group.id +
-              '">' +
-              escapeHtml(group.title) +
-              '</a>',
-          )
-          .join('') + sidebarParentLink(section))
-  );
+function sidebarBranch(id, title, href, children, download = '', child = false, pageAnchor = false) {
+  const label = href
+    ? sidebarLink(id, title, href, child && !children, pageAnchor)
+    : '<span class="sidebar-link">' + escapeHtml(title) + '</span>';
+  if (!children) return '<div class="toc-article">' + label + download + '</div>';
+  return '<details class="toc-group" data-toc="' + escapeHtml(id) + '" open>' +
+    '<summary style="position:relative">' + label + download + '</summary>' +
+    '<div class="sidebar-group">' + children + '</div></details>';
 }
-function renderSidebar(section, article = null) {
-  if (section?.layout === 'articles' && section.navigation_groups?.length)
-    return contextualSidebar(section, article);
-  if (!section)
-    return (
-      '<div class="sidebar-section">Разделы</div>' +
-      navigationSections()
-        .map((s) => '<a class="sidebar-link" href="#' + s.id + '">' + escapeHtml(s.title) + '</a>')
-        .join('')
-    );
-  if (section.layout === 'articles')
-    return (
-      '<div class="sidebar-section" style="position:relative"><a href="#' +
-      section.id +
-      '" data-anchor="' +
-      section.id +
-      '">' +
-      escapeHtml(section.title) +
-      '</a>' +
-      (article ? '' : tocDownloadHtml(section.id, true)) +
-      '</div>' +
-      (article ? [article] : visibleArticles(section))
-        .map(
-          (a) =>
-            '<div class="toc-article"><a class="sidebar-link" href="' +
-            articleHref(a.id) +
-            '" data-anchor="' +
-            a.id +
-            '">' +
-            escapeHtml(a.navigation_title || a.title) +
-            '</a>' +
-            tocDownloadHtml(a.id) +
-            '</div>',
-        )
-        .join('') +
-      (article
-        ? instructionListLink(section, 'sidebar-link')
-        : sidebarParentLink(section))
-    );
-  return (
-    '<div class="sidebar-section" style="position:relative">' +
-    escapeHtml(section.title) +
-    tocDownloadHtml(section.id, true) +
-    '</div>' +
-    visibleArticles(section)
-      .map(
-        (a) =>
-          '<details class="toc-group" data-toc="' +
-          a.id +
-          '"' +
-          (tocOpen.get(a.id) === false ? '' : ' open') +
-          '><summary style="position:relative"><a class="sidebar-link" href="' +
-          articleHref(a.id) +
-          '" data-anchor="' +
-          a.id +
-          '">' +
-          escapeHtml(a.title) +
-          '</a>' +
-          tocDownloadHtml(a.id) +
-          '</summary><div class="sidebar-group">' +
-          allSteps(a)
-            .map(
-              (s) =>
-                '<a href="#' +
-                s.id +
-                '" class="sidebar-link-child" data-anchor="' +
-                s.id +
-                '">' +
-                escapeHtml(s.title) +
-                '</a>',
-            )
-            .join('') +
-          '</div></details>',
-      )
-      .join('') +
-    sidebarHomeLink()
-  );
+function sidebarSection(section) {
+  const articles = visibleArticles(section),
+    article = (a) => sidebarBranch(a.id, a.navigation_title || a.title, articleHref(a.id),
+      '', tocDownloadHtml(a.id)),
+    groups = visibleNavigationGroups(section),
+    grouped = new Set(groups.flatMap((group) => group.articles.map((a) => a.id))),
+    children = groups.map((group) => sidebarBranch(group.id, group.title,
+      '#' + section.id + '/' + group.id, group.articles.map(article).join(''), '', false, true)).join('') +
+      articles.filter((a) => !grouped.has(a.id)).map(article).join('');
+  return sidebarBranch(section.id, section.title, '#' + section.id, children,
+    tocDownloadHtml(section.id, true));
+}
+function renderSidebar() {
+  return '<div class="sidebar-section">Разделы</div>' + navigationSections().map((entry) =>
+    entry.sections
+      ? sidebarBranch(entry.id, entry.title, '#' + entry.id,
+          entry.sections.map(sidebarSection).join(''), tocDownloadHtml(entry.id, true))
+      : sidebarSection(entry),
+  ).join('') + referenceSidebar();
+}
+function updateSidebar(section, article, group, directory, references) {
+  const nav = byId('sidebar-nav'), markup = renderSidebar();
+  if (sidebarMarkup !== markup || !byId('sidebar-context')) {
+    const scroll = nav.scrollTop;
+    nav.innerHTML = markup + '<div id="sidebar-context"></div>';
+    nav.querySelectorAll('details[data-toc]').forEach((details) => {
+      details.open = tocOpen.get(details.dataset.toc) !== false;
+    });
+    sidebarMarkup = markup;
+    nav.scrollTop = scroll;
+  }
+  const context = references
+    ? (readingReturn ? sidebarReturnLink(readingReturn.hash, 'Назад', 'data-reading-return', true) : '') +
+      (directory && referenceDirectories().length > 1 ? sidebarReturnLink('#@references', 'Назад', '', true) : '')
+    : article && section?.layout === 'articles' ? instructionListLink(section, 'sidebar-link')
+      : section ? sidebarParentLink(section) : group ? sidebarHomeLink() : '';
+  if (byId('sidebar-context').innerHTML !== context) byId('sidebar-context').innerHTML = context;
 }
 byId('sidebar-nav').addEventListener('click', (e) => {
   if (e.target.closest('[data-reading-return]')) {
@@ -512,13 +427,13 @@ byId('sidebar-nav').addEventListener('click', (e) => {
   const section = appData.sections.find((s) => s.id === currentSection);
   if (section?.layout === 'articles' && byId('dynamic-content').querySelector('.instruction-index'))
     positions.set(section.id, byId('content-view').scrollTop);
-  updateActiveNav();
+  updateActiveNav(true);
   if (innerWidth <= 760) setSidebar(true);
 });
 byId('sidebar-nav').addEventListener(
   'toggle',
   (e) => {
-    if (e.target.dataset.toc) tocOpen.set(e.target.dataset.toc, e.target.open);
+    if (e.target.isConnected && e.target.dataset.toc) tocOpen.set(e.target.dataset.toc, e.target.open);
   },
   true,
 );
@@ -576,67 +491,55 @@ function instructionIndex(section) {
   );
 }
 
-function updateActiveNav() {
-  if (location.hash.startsWith('#@references')) {
-    const root = byId('content-view'),
-      links = [...byId('sidebar-nav').querySelectorAll('[data-page-anchor]')],
-      threshold = root.getBoundingClientRect().top + 32;
-    let selected = links[0]?.dataset.pageAnchor;
-    for (const link of links) {
-      const node = byId(link.dataset.pageAnchor);
-      if (node && node.getBoundingClientRect().top <= threshold) selected = node.id;
-    }
-    if (pageAnchorSelection && Math.abs(root.scrollTop - pageAnchorSelection.scroll) < 2)
-      selected = pageAnchorSelection.id;
-    for (const link of links) {
-      const active = link.dataset.pageAnchor === selected;
-      link.classList.toggle('nav-active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-    return;
+function revealActiveNav(link) {
+  const nav = byId('sidebar-nav');
+  let branch = link.closest('details[data-toc]');
+  if (branch?.querySelector('summary').contains(link))
+    branch = branch.parentElement.closest('details[data-toc]');
+  for (; branch; branch = branch.parentElement.closest('details[data-toc]')) {
+    branch.open = true;
+    tocOpen.set(branch.dataset.toc, true);
   }
-  const section = appData?.sections.find((s) => s.id === currentSection);
-  if (section?.layout !== 'articles') return updateContinuousActiveNav();
-  if (section.navigation_groups?.length) {
-    const root = byId('content-view'),
-      article = byId('dynamic-content').querySelector('article[id]'),
-      entries = article
-        ? instructionContents(visibleArticles(section).find((a) => a.id === article.id) || {})
-        : visibleNavigationGroups(section),
-      threshold = root.getBoundingClientRect().top + 32;
-    let selected = entries[0]?.id || section.id;
-    for (const entry of entries) {
-      const node = byId(entry.id);
-      if (node && node.getBoundingClientRect().top <= threshold) selected = entry.id;
-    }
-    if (
-      pageAnchorSelection &&
-      entries.some((entry) => entry.id === pageAnchorSelection.id) &&
-      Math.abs(root.scrollTop - pageAnchorSelection.scroll) < 2
-    )
-      selected = pageAnchorSelection.id;
-    else pageAnchorSelection = null;
-    byId('sidebar-nav')
-      .querySelectorAll('[data-anchor]')
-      .forEach((link) => {
-        const active = link.dataset.anchor === selected;
-        link.classList.toggle('nav-active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    return;
-  }
-  const selected = byId('dynamic-content').querySelector('article[id]')?.id || section.id;
-  byId('sidebar-nav')
-    .querySelectorAll('[data-anchor]')
-    .forEach((link) => {
-      const active = link.dataset.anchor === selected;
-      link.classList.toggle('nav-active', active && selected !== section.id);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
+  if (byId('sidebar-wrapper').classList.contains('collapsed') || !nav.clientHeight || !nav.clientWidth) return;
+  const viewport = nav.getBoundingClientRect(), item = link.getBoundingClientRect(),
+    top = viewport.top + nav.clientTop;
+  if (item.top < top || item.bottom > top + nav.clientHeight)
+    nav.scrollTop += item.top - top - (nav.clientHeight - item.height) / 2;
 }
+function updateActiveNav(reveal = false) {
+  const content = byId('dynamic-content'), root = byId('content-view'),
+    links = [...byId('sidebar-nav').querySelectorAll('[data-anchor]')],
+    section = appData?.sections.find((s) => s.id === currentSection),
+    references = location.hash.startsWith('#@references'),
+    directory = references ? referenceRoute(location.hash.slice(1).split('/')) : null,
+    threshold = root.getBoundingClientRect().top + (section?.layout === 'articles' || references ? 32 : 120),
+    entries = links.map((link) => ({ link, node: byId(link.dataset.anchor) }))
+      .filter(({ node }) => node && content.contains(node));
+  let selected = directory ? '@references/' + directory.id : references ? '@references'
+    : content.querySelector('article[id]')?.id || currentSection;
+  for (const { link, node } of entries) {
+    if (node.getBoundingClientRect().top <= threshold) selected = link.dataset.anchor;
+  }
+  if (pageAnchorSelection && entries.some(({ node }) => node.id === pageAnchorSelection.id) &&
+      Math.abs(root.scrollTop - pageAnchorSelection.scroll) < 2) selected = pageAnchorSelection.id;
+  else pageAnchorSelection = null;
+  let activeLink, changed = reveal;
+  for (const link of links) {
+    const active = link.dataset.anchor === selected;
+    if (active) {
+      activeLink = link;
+      changed ||= !link.classList.contains('nav-active');
+    }
+    link.classList.toggle('nav-active', active);
+    if (active) link.setAttribute('aria-current', link.dataset.pageAnchor ? 'location' : 'page');
+    else link.removeAttribute('aria-current');
+  }
+  if (activeLink && changed) revealActiveNav(activeLink);
+}
+byId('sidebar-wrapper').addEventListener('transitionend', (event) => {
+  if (event.target === byId('sidebar-wrapper') && event.propertyName === 'width' &&
+      !byId('sidebar-wrapper').classList.contains('collapsed')) updateActiveNav(true);
+});
 function breadcrumbs(section, article) {
   const group = section && sectionGroupFor(section.id);
   return (
@@ -1002,48 +905,16 @@ function referencePageHtml(directory) {
 function referenceBackIcon() {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>';
 }
-function referenceSidebar(directory) {
-  const saved = readingReturn
-    ? sidebarReturnLink(readingReturn.hash, 'Назад', 'data-reading-return', true)
-    : '';
-  const entries = directory
-    ? referenceGroups(directory.records)
-        .map(
-          (g) =>
-            '<div class="sidebar-section reference-topic">' +
-            escapeHtml(g.title) +
-            '</div>' +
-            g.records
-              .map(
-                (r) =>
-                  '<a class="sidebar-link" href="' +
-                  referenceHref(r) +
-                  '" data-anchor="' +
-                  r.id +
-                  '" data-page-anchor="' +
-                  r.id +
-                  '">' +
-                  escapeHtml(r.title) +
-                  '</a>',
-              )
-              .join(''),
-        )
-        .join('')
-    : '';
-  return (
-    saved +
-    '<div class="sidebar-section">' +
-    escapeHtml(directory?.title || 'Справочники параметров') +
-    '</div>' +
-    (directory
-      ? (referenceDirectories().length > 1 ? sidebarReturnLink('#@references', 'Назад', '', true) : '') +
-        entries
-      : referenceDirectories()
-          .map(
-            (d) => '<a class="sidebar-link" href="#@references/' + d.id + '">' + escapeHtml(d.title) + '</a>',
-          )
-          .join(''))
-  );
+function referenceSidebar() {
+  const directories = referenceDirectories();
+  if (!directories.length) return '';
+  return sidebarBranch('@references', 'Справочники', referenceHomeHref(), directories.map((directory) =>
+    sidebarBranch('@references/' + directory.id, directory.title, '#@references/' + directory.id,
+      referenceGroups(directory.records).map((group, index) =>
+        sidebarBranch('@references/' + directory.id + '/group-' + index, group.title, null,
+          group.records.map((r) => sidebarLink(r.id, r.title, referenceHref(r), true, true)).join('')),
+      ).join('')),
+  ).join(''));
 }
 function catalogHtml() {
   return (
@@ -1137,15 +1008,7 @@ function renderContentRoute() {
       );
     })
     .join('');
-  byId('sidebar-nav').innerHTML =
-    parts[0] === '@references'
-      ? referenceSidebar(directory)
-      : group ? sectionGroupSidebar(group) : renderSidebar(
-          section,
-          section?.layout === 'articles'
-            ? visibleArticles(section).find((a) => a.id === item?.article.id)
-            : null,
-        );
+  updateSidebar(section, item?.article, group, directory, parts[0] === '@references');
   renderTools();
   let content;
   if (parts[0] === '@library') content = renderHome();
@@ -1180,7 +1043,7 @@ function renderContentRoute() {
       ? directory?.title || 'Справочники параметров'
       : group ? group.title : section
         ? section.title
-        : appData.title) + ' | ВентГРАФ';
+        : appData.title) + ' | НИРВентГраф';
   annotateTerms();
   applyChangeHighlights();
   highlightCurrent();
@@ -1209,7 +1072,7 @@ function renderContentRoute() {
         pageAnchorSelection = { id: key, scroll: byId('content-view').scrollTop };
     }
   }
-  updateActiveNav();
+  updateActiveNav(true);
   if (innerWidth <= 760) setSidebar(true);
 }
 function renderTools() {
@@ -1296,6 +1159,7 @@ function invalidateReader(message) {
   byId('demo-player-subtitle').textContent = '';
   closeLibrary(false, true);
   byId('sidebar-nav').replaceChildren();
+  sidebarMarkup = null;
   byId('section-tabs').replaceChildren();
   byId('dynamic-content').textContent = message || 'Материалы недоступны.';
   byId('reader-tools').replaceChildren();
@@ -1906,7 +1770,7 @@ function renderReaderError(error) {
     '</section>';
   byId('retry-load').onclick = init;
   byId('content-view').scrollTop = 0;
-  document.title = (status ? 'Ошибка ' + status : 'Ошибка загрузки') + ' | ВентГРАФ';
+  document.title = (status ? 'Ошибка ' + status : 'Ошибка загрузки') + ' | НИРВентГраф';
 }
 async function init() {
   try {

@@ -297,7 +297,14 @@ def export_docx(documentation):
     if not compact:
         title=doc.add_heading(documentation.title, 0);title.alignment=WD_ALIGN_PARAGRAPH.CENTER
         title.paragraph_format.space_before=Pt(100)
-        meta=doc.add_paragraph(documentation.product + " | " + documentation.version + " | " + str(documentation.updated));meta.alignment=WD_ALIGN_PARAGRAPH.CENTER
+        meta=doc.add_paragraph()
+        if documentation.product.startswith("НИР"):
+            meta.add_run("НИР").font.color.rgb=RGBColor.from_string("FF6F31")
+            meta.add_run(documentation.product[3:])
+        else:
+            meta.add_run(documentation.product)
+        meta.add_run(" | " + documentation.version + " | " + str(documentation.updated))
+        meta.alignment=WD_ALIGN_PARAGRAPH.CENTER
     for text in documentation.introduction:
         doc.add_paragraph(text)
     for section in documentation.sections:
@@ -436,7 +443,11 @@ def export_pdf(documentation, *, count_pages=False):
         doc = PDF(output, pagesize=A4, leftMargin=48, rightMargin=48, topMargin=60, bottomMargin=54, title=documentation.title, author=documentation.product)
         doc.addPageTemplates(PageTemplate(id="normal", frames=[Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body",leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0)], onPageEnd=page_number))
         compact=False
-        story = [] if compact else [Spacer(1,150),Paragraph(escape(documentation.title), styles["Cover"]), Spacer(1, 8*mm), Paragraph(escape(documentation.product+" | "+documentation.version+" | "+str(documentation.updated)), styles["Metadata"])]
+        product=escape(documentation.product)
+        if documentation.product.startswith("НИР"):
+            product='<font color="#ff6f31">НИР</font>'+escape(documentation.product[3:])
+        metadata=product+escape(" | "+documentation.version+" | "+str(documentation.updated))
+        story = [] if compact else [Spacer(1,150),Paragraph(escape(documentation.title), styles["Cover"]), Spacer(1, 8*mm), Paragraph(metadata, styles["Metadata"])]
         for p in documentation.introduction:
             story += [Spacer(1, 3*mm), Paragraph(escape(p), styles["Normal"])]
         if not compact:story += [PageBreak(), Paragraph("Оглавление", styles["Heading1"])]

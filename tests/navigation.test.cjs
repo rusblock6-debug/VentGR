@@ -27,8 +27,9 @@ const {
   assert.equal(w.document.querySelectorAll('.instruction-index li').length, 2);
   assert.equal(w.document.querySelectorAll('#dynamic-content article').length, 0);
   assert.equal(w.document.querySelectorAll('#dynamic-content video').length, 0);
-  assert.equal(w.document.querySelectorAll('#sidebar-nav .sidebar-link-child').length, 0);
-  assert.equal(w.document.querySelectorAll('#sidebar-nav details').length, 0);
+  assert.equal(w.document.querySelector('#sidebar-nav [data-page-anchor="step-start"]'), null);
+  assert.ok(w.document.querySelector('#sidebar-nav details[data-toc="section-one"]'));
+  assert.equal(w.document.querySelector('#sidebar-nav details[data-toc="article-one"]'), null);
   assert.equal(
     w.document.querySelector('#sidebar-nav [data-anchor="article-one"]').textContent,
     'Создать проект',
@@ -40,7 +41,8 @@ const {
   assert.equal(w.document.querySelector('#article-one h2').textContent, 'Статья');
   assert.ok(w.document.getElementById('step-start'));
   w.document.getElementById('content-view').dispatchEvent(new w.Event('scroll'));
-  assert.equal(w.document.querySelector('#sidebar-nav [aria-current="page"]').dataset.anchor, 'article-one');
+  const active = w.document.querySelector('#sidebar-nav [aria-current]');
+  assert.equal(active.dataset.anchor, 'article-one');
   click('#article-one .reader-related a');
   await tick();
   assert.equal(w.document.querySelectorAll('#dynamic-content article').length, 1);
@@ -68,7 +70,8 @@ const {
   assert.ok(w.document.querySelector('[data-field="sections/0/articles/0/navigation_title"]'));
   run('appData.sections[0].layout="continuous";renderRoute()');
   assert.equal(w.document.querySelectorAll('#dynamic-content article').length, 2);
-  assert.equal(w.document.querySelectorAll('#sidebar-nav details.toc-group').length, 2);
+  assert.equal(w.document.querySelector('#sidebar-nav details[data-toc="article-one"]'), null);
+  assert.ok(w.document.querySelector('#sidebar-nav [data-anchor="article-two"]'));
   run(
     'appData=JSON.parse(JSON.stringify(fixture));appData.sections[0].layout="articles";Object.assign(appData.references[0],{directory:"formulas",directory_title:"Формулы"});readingReturn=null;referenceReturn=null;pendingReferenceReturn=null;history.replaceState({},"","#@references/formulas");renderRoute()',
   );

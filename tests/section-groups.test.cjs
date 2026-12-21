@@ -24,12 +24,25 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   assert.deepEqual([...w.document.querySelectorAll('.instruction-index a')].map(a=>a.hash),
     ['#projects', '#model', '#results']);
   assert.ok(w.document.querySelector('#sidebar-nav [data-toc-pdf="guide"][data-toc-section="true"]'));
+  const tree = w.document.querySelector('#sidebar-nav [data-toc="guide"]');
+  const navigation = w.document.getElementById('sidebar-nav');
+  const anchors = [...navigation.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor);
+  for (const id of ['article-one','branch-article','calculate-article','demo-article','ref-one'])
+    assert.ok(navigation.querySelector('[data-anchor="'+id+'"]'));
+  const firstCalculation = navigation.querySelector('[data-toc="first-calculation"]');
+  firstCalculation.open = false;
+  firstCalculation.dispatchEvent(new w.Event('toggle'));
+  navigation.scrollTop = 111;
 
   click('.instruction-index a[href="#model"]');
   await tick();
   assert.ok(w.document.querySelector('#section-tabs a[href="#guide"][aria-current="page"]'));
   assert.ok(w.document.querySelector('.breadcrumbs a[href="#guide"]'));
   assert.ok(w.document.querySelector('.instruction-index a[href="#branch-article"]'));
+  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
+  assert.deepEqual([...navigation.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor), anchors);
+  assert.equal(navigation.scrollTop, 111);
+  assert.equal(firstCalculation.open, false);
   click('#sidebar-nav .sidebar-return-link');
   await tick();
   assert.equal(w.location.hash, '#guide');
@@ -53,6 +66,21 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   await tick();
   assert.ok(w.document.querySelector('#section-tabs a[href="#first-calculation"][aria-current="page"]'));
   assert.equal(w.document.querySelector('.breadcrumbs a[href="#guide"]'), null);
+  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
+  assert.equal(firstCalculation.open, false);
+  w.location.hash = '#@references/parameters/ref-one';
+  await tick();
+  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
+  assert.deepEqual([...navigation.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor), anchors);
+  assert.equal(navigation.scrollTop, 111);
+  w.location.hash = '#home';
+  await tick();
+  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
+  assert.equal(firstCalculation.open, false);
+  click('#sidebar-hide');
+  click('#sidebar-show-btn');
+  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
+  assert.equal(navigation.scrollTop, 111);
 
   run('openPdfExportModal()');
   const list = w.document.getElementById('pdf-export-list');
@@ -72,7 +100,7 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   click('[data-section="model"] > summary > .pdf-export-group-cb');
   await run('downloadSelectedDocx()');
   assert.ok(requests.some(r=>r.url==='api/export/word?section=guide'));
-  assert.ok(downloads.some(d=>d.name==='ВентГРАФ.docx'));
+  assert.ok(downloads.some(d=>d.name==='НИРВентГраф.docx'));
 
   run('openPdfExportModal()');
   click('[data-section="model"] > summary > .pdf-export-group-cb');

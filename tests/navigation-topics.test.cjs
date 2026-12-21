@@ -25,8 +25,17 @@ const {
   await tick();
   assert.equal(w.document.querySelectorAll('.instruction-topic').length, 2);
   assert.equal(w.document.querySelectorAll('.instruction-index li').length, 2);
-  assert.equal(w.document.querySelectorAll('#sidebar-nav [data-page-anchor]').length, 2);
-  assert.equal(w.document.querySelector('#sidebar-nav [data-anchor="article-one"]'), null);
+  assert.equal(w.document.querySelectorAll('#sidebar-nav [data-page-anchor^="topic-"]').length, 2);
+  assert.ok(w.document.querySelector('#sidebar-nav [data-anchor="article-one"]'));
+  assert.equal(w.document.querySelector('#sidebar-nav [data-page-anchor="step-start"]'), null);
+  assert.equal(w.document.querySelector('#sidebar-nav [data-page-anchor="table-first"]'), null);
+  assert.equal(w.document.querySelector('#sidebar-nav [data-toc="article-one"]'), null);
+  const tree = w.document.querySelector('#sidebar-nav [data-toc="section-one"]');
+  const treeAnchors = [...w.document.querySelectorAll('#sidebar-nav [data-anchor]')].map(a=>a.dataset.anchor);
+  w.document.getElementById('sidebar-nav').scrollTop = 177;
+  const sibling = w.document.querySelector('#sidebar-nav [data-toc="topic-second"]');
+  sibling.open = false;
+  sibling.dispatchEvent(new w.Event('toggle'));
   const index = w.document.querySelector('.instruction-index'),
     length = w.history.length;
   w.HTMLElement.prototype.scrollIntoView = function () {
@@ -38,22 +47,24 @@ const {
   assert.equal(w.document.querySelector('.instruction-index'), index);
   click('.instruction-index a[href="#article-one"]');
   await tick();
-  const article = w.document.getElementById('article-one'),
-    articleHistory = w.history.length;
-  assert.equal(w.document.querySelectorAll('#sidebar-nav [data-page-anchor]').length, 2);
+  assert.ok(w.document.getElementById('article-one'));
+  assert.equal(w.document.querySelector('#sidebar-nav [data-toc="section-one"]'), tree);
+  assert.deepEqual([...w.document.querySelectorAll('#sidebar-nav [data-anchor]')].map(a=>a.dataset.anchor), treeAnchors);
+  assert.equal(w.document.getElementById('sidebar-nav').scrollTop, 177);
+  assert.equal(sibling.open, false);
   assert.ok(w.document.getElementById('table-first'));
   assert.equal(w.document.querySelector('#step-start h2').textContent.trim(), '1. Начало');
-  assert.equal(
-    w.document.querySelector('#sidebar-nav [data-page-anchor="step-start"]').textContent,
-    'Open project',
-  );
-  click('#sidebar-nav [data-page-anchor="step-start"]');
+  w.location.hash = '#section-one/step-start';
+  await tick();
   assert.equal(w.lastScrolled, 'step-start');
-  assert.equal(w.document.getElementById('article-one'), article);
-  assert.equal(w.history.length, articleHistory);
-  click('#sidebar-nav [data-page-anchor="table-first"]');
+  assert.ok(w.document.getElementById('article-one'));
+  assert.equal(w.document.querySelector('#sidebar-nav [aria-current]').dataset.anchor, 'article-one');
+  assert.equal(w.document.querySelector('#sidebar-nav [data-toc="section-one"]'), tree);
+  w.location.hash = '#section-one/table-first';
+  await tick();
   assert.equal(w.lastScrolled, 'table-first');
-  assert.equal(w.document.getElementById('article-one'), article);
+  assert.ok(w.document.getElementById('article-one'));
+  assert.equal(w.document.querySelector('#sidebar-nav [aria-current]').dataset.anchor, 'article-one');
   click('#sidebar-nav [data-instruction-list]');
   await tick();
   assert.equal(w.document.querySelectorAll('.instruction-topic').length, 2);
@@ -69,7 +80,9 @@ const {
   assert.equal(w.document.querySelectorAll('.instruction-topic img,#sidebar-nav img').length, 0);
   run('appData.sections[0].articles[0].audiences=["reader"];audience="reader";renderRoute()');
   assert.equal(w.document.querySelectorAll('.instruction-topic').length, 1);
-  assert.equal(w.document.querySelectorAll('#sidebar-nav [data-page-anchor]').length, 1);
+  assert.equal(w.document.querySelectorAll('#sidebar-nav [data-page-anchor^="topic-"]').length, 1);
+  assert.equal(w.document.querySelector('#sidebar-nav [data-anchor="article-two"]'), null);
+  assert.ok(w.document.querySelector('#sidebar-nav [data-anchor="article-one"]'));
   run(
     'audience="";editorState={data:appData,permissions:[],dirty:false};editorPage="articles";editorSection=0;editorArticle=0;',
   );
@@ -84,7 +97,7 @@ const {
   assert.equal(run('editorState.data.sections[0].articles[0].table.id'), 'table-first');
   assert.equal(run('editorState.data.sections[0].articles[0].table.navigation_title'), 'Check values');
   console.log(
-    'Navigation topics DOM: grouped index, local outlines, unchanged instructions, stable page during jumps, history, table anchors, audience filtering, escaping and retained editor metadata - OK',
+    'Navigation topics DOM: grouped index, article-level tree, retained branch state and scroll, unchanged instructions, stable page during jumps, history, table anchors, audience filtering, escaping and retained editor metadata - OK',
   );
   dom.window.close();
 })().catch((error) => {

@@ -58,3 +58,6 @@ if ($LASTEXITCODE -ne 0) { throw 'Проверки размещения пред
 
 Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/change-highlights.test.cjs')
 if ($LASTEXITCODE -ne 0) { throw 'Проверки временного выделения изменений не пройдены.' }
+
+Invoke-VentgrNative -File $dockerCommand.Source -Arguments @('run', '--rm', '--network', 'none', '--memory', '256m', '--cpus', '1', '--volume', ("{0}/web:/web:ro" -f $projectRoot), '--volume', ("{0}/tests:/tests:ro" -f $projectRoot), 'ventgr-docs-dom-tests:local', 'node', '/tests/navigation-follow.test.cjs')
+if ($LASTEXITCODE -ne 0) { throw 'Проверки автоматической прокрутки навигации не пройдены.' }

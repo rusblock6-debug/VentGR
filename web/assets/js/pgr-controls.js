@@ -1049,7 +1049,7 @@ async function downloadSelected(format, buttonId) {
     const blob = await response.blob();
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'ВентГРАФ.' + (format === 'word' ? 'docx' : format);
+    a.download = 'НИРВентГраф.' + (format === 'word' ? 'docx' : format);
     document.body.append(a);
     a.click();
     a.remove();

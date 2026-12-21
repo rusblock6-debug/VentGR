@@ -57,7 +57,13 @@ body { font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; font-size: 1
 .section-tabs .role-btn {
   display: flex;
   align-items: center;
-  padding: 17px 14px;
+  justify-content: center;
+  flex: 0 0 128px;
+  width: 128px;
+  height: 53px;
+  padding: 0 14px;
+  white-space: normal;
+  text-align: center;
   border: 0;
   border-top: 3px solid transparent;
   border-radius: 0;

@@ -19,14 +19,17 @@ const {
 (async () => {
   run('appData=fixture;sessionContext={editor:true,authenticated:true};renderRoute();');
   assert.ok(w.document.querySelector('.home-cover'));
-  assert.equal(w.document.querySelectorAll('.home-cover p').length, 1); // existing sectionHeader only
+  assert.equal(w.document.querySelectorAll('.home-cover p').length, 0);
   w.location.hash = '#article-one';
   await tick();
   assert.ok(w.document.getElementById('article-one'));
   assert.equal(w.document.querySelectorAll('.breadcrumbs').length, 1);
   assert.equal(w.document.querySelectorAll('img[src="x"]').length, 0);
   assert.ok(w.document.querySelector('.term'));
-  assert.equal(w.document.querySelectorAll('details.toc-group').length, 2);
+  assert.ok(w.document.querySelector('details[data-toc="section-one"]'));
+  assert.equal(w.document.querySelector('details[data-toc="article-one"]'), null);
+  assert.ok(w.document.querySelector('#sidebar-nav [data-anchor="article-one"]'));
+  assert.ok(w.document.querySelector('#sidebar-nav [data-anchor="article-two"]'));
   click('[data-term="term-air"]');
   assert.ok(w.document.getElementById('term-dialog').open);
   assert.ok(w.document.getElementById('term-dialog').textContent.includes('Смесь газов'));
@@ -161,11 +164,11 @@ const {
 
   w.location.hash = '#article-one';
   await tick();
-  const details = w.document.querySelector('[data-toc="article-one"]');
+  const details = w.document.querySelector('[data-toc="@references"]');
   details.open = false;
   details.dispatchEvent(new w.Event('toggle', { bubbles: false }));
   run('renderRoute()');
-  assert.equal(w.document.querySelector('[data-toc="article-one"]').open, false);
+  assert.equal(w.document.querySelector('[data-toc="@references"]').open, false);
   w.document.getElementById('content-view').scrollTop = 45;
   click('#sidebar-hide');
   assert.ok(w.document.getElementById('sidebar-wrapper').classList.contains('collapsed'));
@@ -303,7 +306,10 @@ const {
   click('#sign-in-action [data-image]');
   assert.equal(w.document.getElementById('img-modal-src').getAttribute('src'),'media/login-full.png');
   run('closeImageModal()');
-  click('#sidebar-nav [data-page-anchor="sign-out-action"]');
+  assert.equal(w.document.querySelector('#sidebar-nav [data-page-anchor="sign-out-action"]'), null);
+  w.location.hash = '#section-one/sign-out-action';
+  await tick();
+  assert.equal(w.document.querySelector('#sidebar-nav [aria-current]').dataset.anchor, 'article-one');
   assert.ok(w.document.getElementById('sign-out-action'));
   console.log(
     'DOM: reader routes, XSS, terms, source gallery/player/icons/export modal and spinner, PDF/Word/HTML selections and failures, reference panel, search, reading position, library, catalog, editor forms, variants, preview, conflict header, invalid JSON, offline controls and access loss — OK',

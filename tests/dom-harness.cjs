@@ -106,7 +106,7 @@ function createHarness() {
     schema_version: 2,
     access: 'public',
     title: 'Документация',
-    product: 'ВентГРАФ',
+    product: 'НИРВентГраф',
     version: '1',
     product_version: '',
     updated: '2026-12-07',

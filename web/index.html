@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ВентГРАФ | Справочный центр</title>
+  <title>НИРВентГраф | Справочный центр</title>
   <link rel="stylesheet" href="assets/css/ventgraph-tokens.css">
   <script src="assets/vendor/tailwindcss-3.4.17.js"></script>
   <script>
@@ -188,17 +188,17 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; } }
   </style>
-  <link rel="stylesheet" href="assets/css/theme.css?v=20261218-network-icons">
-<link rel="stylesheet" href="assets/css/features.css?v=20261221-error-page">
+  <link rel="stylesheet" href="assets/css/theme.css?v=20261221-tabs-128">
+<link rel="stylesheet" href="assets/css/features.css?v=20261221-persistent-tree">
   <link rel="stylesheet" href="assets/css/pgr-controls.css?v=20261218-formula-groups">
 </head>
 <body class="bg-pgr-dark text-pgr-text font-sans flex h-screen overflow-hidden">
   <div id="sidebar-wrapper" class="sidebar-wrapper" style="width:288px">
-    <aside class="w-full bg-pgr-sidebar border-r border-pgr-border flex flex-col overflow-y-auto h-full">
-      <div class="p-6 border-b border-pgr-border">
+    <aside class="w-full bg-pgr-sidebar border-r border-pgr-border flex flex-col overflow-hidden h-full">
+      <div class="p-6 border-b border-pgr-border shrink-0">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <a href="#home" class="flex items-center gap-3 text-pgr-bright" aria-label="ВентГРАФ. Главная">
+            <a href="#home" class="flex items-center gap-0 text-pgr-bright" aria-label="НИРВентГраф. Главная">
               <span class="brand-logo" aria-hidden="true"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M12.3033 15.0305L11.442 18.3245L6.51245 20.678L5.37485 18.3352L12.195 15.0789L12.3033 15.0305Z" fill="currentColor"/>
 <path d="M14.5677 13.9828L16.6316 16.7071L15.4073 22L12.8504 21.4196L14.5406 14.101L14.5677 13.9828Z" fill="currentColor"/>
@@ -211,7 +211,7 @@
 <path d="M10 14V8.66667C10 8.48986 9.92976 8.32029 9.80474 8.19526C9.67971 8.07024 9.51014 8 9.33333 8H6.66667C6.48986 8 6.32029 8.07024 6.19526 8.19526C6.07024 8.32029 6 8.48986 6 8.66667V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M2 6.66667C1.99995 6.47271 2.04222 6.28108 2.12386 6.10514C2.20549 5.92921 2.32453 5.7732 2.47267 5.648L7.13933 1.648C7.37999 1.44461 7.6849 1.33301 8 1.33301C8.3151 1.33301 8.62001 1.44461 8.86067 1.648L13.5273 5.648C13.6755 5.7732 13.7945 5.92921 13.8761 6.10514C13.9578 6.28108 14 6.47271 14 6.66667V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V6.66667Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg></span></span>
-              <span class="text-xl font-semibold">ВентГРАФ</span>
+              <span class="text-xl font-semibold"><span style="color: var(--color-base-orange)">НИР</span>ВентГраф</span>
             </a>
             <p class="text-xs text-pgr-muted mt-1">Справочный центр</p>
           </div>
@@ -223,7 +223,7 @@
           <div id="searchDropdown" class="search-dropdown" role="listbox" aria-label="Результаты поиска"></div>
         </div>
       </div>
-      <nav id="sidebar-nav" class="flex flex-col gap-1 p-4 flex-1" aria-label="Оглавление"></nav>
+      <nav id="sidebar-nav" class="flex flex-col gap-1 p-4 flex-1 min-h-0 overflow-y-auto" aria-label="Оглавление"></nav>
     </aside>
     <div id="resize-handle" class="resize-handle h-full" role="separator" aria-orientation="vertical" aria-label="Ширина навигации" tabindex="0"></div>
   </div>
@@ -427,7 +427,7 @@ function sectionIcon(name) {
   return '<span class="doc-section-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
     (paths[name] || iconPaths[name] || iconPaths.book) + '</svg></span>';
 }
-function sectionHeader(title, description, name, showIcon = true) {
+function sectionHeader(title, description, name, showIcon = true, showDescription = true) {
   return (
     '<div class="mb-12"><div class="flex items-center gap-4 mb-6">' +
     (showIcon
@@ -435,9 +435,9 @@ function sectionHeader(title, description, name, showIcon = true) {
       : '') +
     '<div><h1 class="doc-section-title text-2xl font-bold text-pgr-bright">' +
     escapeHtml(title) +
-    '</h1><p class="text-sm text-pgr-muted mt-1">' +
-    escapeHtml(description) +
-    '</p></div></div></div>'
+    '</h1>' +
+    (showDescription ? '<p class="text-sm text-pgr-muted mt-1">' + escapeHtml(description) + '</p>' : '') +
+    '</div></div></div>'
   );
 }
 function allArticles() {
@@ -471,7 +471,7 @@ function renderHomeShell() {
     .join('');
   return (
     '<div id="home-about"><section class="home-cover">' +
-    sectionHeader(appData.title, appData.product, 'book') +
+    sectionHeader(appData.title, '', 'book', true, false) +
     '<dl class="home-meta"><div><dt>Версия</dt><dd>' +
     escapeHtml(appData.version) +
     '</dd></div><div><dt>Обновлено</dt><dd>' +
@@ -514,6 +514,7 @@ function setSidebar(collapsed) {
   }
   byId('sidebar-wrapper').classList.toggle('collapsed', collapsed);
   byId('sidebar-show-btn').classList.toggle('hidden', !collapsed);
+  if (!collapsed && appData) updateActiveNav(true);
 }
 function closeSearch() {
   byId('searchDropdown').classList.remove('active');
@@ -668,9 +669,9 @@ if (innerWidth <= 760) setSidebar(true);
   <script src="assets/vendor/jszip.min.js"></script>
   <script src="assets/vendor/docx-preview.min.js"></script>
   <script src="assets/vendor/xlsx.mini.min.js"></script>
-  <script src="assets/js/features.js?v=20261221-hover-close"></script>
+  <script src="assets/js/features.js?v=20261221-article-level-tree"></script>
   <script src="assets/js/editor.js?v=20261221-circle-play"></script>
-  <script src="assets/js/pgr-controls.js?v=20261221-pgr-selection"></script>
+  <script src="assets/js/pgr-controls.js?v=20261221-product-name"></script>
   <script>init();</script>
 </body>
 </html>
