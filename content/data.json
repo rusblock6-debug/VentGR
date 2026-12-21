@@ -7272,7 +7272,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-split.mp4",
+                "src": "media/model-split-guide.mp4",
                 "caption": "Деление ветви и наименование частей в 3D",
                 "tab": "",
                 "poster": ""
@@ -7324,9 +7324,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/audit-20261218-split-field.png",
+                    "src": "media/model-split-field-guide.png",
                     "caption": "Наименование части ветви после деления",
-                    "preview_src": "media/audit-20261218-split-field-detail.png"
+                    "preview_src": "media/model-split-field-detail-guide.png"
                   }
                 ],
                 "images_export_only": false,
