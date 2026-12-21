@@ -293,6 +293,24 @@ function renderHome() {
 function visibleArticles(section) {
   return section.articles.filter((a) => !audience || array(a.audiences).includes(audience));
 }
+function sectionGroups() {
+  return array(appData.section_groups)
+    .map((group) => {
+      const sections = group.sections
+        .map((id) => appData.sections.find((section) => section.id === id))
+        .filter(Boolean);
+      return { ...group, sections, articles: sections.flatMap((section) => section.articles) };
+    })
+    .filter((group) => group.sections.length);
+}
+function sectionGroupFor(id) {
+  return sectionGroups().find((group) => group.sections.some((section) => section.id === id));
+}
+function navigationSections() {
+  const groups = sectionGroups(),
+    grouped = new Set(groups.flatMap((group) => group.sections.map((section) => section.id)));
+  return [...groups, ...appData.sections.filter((section) => !grouped.has(section.id))];
+}
 function visibleNavigationGroups(section) {
   const articles = visibleArticles(section);
   return array(section.navigation_groups)
@@ -318,6 +336,32 @@ function instructionContents(body) {
     table(body.table);
   }
   return result;
+}
+function sidebarReturnLink(href, label, attribute = '', beforeContents = false) {
+  return (
+    '<div class="sidebar-return' + (beforeContents ? ' sidebar-return-top' : '') +
+    '"><a class="sidebar-link sidebar-return-link" href="' + escapeHtml(href) + '"' +
+    (attribute ? ' ' + attribute : '') + '>' +
+    icon('arrow-left', 16) +
+    '<span>' + escapeHtml(label) + '</span></a></div>'
+  );
+}
+function sidebarHomeLink() {
+  return sidebarReturnLink('#home', 'На главную');
+}
+function sidebarParentLink(section) {
+  const group = sectionGroupFor(section.id);
+  return group ? sidebarReturnLink('#' + group.id, 'Назад') : sidebarHomeLink();
+}
+function sectionGroupSidebar(group) {
+  return (
+    '<div class="sidebar-section" style="position:relative"><a href="#' + group.id +
+    '" data-anchor="' + group.id + '">' + escapeHtml(group.title) + '</a>' +
+    tocDownloadHtml(group.id, true) + '</div>' +
+    group.sections.map((section) =>
+      '<a class="sidebar-link" href="#' + section.id + '">' + escapeHtml(section.title) + '</a>',
+    ).join('') + sidebarHomeLink()
+  );
 }
 function contextualSidebar(section, article) {
   const groups = visibleNavigationGroups(section);
@@ -367,7 +411,7 @@ function contextualSidebar(section, article) {
               escapeHtml(group.title) +
               '</a>',
           )
-          .join('') + '<a class="sidebar-link" href="#home">Главная</a>')
+          .join('') + sidebarParentLink(section))
   );
 }
 function renderSidebar(section, article = null) {
@@ -376,7 +420,7 @@ function renderSidebar(section, article = null) {
   if (!section)
     return (
       '<div class="sidebar-section">Разделы</div>' +
-      appData.sections
+      navigationSections()
         .map((s) => '<a class="sidebar-link" href="#' + s.id + '">' + escapeHtml(s.title) + '</a>')
         .join('')
     );
@@ -407,7 +451,7 @@ function renderSidebar(section, article = null) {
         .join('') +
       (article
         ? instructionListLink(section, 'sidebar-link')
-        : '<a class="sidebar-link" href="#home">Главная</a>')
+        : sidebarParentLink(section))
     );
   return (
     '<div class="sidebar-section" style="position:relative">' +
@@ -445,7 +489,7 @@ function renderSidebar(section, article = null) {
           '</div></details>',
       )
       .join('') +
-    '<a class="sidebar-link" href="#home">← Главная</a>'
+    sidebarHomeLink()
   );
 }
 byId('sidebar-nav').addEventListener('click', (e) => {
@@ -479,6 +523,12 @@ byId('sidebar-nav').addEventListener(
   true,
 );
 function instructionListLink(section, className = 'instruction-back') {
+  if (className === 'sidebar-link')
+    return sidebarReturnLink(
+      referenceReturn ? referenceReturn.hash : '#' + section.id,
+      'Назад',
+      referenceReturn ? 'data-reference-return' : 'data-instruction-list',
+    );
   if (referenceReturn)
     return (
       '<a class="' +
@@ -489,14 +539,14 @@ function instructionListLink(section, className = 'instruction-back') {
     );
   return '<a class="' + className + '" href="#' + section.id + '" data-instruction-list>← Назад</a>';
 }
-function instructionLinks(articles) {
+function instructionLinks(articles, href = articleHref) {
   return (
     '<ul class="instruction-index">' +
     articles
       .map(
         (a) =>
           '<li><a href="' +
-          articleHref(a.id) +
+          href(a.id) +
           '"><span>' +
           escapeHtml(a.navigation_title || a.title) +
           '</span><span class="instruction-link-icon" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span></a></li>',
@@ -588,8 +638,10 @@ function updateActiveNav() {
     });
 }
 function breadcrumbs(section, article) {
+  const group = section && sectionGroupFor(section.id);
   return (
     '<nav class="breadcrumbs" aria-label="Путь к материалу"><a href="#home">Главная</a>' +
+    (group ? ' / <a href="#' + group.id + '">' + escapeHtml(group.title) + '</a>' : '') +
     (section ? ' / <a href="#' + section.id + '">' + escapeHtml(section.title) + '</a>' : '') +
     (article ? ' / ' + escapeHtml(article.title) : '') +
     '</nav>'
@@ -952,7 +1004,7 @@ function referenceBackIcon() {
 }
 function referenceSidebar(directory) {
   const saved = readingReturn
-    ? '<a class="sidebar-link" href="' + escapeHtml(readingReturn.hash) + '" data-reading-return>← Назад</a>'
+    ? sidebarReturnLink(readingReturn.hash, 'Назад', 'data-reading-return', true)
     : '';
   const entries = directory
     ? referenceGroups(directory.records)
@@ -984,7 +1036,7 @@ function referenceSidebar(directory) {
     escapeHtml(directory?.title || 'Справочники параметров') +
     '</div>' +
     (directory
-      ? (referenceDirectories().length > 1 ? '<a class="sidebar-link" href="#@references">← Назад</a>' : '') +
+      ? (referenceDirectories().length > 1 ? sidebarReturnLink('#@references', 'Назад', '', true) : '') +
         entries
       : referenceDirectories()
           .map(
@@ -1058,18 +1110,20 @@ function renderContentRoute() {
     );
   if (item) section = item.section;
   if (!section) section = appData.sections.find((s) => array(s.navigation_groups).some((g) => g.id === key));
+  const group = !section && sectionGroups().find((group) => group.id === parts[0]);
   syncReferenceReturn(item?.article);
   const directory = parts[0] === '@references' ? referenceRoute(parts) : null;
   const special = parts[0].startsWith('@');
-  currentSection = section ? section.id : 'home';
+  currentSection = section ? section.id : group ? group.id : 'home';
+  const navigationSection = sectionGroupFor(currentSection)?.id || currentSection;
   byId('section-tabs').innerHTML = [
     { id: 'home', title: 'Главная' },
-    ...appData.sections,
+    ...navigationSections(),
     ...(appData.references?.length ? [{ id: '@references', title: 'Справочники' }] : []),
   ]
     .map((s) => {
       const selected =
-        s.id === '@references' ? parts[0] === '@references' : s.id === currentSection && !special;
+        s.id === '@references' ? parts[0] === '@references' : s.id === navigationSection && !special;
       return (
         '<a href="' +
         (s.id === '@references' ? referenceHomeHref() : '#' + s.id) +
@@ -1086,7 +1140,7 @@ function renderContentRoute() {
   byId('sidebar-nav').innerHTML =
     parts[0] === '@references'
       ? referenceSidebar(directory)
-      : renderSidebar(
+      : group ? sectionGroupSidebar(group) : renderSidebar(
           section,
           section?.layout === 'articles'
             ? visibleArticles(section).find((a) => a.id === item?.article.id)
@@ -1104,6 +1158,8 @@ function renderContentRoute() {
       return;
     }
     content = '<p>Требуется право редактирования документации.</p>';
+  } else if (group) {
+    content = breadcrumbs(group) + sectionHeader(group.title, '', 'book') + instructionLinks(group.sections, (id) => '#' + id);
   } else if (section) {
     const articles = visibleArticles(section),
       selected = articles.find((a) => a.id === item?.article.id);
@@ -1122,7 +1178,7 @@ function renderContentRoute() {
   document.title =
     (parts[0] === '@references'
       ? directory?.title || 'Справочники параметров'
-      : section
+      : group ? group.title : section
         ? section.title
         : appData.title) + ' | ВентГРАФ';
   annotateTerms();
@@ -1827,6 +1883,31 @@ async function loadReader() {
     appData[name] = array(appData[name]);
   renderRoute();
 }
+function renderReaderError(error) {
+  invalidateReader(error.message);
+  const status = Number.isInteger(error.status) && error.status >= 400 && error.status <= 599
+    ? error.status : null;
+  const title = status === 404 ? 'Справка не найдена' : 'Не удалось открыть справку';
+  const description = error.message === 'Ошибка проверки материалов'
+    ? 'В материалах справки найдена ошибка. Повторите загрузку. Если ошибка сохранится, сообщите администратору.'
+    : status === 404
+      ? 'Проверьте адрес справки. Если адрес верный, сообщите администратору.'
+      : 'Повторите загрузку. Если ошибка сохранится, сообщите администратору.';
+  byId('dynamic-content').innerHTML =
+    '<section class="reader-error" aria-labelledby="reader-error-title">' +
+    '<div class="reader-error-code"' + (status ? ' aria-label="Ошибка ' + status + '"' : ' aria-hidden="true"') + '>' +
+    (status || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>') +
+    '</div><h1 id="reader-error-title">' + escapeHtml(title) + '</h1>' +
+    '<p class="reader-error-description">' + escapeHtml(description) + '</p>' +
+    '<div class="reader-error-actions"><button id="retry-load">Повторить загрузку</button></div>' +
+    (error.message
+      ? '<details class="reader-error-details"><summary>Подробности ошибки</summary><p>' + escapeHtml(error.message) + '</p></details>'
+      : '') +
+    '</section>';
+  byId('retry-load').onclick = init;
+  byId('content-view').scrollTop = 0;
+  document.title = (status ? 'Ошибка ' + status : 'Ошибка загрузки') + ' | ВентГРАФ';
+}
 async function init() {
   try {
     const ticket = location.hash.match(/^#author=([A-Za-z0-9_-]+)$/);
@@ -1836,12 +1917,7 @@ async function init() {
     }
     await loadReader();
   } catch (error) {
-    invalidateReader(error.message);
-    byId('dynamic-content').innerHTML =
-      sectionHeader('Документация недоступна', error.message, 'book') +
-      '<button id="retry-load">Повторить загрузку</button>';
-    byId('retry-load').onclick = init;
-    byId('reader-tools').replaceChildren();
+    renderReaderError(error);
   }
 }
 setInterval(async () => {
@@ -1851,7 +1927,7 @@ setInterval(async () => {
     const context = await (await api('api/context')).json();
     if (JSON.stringify(context) !== contextFingerprint) await loadReader();
   } catch (error) {
-    invalidateReader(error.message);
+    renderReaderError(error);
   } finally {
     refreshing = false;
   }
@@ -1954,6 +2030,7 @@ function showGuidePeek(link) {
   if (innerWidth <= 767 || !appData) return;
   const item = articleById(link.dataset.peekArticle);
   if (!item) return;
+  if (!link.closest('#log-list.show')) hideGuideList();
   let peek = byId('log-peek');
   if (!peek) {
     peek = document.createElement('div');
@@ -1998,17 +2075,25 @@ document.addEventListener('focusin', (e) => {
 });
 document.addEventListener('pointerout', (e) => {
   const link = e.target.closest('[data-peek-article]');
-  if (link && !link.closest('#log-list.show')) hideGuidePeek();
+  if (link && !link.contains(e.relatedTarget)) hideGuidePeek();
 });
 document.addEventListener('focusout', (e) => {
-  if (!e.target.closest('#log-list.show [data-peek-article]')) hideGuidePeek();
+  const link = e.target.closest('[data-peek-article]');
+  if (!link || !link.contains(e.relatedTarget)) hideGuidePeek();
 });
 byId('content-view').addEventListener('scroll', hideGuidePeek);
 window.addEventListener('resize', hideGuidePeek);
 
 let guideListFor = null,
-  guideListPinned = false;
+  guideListPinned = false,
+  guideListHideTimer = null;
+function guideListContains(target) {
+  return target instanceof Node &&
+    (guideListFor?.contains(target) || byId('log-list')?.contains(target));
+}
 function hideGuideList() {
+  clearTimeout(guideListHideTimer);
+  guideListHideTimer = null;
   byId('log-list')?.classList.remove('show');
   guideListFor?.classList.remove('open');
   guideListFor = null;
@@ -2016,6 +2101,8 @@ function hideGuideList() {
   hideGuidePeek();
 }
 function showGuideList(button, pin = false) {
+  clearTimeout(guideListHideTimer);
+  guideListHideTimer = null;
   if (guideListFor === button) {
     if (pin) guideListPinned = !guideListPinned;
     if (!guideListPinned && pin) hideGuideList();
@@ -2105,6 +2192,16 @@ document.addEventListener('click', (e) => {
 document.addEventListener('pointerover', (e) => {
   const button = e.target.closest('[data-change-entry]');
   if (button && innerWidth > 767 && !matchMedia('(hover: none)').matches) showGuideList(button);
+  if (guideListContains(e.target)) {
+    clearTimeout(guideListHideTimer);
+    guideListHideTimer = null;
+  }
+});
+document.addEventListener('pointerout', (e) => {
+  if (guideListFor && !guideListPinned && guideListContains(e.target) && !guideListContains(e.relatedTarget)) {
+    clearTimeout(guideListHideTimer);
+    guideListHideTimer = setTimeout(hideGuideList, 200);
+  }
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && guideListFor) {

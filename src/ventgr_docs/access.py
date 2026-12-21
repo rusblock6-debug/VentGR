@@ -112,6 +112,31 @@ def require_editor(user):
 def allowed(rule, user):
     return (not rule.authenticated or user.authenticated) and set(rule.all) <= user.permissions and (not rule.any or bool(set(rule.any) & user.permissions))
 
+def _hide_callouts(body, *, introduction=True):
+    if introduction:
+        body.paragraphs = []
+    body.note = None
+    for step in body.steps:
+        _hide_callouts(step, introduction=False)
+    if body.blocks:
+        kept = []
+        leading = introduction
+        for block in body.blocks:
+            callout = block.type == "note" or (leading and block.type == "paragraph")
+            leading = leading and block.type in {"paragraph", "note"}
+            if callout:
+                continue
+            if block.step:
+                _hide_callouts(block.step, introduction=False)
+            kept.append(block)
+        body.blocks = kept
+        if not kept:
+            # Removing explicit callouts must not expose unused legacy fields.
+            for name in ("paragraphs", "steps", "warnings", "items", "images", "videos"):
+                if hasattr(body, name):
+                    setattr(body, name, [])
+            body.table = None
+
 def visible(documentation, user, variant=None):
     if documentation.access == "authenticated" and not user.authenticated:
         raise HTTPException(401, "Требуется вход")
@@ -127,7 +152,12 @@ def visible(documentation, user, variant=None):
                 for key in type(chosen).model_fields:
                     setattr(article, key, getattr(chosen, key))
             article.variants = {}
+            _hide_callouts(article)
     result.sections = [s for s in result.sections if not s.hidden and (s.articles or s.id in empty_sections) and allowed(s.requires, user)]
+    section_ids = {s.id for s in result.sections}
+    for group in result.section_groups:
+        group.sections = [key for key in group.sections if key in section_ids]
+    result.section_groups = [group for group in result.section_groups if group.sections]
     ids = {a.id for s in result.sections for a in s.articles}
     for section in result.sections:
         for article in section.articles:

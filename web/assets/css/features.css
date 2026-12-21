@@ -133,3 +133,20 @@ body:has(#editor-form) #sidebar-show-btn { display: none; }
 /* Inline notation keeps the surrounding prose and its line wrapping. */
 .reference-inline-math{white-space:nowrap}
 .reference-inline-math>svg{display:inline-block;width:var(--math-width);height:var(--math-height);max-width:none;vertical-align:var(--math-baseline)!important}
+
+
+/* Reader loading errors. */
+.reader-error { max-width: 560px; margin: 32px 0; }
+.reader-error-code { margin-bottom: 20px; color: var(--doc-accent); font-size: 112px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.reader-error-code svg { display: block; width: 80px; height: 80px; }
+.reader-error h1 { margin: 0; color: var(--doc-heading); font-size: 32px; font-weight: 700; line-height: 1.2; }
+.reader-error-description { max-width: 480px; margin: 16px 0 0; color: var(--doc-muted); font-size: 15px; line-height: 1.6; }
+.reader-error-actions { margin-top: 24px; }
+.reader-error-details { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--doc-border); color: var(--doc-muted); font-size: 13px; }
+.reader-error-details summary { width: fit-content; cursor: pointer; }
+.reader-error-details p { margin: 12px 0 0; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .reader-error { margin: 16px 0; }
+  .reader-error-code { font-size: 88px; }
+  .reader-error h1 { font-size: 28px; }
+}

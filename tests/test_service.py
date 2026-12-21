@@ -100,6 +100,57 @@ class DocumentationTests(unittest.TestCase):
         with self.assertRaises(storage.HTTPException) as error:
             storage.validate(self.data)
         self.assertEqual(error.exception.status_code,422)
+    def test_callouts_are_hidden_from_readers_search_and_exports(self):
+        article=self.data['sections'][0]['articles'][0]
+        article.update(paragraphs=['HIDDEN_TIP_INTRO'],note='HIDDEN_TIP_END',blocks=[],
+                       steps=[{'id':'tips-legacy-step','title':'KEPT_STEP','text':'KEPT_ACTION',
+                               'note':'HIDDEN_TIP_STEP','warnings':['KEPT_WARNING']}])
+        block_article={'id':'tips-block','title':'Blocks','blocks':[
+            {'type':'paragraph','text':'HIDDEN_TIP_BLOCK_INTRO'},
+            {'type':'note','text':'HIDDEN_TIP_BLOCK_NOTE'},
+            {'type':'step','step':{'id':'tips-block-step','title':'KEPT_BLOCK_STEP',
+                'text':'KEPT_BLOCK_ACTION','blocks':[
+                    {'type':'note','text':'HIDDEN_TIP_NESTED'},
+                    {'type':'paragraph','text':'KEPT_STEP_PARAGRAPH'}]}},
+            {'type':'paragraph','text':'KEPT_FOLLOWING'},
+            {'type':'note','text':'HIDDEN_TIP_TRAILING'},
+            {'type':'warning','text':'KEPT_BLOCK_WARNING'}]}
+        tips_only={'id':'tips-only','title':'Tips only',
+                   'paragraphs':['HIDDEN_TIP_FALLBACK'],
+                   'steps':[{'id':'tips-unused-step','title':'HIDDEN_TIP_UNUSED_STEP'}],
+                   'blocks':[{'type':'note','text':'HIDDEN_TIP_ONLY'}]}
+        self.data['sections'][0]['articles'].extend([block_article,tips_only])
+        storage.validate(self.data)
+        self.publish(self.data)
+        original=(storage.ROOT/'data.json').read_bytes()
+        response=self.get('/data.json')
+        self.assertEqual(response.status_code,200)
+        self.assertNotIn('HIDDEN_TIP',response.text)
+        for text in ('KEPT_ACTION','KEPT_WARNING','KEPT_STEP_PARAGRAPH','KEPT_FOLLOWING','KEPT_BLOCK_WARNING'):
+            self.assertIn(text,response.text)
+        source=self.get('/api/editor',self.key).json()['data']
+        self.assertEqual(source['sections'][0]['articles'][0]['paragraphs'],['HIDDEN_TIP_INTRO'])
+        self.assertEqual(source['sections'][0]['articles'][0]['steps'][0]['note'],'HIDDEN_TIP_STEP')
+        preview=self.client.post('/api/editor/preview',headers=self.headers,
+            json={'data':self.data,'permissions':['model'],'ui_variant':'full'})
+        self.assertEqual(preview.status_code,200)
+        self.assertNotIn('HIDDEN_TIP',preview.text)
+        selected=','.join([article['id'],'tips-block','tips-only'])
+        for kind in ('html','word','pdf'):
+            response=self.get('/api/export/'+kind+'?articles='+selected)
+            self.assertEqual(response.status_code,200)
+            if kind=='html':
+                text=response.text
+            elif kind=='word':
+                with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+                    text=archive.read('word/document.xml').decode()
+            else:
+                text=''.join(p.extract_text() or '' for p in PdfReader(io.BytesIO(response.content)).pages)
+            self.assertNotIn('HIDDEN_TIP',text)
+            self.assertIn('KEPT_ACTION',text)
+            self.assertIn('KEPT_STEP_PARAGRAPH',text)
+            self.assertIn('KEPT_FOLLOWING',text)
+        self.assertEqual((storage.ROOT/'data.json').read_bytes(),original)
     def test_hidden_articles_keep_source_and_filter_every_reader_surface(self):
         article=self.data['sections'][0]['articles'][0]
         article.update(hidden=True, title='HIDDEN_DRAFT_ARTICLE', paragraphs=['HIDDEN_DRAFT_BODY'])
@@ -227,7 +278,9 @@ class DocumentationTests(unittest.TestCase):
         article=response.json()['sections'][0]['articles'][0]
         self.assertEqual(article['steps'][0]['id'],'mvp-step')
         self.assertEqual(article['variants'],{})
-        self.assertIn('MVP:',response.text)
+        self.assertEqual(article['paragraphs'],[])
+        self.assertNotIn('MVP:',response.text)
+        self.assertEqual(article['steps'][0]['text'],'Сохранён полный порядок действий')
     def test_schema_links_duplicates_and_missing_files(self):
         tests=[]
         bad=copy.deepcopy(self.data);bad['sections'][0]['articles'][0]['links']=['missing'];tests.append(bad)

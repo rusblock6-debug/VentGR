@@ -916,36 +916,29 @@ let pdfExportInProgress = false;
 function exportCheckboxes() {
   return Array.from(byId('pdf-export-list').querySelectorAll('.pdf-export-cb'));
 }
+function exportGroupHtml(section) {
+  if (section.sections)
+    return '<div class="pdf-export-role-title">' + escapeHtml(section.title) + '</div>' +
+      section.sections.map(exportGroupHtml).join('');
+  const contents = section.articles.map((a) =>
+    '<label class="pdf-export-item"><input type="checkbox" class="pdf-export-cb" value="' +
+    a.id + '" data-summary="' + escapeHtml(section.title + ' → ' + a.title) + '"><span>' +
+    escapeHtml(a.title) + '</span></label>',
+  ).join('');
+  return (
+    '<details class="pdf-export-group" data-section="' + section.id +
+    '"><summary class="pdf-export-item">' +
+    '<input type="checkbox" class="pdf-export-group-cb" aria-label="Выбрать всё: ' +
+    escapeHtml(section.title) + '"><span>' + escapeHtml(section.title) + '</span>' +
+    '<span class="pdf-export-count"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>' +
+    contents + '</details>'
+  );
+}
 function openPdfExportModal() {
   if (!appData || offline || pdfExportInProgress) return;
   const modal = byId('pdf-export-modal');
-  byId('pdf-export-list').innerHTML = appData.sections
-    .map(
-      (section) =>
-        '<details class="pdf-export-group" data-section="' +
-        section.id +
-        '"><summary class="pdf-export-item">' +
-        '<input type="checkbox" class="pdf-export-group-cb" aria-label="Выбрать всё: ' +
-        escapeHtml(section.title) +
-        '"><span>' +
-        escapeHtml(section.title) +
-        '</span>' +
-        '<span class="pdf-export-count"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>' +
-        section.articles
-          .map(
-            (a) =>
-              '<label class="pdf-export-item"><input type="checkbox" class="pdf-export-cb" value="' +
-              a.id +
-              '" data-summary="' +
-              escapeHtml(a.title) +
-              '"><span>' +
-              escapeHtml(a.title) +
-              '</span><span class="pdf-export-count"></span></label>',
-          )
-          .join('') +
-        '</details>',
-    )
-    .join('');
+  byId('pdf-export-list').innerHTML = navigationSections().map(exportGroupHtml).join('');
+  byId('pdf-export-list').scrollTop = 0;
   updatePdfExportState();
   modal.classList.add('active');
   if (!modal.open) modal.showModal();
@@ -979,10 +972,6 @@ async function ensurePdfPageCounts() {
       const n = counts.sections[group.dataset.section];
       if (n > 0) group.querySelector('summary .pdf-export-count').textContent = n + ' стр.';
     });
-  exportCheckboxes().forEach((cb) => {
-    const n = counts.articles[cb.value];
-    if (n > 0) cb.closest('label').querySelector('.pdf-export-count').textContent = n + ' стр.';
-  });
 }
 function closePdfExportModal() {
   if (pdfExportInProgress) return;
@@ -1005,15 +994,24 @@ function updatePdfExportState() {
   }
   for (const id of ['pdf-export-download-btn', 'pdf-export-word-btn', 'pdf-export-html-btn'])
     byId(id).disabled = !selected.length || pdfExportInProgress;
-  byId('pdf-export-hint').textContent = pdfExportInProgress
+  const selectedIds = new Set(selected.map((cb) => cb.value));
+  const selectedSection = [...sectionGroups(), ...appData.sections].find(
+    (section) => section.articles.length === selected.length &&
+      section.articles.every((article) => selectedIds.has(article.id)),
+  );
+  const hint = byId('pdf-export-hint');
+  hint.textContent = pdfExportInProgress
     ? 'Идёт подготовка документа…'
     : !selected.length
       ? 'Выберите хотя бы один раздел'
       : all.checked
         ? 'Выбрано всё'
-        : selected.length === 1
-          ? selected[0].dataset.summary
-          : 'Выбрано: ' + selected.length;
+        : selectedSection
+          ? selectedSection.title
+          : selected.length === 1
+            ? selected[0].dataset.summary
+            : 'Выбрано статей: ' + selected.length;
+  hint.title = hint.textContent;
 }
 function togglePdfExportSelectAll(cb) {
   for (const item of exportCheckboxes()) item.checked = cb.checked;
@@ -1025,7 +1023,7 @@ function exportQuery() {
     params = new URLSearchParams();
   if (!selected.length) return null;
   if (selected.length === items.length) return params;
-  const section = appData.sections.find(
+  const section = [...sectionGroups(), ...appData.sections].find(
     (s) => s.articles.length === selected.length && s.articles.every((a) => selected.includes(a.id)),
   );
   if (section) params.set('section', section.id);

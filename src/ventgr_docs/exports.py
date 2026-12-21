@@ -40,16 +40,22 @@ def selected(documentation, section="", articles=""):
     result = documentation.model_copy(deep=True)
     ids = set(filter(None, articles.split(",")))
     available = {a.id for s in result.sections for a in s.articles}
-    if ids - available or (section and section not in {s.id for s in result.sections}):
+    group = next((group for group in result.section_groups if group.id == section), None)
+    sections = set(group.sections if group else [section])
+    if ids - available or (section and not sections <= {s.id for s in result.sections}):
         raise HTTPException(404)
     if section:
-        result.sections = [s for s in result.sections if s.id == section]
+        result.sections = [s for s in result.sections if s.id in sections]
     if ids:
         for s in result.sections:
             s.articles = [a for a in s.articles if a.id in ids]
         result.sections = [s for s in result.sections if s.articles]
     if not result.sections:
         raise HTTPException(404)
+    section_ids = {s.id for s in result.sections}
+    for group in result.section_groups:
+        group.sections = [key for key in group.sections if key in section_ids]
+    result.section_groups = [group for group in result.section_groups if group.sections]
     ids = {a.id for s in result.sections for a in s.articles}
     for s in result.sections:
         group_ids = {a.navigation_group for a in s.articles}

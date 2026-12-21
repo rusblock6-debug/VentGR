@@ -723,6 +723,12 @@ function bindEditor() {
           [items[index], items[other]] = [items[other], items[index]];
         }
         pathSet(path, items);
+        if (path === 'sections' && editorState.data.section_groups) {
+          const groups = editorState.data.section_groups;
+          for (const group of groups)
+            group.sections = items.filter((section) => group.sections.includes(section.id)).map((section) => section.id);
+          pathSet('section_groups', groups.filter((group) => group.sections.length));
+        }
         if (current) {
           const si = editorState.data.sections.indexOf(current.section);
           if (si >= 0) editorSection = si;
@@ -1197,6 +1203,8 @@ function editorSectionProperties(section, path) {
         'settings',
         'book',
         'file-text',
+        'rocket',
+        'circle-play',
         'workflow',
         'gauge',
         'sigma',

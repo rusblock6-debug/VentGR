@@ -151,9 +151,14 @@ class Section(ContentModel):
     id: Identifier
     title: Text
     description: str = Field(default="", max_length=10000)
-    icon: Literal["folder", "model", "results", "settings", "book", "file-text", "workflow", "gauge", "sigma", "messages-square"] = "book"
+    icon: Literal["folder", "model", "results", "settings", "book", "file-text", "rocket", "circle-play", "workflow", "gauge", "sigma", "messages-square"] = "book"
     articles: list[Article] = Field(default_factory=list, max_length=300)
     requires: Access = Field(default_factory=Access)
+
+class SectionGroup(ContentModel):
+    id: Identifier
+    title: Text
+    sections: list[Identifier] = Field(min_length=1, max_length=50)
 
 class ChangeGroup(ContentModel):
     label: Text
@@ -234,6 +239,7 @@ class Documentation(ContentModel):
     introduction: list[Text] = Field(default_factory=list, max_length=20)
     changelog: list[Change] = Field(default_factory=list, max_length=300)
     sections: list[Section] = Field(min_length=1, max_length=50)
+    section_groups: list[SectionGroup] = Field(default_factory=list, max_length=50)
     terms: list[Term] = Field(default_factory=list, max_length=1000)
     references: list[Reference] = Field(default_factory=list, max_length=1000)
     documents: list[LibraryFile] = Field(default_factory=list, max_length=500)
@@ -248,6 +254,16 @@ class Documentation(ContentModel):
             if key in identifiers:
                 raise ValueError("Duplicate identifier: " + key)
             identifiers.add(key)
+        section_ids = {section.id for section in self.sections}
+        grouped_sections = set()
+        for group in self.section_groups:
+            add(group.id)
+            members = set(group.sections)
+            if not members <= section_ids:
+                raise ValueError("Unknown section in group")
+            if len(members) != len(group.sections) or members & grouped_sections:
+                raise ValueError("Section belongs to more than one group")
+            grouped_sections.update(members)
         for section in self.sections:
             add(section.id)
             group_ids = {group.id for group in section.navigation_groups}

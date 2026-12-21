@@ -134,6 +134,10 @@
         .sidebar-section > .toc-item-download.visible + .toc-item-menu { visibility: hidden; }
         .sidebar-link { display: block; padding: 7px 12px; margin: 1px 8px; border-radius: 6px; font-size: 13px; color: var(--doc-muted); transition: all 0.15s ease; border-left: 3px solid transparent; line-height: 1.4; cursor: pointer; text-decoration: none; }
         .sidebar-link:hover { color: var(--doc-heading); background: rgb(var(--doc-neutral-rgb) / 0.04); }
+        .sidebar-return { margin: 12px 8px 0; padding-top: 12px; border-top: 1px solid var(--doc-border); }
+        .sidebar-return-top { margin: 0 8px 12px; padding: 0 0 12px; border-top: 0; border-bottom: 1px solid var(--doc-border); }
+        .sidebar-return-link { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--doc-link); }
+        .sidebar-return-link svg { flex-shrink: 0; }
         .sidebar-link-child { display: block; padding: 5px 12px 5px 24px; margin: 1px 8px 1px 20px; border-radius: 6px; font-size: 12px; color: var(--doc-muted); transition: all 0.15s ease; border-left: 2px solid var(--doc-nav-line); position: relative; line-height: 1.4; cursor: pointer; text-decoration: none; }
         .sidebar-link-child::before { content: ''; position: absolute; left: -1px; top: 0; bottom: 0; width: 8px; border-left: 1px solid var(--doc-nav-line); border-bottom: 1px solid var(--doc-nav-line); border-bottom-left-radius: 4px; }
         .sidebar-link-child:hover { color: var(--doc-muted); background: rgb(var(--doc-neutral-rgb) / 0.03); border-left-color: rgb(var(--doc-accent-rgb) / 0.3); }
@@ -185,7 +189,7 @@
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; } }
   </style>
   <link rel="stylesheet" href="assets/css/theme.css?v=20261218-network-icons">
-<link rel="stylesheet" href="assets/css/features.css?v=20261218-action-bullets">
+<link rel="stylesheet" href="assets/css/features.css?v=20261221-error-page">
   <link rel="stylesheet" href="assets/css/pgr-controls.css?v=20261218-formula-groups">
 </head>
 <body class="bg-pgr-dark text-pgr-text font-sans flex h-screen overflow-hidden">
@@ -383,6 +387,10 @@ const normalize = function (value) {
   return String(value).toLocaleLowerCase('ru').replace(/ё/g, 'е');
 };
 const iconPaths = {
+  'circle-play': '<circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/>',
+  'arrow-left': '<path d="m12 19-7-7 7-7M5 12h14"/>',
+  rocket:
+    '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2a2 2 0 0 0-3-3Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6.05 11A22 22 0 0 1 12 15Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><circle cx="16" cy="8" r="1.5"/>',
   'file-text':
     '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
   workflow:
@@ -660,9 +668,9 @@ if (innerWidth <= 760) setSidebar(true);
   <script src="assets/vendor/jszip.min.js"></script>
   <script src="assets/vendor/docx-preview.min.js"></script>
   <script src="assets/vendor/xlsx.mini.min.js"></script>
-  <script src="assets/js/features.js?v=20261218-infinitive-actions"></script>
-  <script src="assets/js/editor.js?v=20261217-short-navigation"></script>
-  <script src="assets/js/pgr-controls.js?v=20261218-readable-previews"></script>
+  <script src="assets/js/features.js?v=20261221-hover-close"></script>
+  <script src="assets/js/editor.js?v=20261221-circle-play"></script>
+  <script src="assets/js/pgr-controls.js?v=20261221-pgr-selection"></script>
   <script>init();</script>
 </body>
 </html>

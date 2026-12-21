@@ -229,12 +229,10 @@ const {
   run('pdfPageCounts=null;pdfPageCountsRun=null;openPdfExportModal()');
   await tick();
   assert.equal(w.document.querySelector('.pdf-export-group summary .pdf-export-count').textContent, '7 стр.');
+  assert.equal(w.document.querySelectorAll('.pdf-export-item > .pdf-export-count').length, 1);
   assert.equal(
-    w.document
-      .querySelector('.pdf-export-cb[value="article-one"]')
-      .closest('label')
-      .querySelector('.pdf-export-count').textContent,
-    '4 стр.',
+    w.document.querySelector('.pdf-export-cb[value="article-one"]').closest('label').querySelector('.pdf-export-count'),
+    null,
   );
   run('closePdfExportModal()');
   w.fetch = beforeCounts;
