@@ -517,19 +517,19 @@
               "ordered": true,
               "images": [
                 {
-                  "src": "media/first-calculation-project-20261221-axono.jpg",
+                  "src": "media/guide-retake-013dbe248a.png",
                   "caption": "Проект с двумя горизонтами",
-                  "preview_src": "media/first-calculation-project-20261221-axono-detail.jpg"
+                  "preview_src": "media/guide-retake-0e699f636d.png"
                 }
               ]
             }
           ],
           "videos": [
             {
-              "src": "media/first-calculation-project-20261221-axono.mp4",
+              "src": "media/guide-retake-74a4c423e6.mp4",
               "caption": "Создание проекта и задание горизонтов",
               "tab": "Подготовка проекта",
-              "poster": "media/first-calculation-project-20261221-axono.jpg"
+              "poster": "media/guide-retake-013dbe248a.png"
             }
           ],
           "links": [
@@ -635,7 +635,7 @@
               "ordered": true,
               "images": [
                 {
-                  "src": "media/first-calculation-upper-drift-20261221-axono.jpg",
+                  "src": "media/guide-retake-62446ef389.png",
                   "caption": "Магистральный штрек горизонта −680 м"
                 }
               ]
@@ -663,7 +663,7 @@
               "ordered": true,
               "images": [
                 {
-                  "src": "media/first-calculation-network-20261221-axono.jpg",
+                  "src": "media/guide-retake-bb82a50bb7.png",
                   "caption": "Выработки нижнего горизонта после построения"
                 }
               ]
@@ -671,10 +671,10 @@
           ],
           "videos": [
             {
-              "src": "media/first-calculation-network-20261221-axono.mp4",
+              "src": "media/guide-retake-c7e6c981a1.mp4",
               "caption": "Построение всех двенадцати ветвей по координатам",
               "tab": "Построение сети",
-              "poster": "media/first-calculation-network-20261221-axono.jpg"
+              "poster": "media/guide-retake-bb82a50bb7.png"
             }
           ],
           "links": [
@@ -756,9 +756,9 @@
               "ordered": true,
               "images": [
                 {
-                  "src": "media/first-calculation-equipment-20261221-axono.jpg",
+                  "src": "media/guide-retake-1d3808f53a.png",
                   "caption": "ВОД-30 с углом лопаток 40° на южном стволе",
-                  "preview_src": "media/first-calculation-equipment-20261221-axono-detail.jpg"
+                  "preview_src": "media/guide-retake-eb1d09e8ff.png"
                 }
               ]
             },
@@ -809,10 +809,10 @@
           ],
           "videos": [
             {
-              "src": "media/first-calculation-equipment-20261221-axono.mp4",
+              "src": "media/guide-retake-801ee95428.mp4",
               "caption": "Сечения стволов и выработок, ВОД-30, вентиляционная дверь и привязка горизонтов",
               "tab": "Параметры и оборудование",
-              "poster": "media/first-calculation-equipment-20261221-axono.jpg"
+              "poster": "media/guide-retake-1d3808f53a.png"
             }
           ],
           "links": [
@@ -843,9 +843,9 @@
               "ordered": true,
               "images": [
                 {
-                  "src": "media/first-calculation-diagnostics-20261221-axono.jpg",
+                  "src": "media/guide-retake-486ba32722.png",
                   "caption": "Результаты диагностики",
-                  "preview_src": "media/first-calculation-diagnostics-20261221-axono-detail.jpg"
+                  "preview_src": "media/guide-retake-c4af47a04a.png"
                 }
               ]
             },
@@ -906,9 +906,9 @@
               },
               "images": [
                 {
-                  "src": "media/first-calculation-results-20261221-axono.jpg",
+                  "src": "media/guide-retake-44670ca775.png",
                   "caption": "Результаты воздухораспределения",
-                  "preview_src": "media/first-calculation-results-20261221-axono-detail.jpg"
+                  "preview_src": "media/guide-retake-342a701062.png"
                 }
               ]
             },
@@ -937,10 +937,10 @@
           ],
           "videos": [
             {
-              "src": "media/first-calculation-results-20261221-axono.mp4",
+              "src": "media/guide-retake-3724c48af9.mp4",
               "caption": "Диагностика, запуск расчёта, таблица результатов и пояснения к красным статусам",
               "tab": "Расчёт и результаты",
-              "poster": "media/first-calculation-results-20261221-axono.jpg"
+              "poster": "media/guide-retake-44670ca775.png"
             }
           ],
           "links": [
@@ -1006,9 +1006,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-login.png",
+                  "src": "media/general-guide-30e602320d.png",
                   "caption": "Поля страницы входа",
-                  "preview_src": "media/guide-20261216-detail-30e602320d6a.png"
+                  "preview_src": "media/general-guide-23d1173a10.png"
                 }
               ],
               "images_export_only": false,
@@ -1047,7 +1047,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-login.mp4",
+              "src": "media/general-guide-55cbd66e50.mp4",
               "caption": "Вход в систему",
               "tab": "",
               "poster": ""
@@ -1087,9 +1087,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-projects.png",
+                  "src": "media/general-guide-1bb38c96b9.png",
                   "caption": "Поиск среди проектов",
-                  "preview_src": "media/guide-20261216-detail-1bb38c96b9e6.png"
+                  "preview_src": "media/general-guide-0c2823772a.png"
                 }
               ],
               "images_export_only": false,
@@ -1110,9 +1110,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-projects-list.png",
+                  "src": "media/general-guide-3cade5f426.png",
                   "caption": "Проекты в представлении «Список»",
-                  "preview_src": "media/guide-20261216-detail-3cade5f4262a.png"
+                  "preview_src": "media/general-guide-f7697c737a.png"
                 }
               ],
               "images_export_only": false,
@@ -1133,9 +1133,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-projects-sort.png",
+                  "src": "media/general-guide-6e7c9d62ad.png",
                   "caption": "Выбор порядка проектов",
-                  "preview_src": "media/guide-20261216-detail-6e7c9d62ad07.png"
+                  "preview_src": "media/general-guide-0254536608.png"
                 }
               ],
               "images_export_only": false,
@@ -1174,7 +1174,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-gallery-basic-20261216.mp4",
+              "src": "media/general-guide-ed6e0a8a38.mp4",
               "caption": "Поиск проекта, выбор представления и открытие",
               "tab": "",
               "poster": ""
@@ -1215,9 +1215,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-create-basic-20261216.png",
+                  "src": "media/general-guide-7750313ebe.png",
                   "caption": "Новый проект с начальной структурой",
-                  "preview_src": "media/guide-20261216-detail-7750313ebe75.png"
+                  "preview_src": "media/general-guide-4f869aa4b9.png"
                 }
               ],
               "images_export_only": false,
@@ -1294,13 +1294,13 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-create-basic-20261216.mp4",
+              "src": "media/general-guide-4371a88cb6.mp4",
               "caption": "Создание проекта",
               "tab": "Создание",
               "poster": ""
             },
             {
-              "src": "media/general-20261208-save-basic-20261216.mp4",
+              "src": "media/general-guide-649f595f5c.mp4",
               "caption": "Название и сохранение проекта",
               "tab": "Сохранение",
               "poster": ""
@@ -1361,9 +1361,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-name-basic-20261216.png",
+                  "src": "media/general-guide-d02692f5ed.png",
                   "caption": "Изменение наименования рудника",
-                  "preview_src": "media/guide-20261216-detail-d02692f5eda2.png"
+                  "preview_src": "media/general-guide-9a9175d0b1.png"
                 }
               ],
               "images_export_only": false,
@@ -1405,9 +1405,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-info-basic-20261216.png",
+                  "src": "media/general-guide-67ceec76d4.png",
                   "caption": "Сведения об открытом проекте",
-                  "preview_src": "media/guide-20261216-detail-67ceec76d41b.png"
+                  "preview_src": "media/general-guide-040ddb3e1a.png"
                 }
               ],
               "images_export_only": false,
@@ -1431,7 +1431,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-save-basic-20261216.mp4",
+              "src": "media/general-guide-649f595f5c.mp4",
               "caption": "Изменение названия в свойствах, сохранение и сведения",
               "tab": "",
               "poster": ""
@@ -1472,9 +1472,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-actions.png",
+                  "src": "media/general-guide-1a10d097d1.png",
                   "caption": "Меню действий с проектом",
-                  "preview_src": "media/guide-20261216-detail-1a10d097d14c.png"
+                  "preview_src": "media/general-guide-fcdc73f57c.png"
                 }
               ],
               "images_export_only": false,
@@ -1498,9 +1498,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-deleted.png",
+                  "src": "media/general-guide-b4b1b15b0f.png",
                   "caption": "Удалённый проект и команда восстановления",
-                  "preview_src": "media/guide-20261216-detail-b4b1b15b0fba.png"
+                  "preview_src": "media/general-guide-b156b0c5c7.png"
                 }
               ],
               "images_export_only": false,
@@ -1541,7 +1541,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-delete.mp4",
+              "src": "media/general-guide-c64cf2fae7.mp4",
               "caption": "Удаление и восстановление проекта",
               "tab": "",
               "poster": ""
@@ -1580,9 +1580,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-save-basic-20261216.png",
+                  "src": "media/general-guide-c27f0c7d25.png",
                   "caption": "Команда «Сохранить» в меню «Проект»",
-                  "preview_src": "media/guide-20261216-detail-c27f0c7d2554.png"
+                  "preview_src": "media/general-guide-6370e17b18.png"
                 }
               ],
               "images_export_only": false,
@@ -1626,7 +1626,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-save-basic-20261216.mp4",
+              "src": "media/general-guide-649f595f5c.mp4",
               "caption": "Сохранение проекта через меню «Проект»",
               "tab": "",
               "poster": ""
@@ -1666,9 +1666,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-draft-status-basic-20261216.png",
+                  "src": "media/general-guide-11607cd6f0.png",
                   "caption": "Отметка о сохранении черновика",
-                  "preview_src": "media/guide-20261216-detail-11607cd6f076.png"
+                  "preview_src": "media/general-guide-a78fc657bb.png"
                 }
               ],
               "images_export_only": false,
@@ -1691,9 +1691,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-draft-recovery-basic-20261216.png",
+                  "src": "media/general-guide-b089d114c7.png",
                   "caption": "Повторное открытие проекта с черновиком",
-                  "preview_src": "media/guide-20261216-detail-b089d114c761.png"
+                  "preview_src": "media/general-guide-2e8d406198.png"
                 }
               ],
               "images_export_only": false,
@@ -1736,7 +1736,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-drafts-basic-20261216.mp4",
+              "src": "media/general-guide-102d5442be.mp4",
               "caption": "Черновик, повторное открытие и сохранение",
               "tab": "",
               "poster": ""
@@ -1777,9 +1777,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-conflict-copy-basic-20261216.png",
+                  "src": "media/general-guide-481e80aa88.png",
                   "caption": "Скачивание копии правок при конфликте",
-                  "preview_src": "media/guide-20261216-detail-481e80aa8854.png"
+                  "preview_src": "media/general-guide-41ceeaf1c0.png"
                 }
               ],
               "images_export_only": false,
@@ -1823,7 +1823,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-conflict-basic-20261216.mp4",
+              "src": "media/general-guide-2618f8cbe6.mp4",
               "caption": "Конфликт версий, скачивание копии и подтверждение замены",
               "tab": "",
               "poster": ""
@@ -1865,9 +1865,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-export-basic-20261216.png",
+                  "src": "media/general-guide-25ad58647d.png",
                   "caption": "Проект, выгруженный в файл",
-                  "preview_src": "media/guide-20261216-detail-25ad58647d9a.png"
+                  "preview_src": "media/general-guide-f8533ac4ec.png"
                 }
               ],
               "images_export_only": false,
@@ -1890,9 +1890,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-file-picked.png",
+                  "src": "media/general-guide-60d88e17a4.png",
                   "caption": "Выбранный файл проекта",
-                  "preview_src": "media/guide-20261216-detail-60d88e17a477.png"
+                  "preview_src": "media/general-guide-518027e05d.png"
                 }
               ],
               "images_export_only": false,
@@ -1917,7 +1917,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-files-basic-20261216.mp4",
+              "src": "media/general-guide-files-final.mp4",
               "caption": "Выгрузка проекта и открытие файла JSON",
               "tab": "",
               "poster": ""
@@ -1957,9 +1957,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-erp-picked.png",
+                  "src": "media/general-guide-fc81b52918.png",
                   "caption": "Файл ERP в окне импорта",
-                  "preview_src": "media/guide-20261216-detail-fc81b5291873.png"
+                  "preview_src": "media/general-guide-59b9f1e64c.png"
                 }
               ],
               "images_export_only": false,
@@ -1983,9 +1983,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-erp-preview.png",
+                  "src": "media/general-guide-7b02ec7232.png",
                   "caption": "Распознанные элементы и источник сопротивлений",
-                  "preview_src": "media/guide-20261216-detail-7b02ec723207.png"
+                  "preview_src": "media/general-guide-c16c384914.png"
                 }
               ],
               "images_export_only": false,
@@ -2028,9 +2028,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-erp-log.png",
+                  "src": "media/general-guide-c97de18b84.png",
                   "caption": "Сообщения обработки файла ERP",
-                  "preview_src": "media/guide-20261216-detail-c97de18b8454.png"
+                  "preview_src": "media/general-guide-83a05ff3a0.png"
                 }
               ],
               "images_export_only": false,
@@ -2055,7 +2055,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-erp-result-basic-20261216.png",
+                  "src": "media/general-guide-2c848214d3.png",
                   "caption": "Окно проекта после импорта ERP",
                   "preview_src": ""
                 }
@@ -2082,7 +2082,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-import-basic-20261216.mp4",
+              "src": "media/general-guide-2985eed9a7.mp4",
               "caption": "Проверка файла ERP и импорт схемы",
               "tab": "",
               "poster": ""
@@ -2124,9 +2124,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-import-report-basic-20261216.png",
+                  "src": "media/general-guide-91c32a3409.png",
                   "caption": "Отчёт импорта проекта",
-                  "preview_src": "media/guide-20261216-detail-91c32a340924.png"
+                  "preview_src": "media/general-guide-b0e06325dc.png"
                 }
               ],
               "images_export_only": false,
@@ -2188,7 +2188,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-report-documents-basic-20261216.mp4",
+              "src": "media/general-guide-723e6c8ee2.mp4",
               "caption": "Просмотр отчёта импорта",
               "tab": "",
               "poster": ""
@@ -2230,7 +2230,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-project-open-basic-20261216.png",
+                  "src": "media/general-guide-04709da6c9.png",
                   "caption": "Вкладки и панели окна проекта",
                   "preview_src": ""
                 }
@@ -2315,7 +2315,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-panels-basic-20261216-readable.mp4",
+              "src": "media/general-guide-68d9a17037.mp4",
               "caption": "Панели и окно справочника в окне проекта",
               "tab": "",
               "poster": ""
@@ -2356,9 +2356,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-tree-search-basic-20261216.png",
+                  "src": "media/general-guide-4727f84411.png",
                   "caption": "Поиск ветвей в структуре рудника",
-                  "preview_src": "media/guide-20261216-detail-4727f844112d.png"
+                  "preview_src": "media/general-guide-38e8144405.png"
                 }
               ],
               "images_export_only": false,
@@ -2379,9 +2379,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-tree-focus-basic-20261216.png",
+                  "src": "media/general-guide-a787ff5833.png",
                   "caption": "Переход к найденной ветви",
-                  "preview_src": "media/guide-20261216-detail-a787ff58332c.png"
+                  "preview_src": "media/general-guide-097160347d.png"
                 }
               ],
               "images_export_only": false,
@@ -2404,7 +2404,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-navigation-fit-basic-20261216.png",
+                  "src": "media/general-guide-8e26ff9d55.png",
                   "caption": "Команда показа всей схемы",
                   "preview_src": ""
                 }
@@ -2427,9 +2427,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-navigation-scale-basic-20261216.png",
+                  "src": "media/general-guide-10c7d3a0cb.png",
                   "caption": "Выбор масштаба схемы",
-                  "preview_src": "media/guide-20261216-detail-10c7d3a0cb96.png"
+                  "preview_src": "media/general-guide-28f8635abf.png"
                 }
               ],
               "images_export_only": false,
@@ -2452,9 +2452,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/guide-20261216-tree-type-menu.png",
+                  "src": "media/general-guide-a85b6bd00f.png",
                   "caption": "Типы элементов в структуре рудника",
-                  "preview_src": "media/guide-20261216-detail-a85b6bd00fe3.png"
+                  "preview_src": "media/general-guide-1d01b3f8f5.png"
                 }
               ],
               "images_export_only": false,
@@ -2478,9 +2478,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/guide-20261216-tree-object-hidden.png",
+                  "src": "media/general-guide-236b0be64b.png",
                   "caption": "Скрытый на схеме объект в дереве",
-                  "preview_src": "media/guide-20261216-detail-236b0be64b77.png"
+                  "preview_src": "media/general-guide-2b032f8d6e.png"
                 }
               ],
               "images_export_only": false,
@@ -2505,7 +2505,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-navigation-basic-20261216-readable.mp4",
+              "src": "media/general-guide-8c24c4a6ca.mp4",
               "caption": "Поиск ветви и изменение масштаба",
               "tab": "",
               "poster": ""
@@ -2545,7 +2545,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-view-axono-basic-20261216.png",
+                  "src": "media/general-guide-069b33e937.png",
                   "caption": "Аксонометрия схемы",
                   "preview_src": ""
                 }
@@ -2589,7 +2589,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-views-basic-20261216.mp4",
+              "src": "media/general-guide-86eb4e384e.mp4",
               "caption": "Переключение проекций одной схемы",
               "tab": "",
               "poster": ""
@@ -2629,9 +2629,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-view-menu-basic-20261216.png",
+                  "src": "media/general-guide-0cfdeba6b4.png",
                   "caption": "Слои и размеры элементов в меню вида",
-                  "preview_src": "media/guide-20261216-detail-0cfdeba6b416.png"
+                  "preview_src": "media/general-guide-63ed747c93.png"
                 }
               ],
               "images_export_only": false,
@@ -2655,7 +2655,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-layers-schematic-basic-20261216.png",
+                  "src": "media/general-guide-181a10d4ce.png",
                   "caption": "Отображение элементов в режиме «Схема»",
                   "preview_src": ""
                 }
@@ -2680,7 +2680,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-grid-settings-basic-20261216.png",
+                  "src": "media/general-guide-66929de48e.png",
                   "caption": "Показ координатной сетки",
                   "preview_src": ""
                 }
@@ -2704,7 +2704,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-layers-basic-20261216.mp4",
+              "src": "media/general-guide-5c0e1d7a88.mp4",
               "caption": "Настройка слоёв, размеров элементов и сетки",
               "tab": "",
               "poster": ""
@@ -2746,9 +2746,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-3d-menu-basic-20261216.png",
+                  "src": "media/general-guide-860a64627e.png",
                   "caption": "Параметры вида 3D",
-                  "preview_src": "media/guide-20261216-detail-860a64627e47.png"
+                  "preview_src": "media/general-guide-fa4de3a9b4.png"
                 }
               ],
               "images_export_only": false,
@@ -2789,9 +2789,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-3d-views-basic-20261216.png",
+                  "src": "media/general-guide-be4cd0b1c3.png",
                   "caption": "Сохранение текущего вида",
-                  "preview_src": "media/guide-20261216-detail-be4cd0b1c373.png"
+                  "preview_src": "media/general-guide-3dc1b2f703.png"
                 }
               ],
               "images_export_only": false,
@@ -2814,9 +2814,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-3d-bookmark-basic-20261216.png",
+                  "src": "media/general-guide-8346c3debd.png",
                   "caption": "Сохранённый ракурс в меню «Виды»",
-                  "preview_src": "media/guide-20261216-detail-8346c3debd07.png"
+                  "preview_src": "media/general-guide-6a357f19d5.png"
                 }
               ],
               "images_export_only": false,
@@ -2860,7 +2860,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-3d-control-basic-20261216-readable.mp4",
+              "src": "media/general-guide-d57717492e.mp4",
               "caption": "Параметры отображения вида 3D",
               "tab": "",
               "poster": ""
@@ -2900,9 +2900,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-selection-one-basic-20261216.png",
+                  "src": "media/general-guide-595b36cd1e.png",
                   "caption": "Свойства одной ветви",
-                  "preview_src": "media/guide-20261216-detail-595b36cd1ede.png"
+                  "preview_src": "media/general-guide-04ac6f983a.png"
                 }
               ],
               "images_export_only": false,
@@ -2925,9 +2925,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-selection-many-basic-20261216.png",
+                  "src": "media/general-guide-ed4a17a7f0.png",
                   "caption": "Свойства нескольких выделенных ветвей",
-                  "preview_src": "media/guide-20261216-detail-ed4a17a7f0b4.png"
+                  "preview_src": "media/general-guide-e4414de8fc.png"
                 }
               ],
               "images_export_only": false,
@@ -2950,9 +2950,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-selection-context-basic-20261216.png",
+                  "src": "media/general-guide-c3a41944b3.png",
                   "caption": "Контекстная вкладка «Ветви»",
-                  "preview_src": "media/guide-20261216-detail-c3a41944b3ec.png"
+                  "preview_src": "media/general-guide-ef1915cfa2.png"
                 }
               ],
               "images_export_only": false,
@@ -3030,7 +3030,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-selection-basic-20261216.mp4",
+              "src": "media/general-guide-ebdc750a78.mp4",
               "caption": "Выделение одной и нескольких ветвей",
               "tab": "",
               "poster": ""
@@ -3072,7 +3072,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-undo-result-basic-20261216.png",
+                  "src": "media/general-guide-8f8778abe0.png",
                   "caption": "Проект после отмены действия",
                   "preview_src": ""
                 }
@@ -3097,9 +3097,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-undo-journal-basic-20261216.png",
+                  "src": "media/general-guide-210170556f.png",
                   "caption": "Журнал действий открытого проекта",
-                  "preview_src": "media/guide-20261216-detail-210170556fd1.png"
+                  "preview_src": "media/general-guide-59b8e06c19.png"
                 }
               ],
               "images_export_only": false,
@@ -3160,7 +3160,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-history-basic-20261216.mp4",
+              "src": "media/general-guide-84d0740784.mp4",
               "caption": "Отмена действия, повтор и журнал действий",
               "tab": "",
               "poster": ""
@@ -3199,7 +3199,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-panel-collapsed-basic-20261216.png",
+                  "src": "media/general-guide-05f8f9ff35.png",
                   "caption": "Свёрнутая панель «Свойства»",
                   "preview_src": ""
                 }
@@ -3260,7 +3260,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-ribbon-collapsed-basic-20261216.png",
+                  "src": "media/general-guide-d1761cd473.png",
                   "caption": "Свёрнутая панель инструментов",
                   "preview_src": ""
                 }
@@ -3286,9 +3286,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-floating-window-basic-20261216.png",
+                  "src": "media/general-guide-aef8088261.png",
                   "caption": "Плавающее окно справочника",
-                  "preview_src": "media/guide-20261216-detail-aef808826115.png"
+                  "preview_src": "media/general-guide-30626193b2.png"
                 }
               ],
               "images_export_only": false,
@@ -3333,7 +3333,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-panels-basic-20261216-readable.mp4",
+              "src": "media/general-guide-68d9a17037.mp4",
               "caption": "Сворачивание панелей и открытие окна справочника",
               "tab": "",
               "poster": ""
@@ -3374,9 +3374,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-refbook-pipes-basic-20261216.png",
+                  "src": "media/general-guide-3bf57bcd56.png",
                   "caption": "Справочник «Трубы»",
-                  "preview_src": "media/general-20261209-refbook-pipes-controls.png"
+                  "preview_src": "media/general-guide-a594a83114.png"
                 }
               ],
               "images_export_only": false,
@@ -3419,9 +3419,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-refbook-new-row-basic-20261216.png",
+                  "src": "media/general-guide-1baff67c36.png",
                   "caption": "Новая строка справочника",
-                  "preview_src": "media/guide-20261216-detail-1baff67c36e5.png"
+                  "preview_src": "media/general-guide-f1f04b7766.png"
                 }
               ],
               "images_export_only": false,
@@ -3449,9 +3449,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/audit-20261218-refbook-edit.png",
+                  "src": "media/general-guide-96d998faa2.png",
                   "caption": "Карандаш у сохранённой записи справочника",
-                  "preview_src": "media/audit-20261218-refbook-edit-detail.png"
+                  "preview_src": "media/general-guide-94b554d952.png"
                 }
               ],
               "images_export_only": false,
@@ -3475,9 +3475,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-refbook-catalog-picker-basic-20261216.png",
+                  "src": "media/general-guide-3cceece7b4.png",
                   "caption": "Выбор записей каталога для справочника",
-                  "preview_src": "media/guide-20261216-detail-3cceece7b44e.png"
+                  "preview_src": "media/general-guide-3ab901fbd2.png"
                 }
               ],
               "images_export_only": false,
@@ -3522,7 +3522,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-refbook-basic-20261216-readable.mp4",
+              "src": "media/general-guide-bf490cd4d1.mp4",
               "caption": "Открытие справочника, новая строка и выбор из каталога",
               "tab": "",
               "poster": ""
@@ -3590,9 +3590,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-refbook-apply-branches-basic-20261216.png",
+                  "src": "media/general-guide-7f238b302f.png",
                   "caption": "Обновление ветвей проекта из справочников",
-                  "preview_src": "media/guide-20261216-detail-7f238b302f9b.png"
+                  "preview_src": "media/general-guide-5e8a778d44.png"
                 }
               ],
               "images_export_only": false,
@@ -3615,9 +3615,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-refbook-apply-norms-basic-20261216.png",
+                  "src": "media/general-guide-5550da9eb6.png",
                   "caption": "Применение норм к расчёту",
-                  "preview_src": "media/guide-20261216-detail-5550da9eb637.png"
+                  "preview_src": "media/general-guide-95b68f7194.png"
                 }
               ],
               "images_export_only": false,
@@ -3661,7 +3661,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-refbook-apply-basic-20261216.mp4",
+              "src": "media/general-guide-1a75c66fad.mp4",
               "caption": "Применение значений справочников к проекту",
               "tab": "",
               "poster": ""
@@ -3703,7 +3703,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-catalogs.png",
+                  "src": "media/general-guide-325212c6c6.png",
                   "caption": "Каталоги на странице «Настройки»",
                   "preview_src": ""
                 }
@@ -3728,9 +3728,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-catalog-pipes.png",
+                  "src": "media/general-guide-62283b7cca.png",
                   "caption": "Каталог «Трубы»",
-                  "preview_src": "media/guide-20261216-detail-62283b7cca43.png"
+                  "preview_src": "media/general-guide-015b143d80.png"
                 }
               ],
               "images_export_only": false,
@@ -3751,9 +3751,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-catalog-search.png",
+                  "src": "media/general-guide-9da8da791d.png",
                   "caption": "Поиск записи в каталоге",
-                  "preview_src": "media/guide-20261216-detail-9da8da791d4a.png"
+                  "preview_src": "media/general-guide-7248233620.png"
                 }
               ],
               "images_export_only": false,
@@ -3816,7 +3816,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-catalog-readable.mp4",
+              "src": "media/general-guide-0ed95aebd8.mp4",
               "caption": "Выбор каталога и поиск записи",
               "tab": "",
               "poster": ""
@@ -3857,9 +3857,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-refbook-excel-basic-20261216.png",
+                  "src": "media/general-guide-d042ca3e06.png",
                   "caption": "Команды обмена справочником через Excel",
-                  "preview_src": "media/guide-20261216-detail-d042ca3e06d6.png"
+                  "preview_src": "media/general-guide-ea3d0592e1.png"
                 }
               ],
               "images_export_only": false,
@@ -3922,9 +3922,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-refbook-excel-preview-basic-20261216.png",
+                  "src": "media/general-guide-c887aa5aae.png",
                   "caption": "Предпросмотр импорта файла Excel",
-                  "preview_src": "media/guide-20261216-detail-c887aa5aae37.png"
+                  "preview_src": "media/general-guide-919c403c7f.png"
                 }
               ],
               "images_export_only": false,
@@ -3969,7 +3969,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261208-excel-basic-20261216-readable.mp4",
+              "src": "media/general-guide-1a0db1e62a.mp4",
               "caption": "Выгрузка справочника, шаблон и проверка файла Excel",
               "tab": "",
               "poster": ""
@@ -4230,9 +4230,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-print-settings-basic-20261216.png",
+                  "src": "media/general-guide-1bfe0d1f11.png",
                   "caption": "Окно «Печать схемы»",
-                  "preview_src": "media/guide-20261216-detail-1bfe0d1f110b.png"
+                  "preview_src": "media/general-guide-b90e663b58.png"
                 }
               ],
               "images_export_only": false,
@@ -4293,9 +4293,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-print-fit-basic-20261216.png",
+                  "src": "media/general-guide-91d4da7f2b.png",
                   "caption": "Схема, вписанная в альбомный лист",
-                  "preview_src": "media/guide-20261216-detail-91d4da7f2b4f.png"
+                  "preview_src": "media/general-guide-2e1761658e.png"
                 }
               ],
               "images_export_only": false,
@@ -4375,7 +4375,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-print-basic-20261216-readable.mp4",
+              "src": "media/general-guide-899905563b.mp4",
               "caption": "Размещение схемы на листе и сохранение PDF",
               "tab": "",
               "poster": ""
@@ -4414,7 +4414,7 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-png-view-basic-20261216.png",
+                  "src": "media/general-guide-8f01184a00.png",
                   "caption": "Схема перед выгрузкой изображения",
                   "preview_src": ""
                 }
@@ -4437,9 +4437,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/general-20261208-png-command-basic-20261216.png",
+                  "src": "media/general-guide-cd1de256d8.png",
                   "caption": "Команда «Экспорт PNG»",
-                  "preview_src": "media/guide-20261216-detail-cd1de256d804.png"
+                  "preview_src": "media/general-guide-aa1504d05e.png"
                 }
               ],
               "images_export_only": false,
@@ -4464,7 +4464,7 @@
           "images_export_only": false,
           "videos": [
             {
-              "src": "media/general-20261210-png-basic-20261216.mp4",
+              "src": "media/general-guide-b40998a7ed.mp4",
               "caption": "Настройка вида и выгрузка PNG",
               "tab": "",
               "poster": ""
@@ -4504,9 +4504,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/audit-20261218-hotkey-navigation.png",
+                  "src": "media/general-guide-abcaaa7565.png",
                   "caption": "Раздел «Горячие клавиши» в настройках",
-                  "preview_src": "media/audit-20261218-hotkey-navigation-detail.png"
+                  "preview_src": "media/general-guide-44a623e42e.png"
                 }
               ],
               "images_export_only": false,
@@ -4529,9 +4529,9 @@
               "text": "",
               "images": [
                 {
-                  "src": "media/audit-20261218-hotkey-input.png",
+                  "src": "media/general-guide-2f275d7c3f.png",
                   "caption": "Поле ввода сочетаний команды",
-                  "preview_src": "media/audit-20261218-hotkey-input-detail.png"
+                  "preview_src": "media/general-guide-ff820df507.png"
                 }
               ],
               "images_export_only": false,
@@ -5700,7 +5700,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-levels-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-071aacd663.mp4",
                 "caption": "Горизонты",
                 "tab": "",
                 "poster": ""
@@ -5722,9 +5722,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-level-menu-basic-20261216.png",
+                    "src": "media/guide-retake-0d69fda789.png",
                     "caption": "Меню создания горизонта и участка",
-                    "preview_src": "media/guide-20261216-detail-0d69fda789ad.png"
+                    "preview_src": "media/guide-retake-6ce45d36bb.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5756,9 +5756,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-t02_level_props-basic-20261216.png",
+                    "src": "media/guide-retake-4ff46b9876.png",
                     "caption": "Наименование и высотная отметка горизонта",
-                    "preview_src": "media/guide-20261216-detail-4ff46b98763e.png"
+                    "preview_src": "media/guide-retake-ed128f6613.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5792,9 +5792,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-level-delete.png",
+                    "src": "media/guide-retake-c08e167b97.png",
                     "caption": "Удаление горизонта с дочерними элементами",
-                    "preview_src": "media/guide-20261216-detail-c08e167b97eb.png"
+                    "preview_src": "media/guide-retake-7798cf666f.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5851,7 +5851,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-districts-basic-20261216-cursor-fixed.mp4",
+                "src": "media/guide-retake-d159bdc237.mp4",
                 "caption": "Участки и принадлежность ветвей",
                 "tab": "",
                 "poster": ""
@@ -5873,9 +5873,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-district-video-basic-20261216.png",
+                    "src": "media/guide-retake-366ae8994c.png",
                     "caption": "Новый участок в структуре рудника",
-                    "preview_src": "media/guide-20261216-detail-366ae8994c29.png"
+                    "preview_src": "media/guide-retake-eb312b1fec.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5910,14 +5910,14 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-district-bind-basic-20261216.png",
+                    "src": "media/guide-retake-63dc58b7a3.png",
                     "caption": "Команда привязки выделенных ветвей к участку",
-                    "preview_src": "media/guide-20261216-detail-63dc58b7a313.png"
+                    "preview_src": "media/guide-retake-6e2987c107.png"
                   },
                   {
-                    "src": "media/model-20261209-district-bound-basic-20261216.png",
+                    "src": "media/guide-retake-caedd67787.png",
                     "caption": "Ветвь в составе выбранного участка",
-                    "preview_src": "media/guide-20261216-detail-caedd67787d1.png"
+                    "preview_src": "media/guide-retake-dd57d6cab2.png"
                   }
                 ],
                 "images_export_only": false,
@@ -5950,9 +5950,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-district-delete.png",
+                    "src": "media/guide-retake-70c313f21a.png",
                     "caption": "Подтверждение удаления участка",
-                    "preview_src": "media/guide-20261216-detail-70c313f21aa0.png"
+                    "preview_src": "media/guide-retake-37f12907fe.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6007,7 +6007,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-profile-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-6ad238329b.mp4",
                 "caption": "Сечение ветви из справочника",
                 "tab": "",
                 "poster": ""
@@ -6029,9 +6029,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-t19_section-basic-20261216.png",
+                    "src": "media/guide-retake-720d124880.png",
                     "caption": "Выбор сечения в свойствах ветви",
-                    "preview_src": "media/guide-20261216-detail-720d124880b3.png"
+                    "preview_src": "media/guide-retake-24053ceca6.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6126,7 +6126,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-branch.mp4",
+                "src": "media/guide-retake-a5c31d4cc8.mp4",
                 "caption": "Построение ветви в аксонометрии",
                 "tab": "",
                 "poster": ""
@@ -6235,9 +6235,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/audit-20261218-branch-name.png",
+                    "src": "media/guide-retake-701cf44bce.png",
                     "caption": "Наименование созданной ветви",
-                    "preview_src": "media/audit-20261218-branch-name-detail.png"
+                    "preview_src": "media/guide-retake-808a82196d.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6264,9 +6264,9 @@
               "ordered": false,
               "table": null,
               "image": {
-                "src": "media/model-20261209-t15_rename-basic-20261216.png",
+                "src": "media/guide-retake-435d3bb4d3.png",
                 "caption": "Наименование ветви в свойствах",
-                "preview_src": "media/guide-20261216-detail-435d3bb4d308.png"
+                "preview_src": "media/guide-retake-53beb7bdc8.png"
               },
               "video": null,
               "step": null
@@ -6342,7 +6342,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-chain.mp4",
+                "src": "media/guide-retake-dcc9393b89.mp4",
                 "caption": "Последовательное построение ветвей в аксонометрии",
                 "tab": "",
                 "poster": ""
@@ -6471,7 +6471,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261209-coordinates-basic-20261216.mp4",
+                "src": "media/guide-retake-d16c6fc09b.mp4",
                 "caption": "Ветвь по координатам",
                 "tab": "",
                 "poster": ""
@@ -6493,9 +6493,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-t04_coords-basic-20261216.png",
+                    "src": "media/guide-retake-4a051f6735.png",
                     "caption": "Наименование и координаты узлов ветви",
-                    "preview_src": "media/guide-20261216-detail-4a051f6735e6.png"
+                    "preview_src": "media/guide-retake-90b57d2a35.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6609,7 +6609,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-shaft-create.mp4",
+                "src": "media/guide-retake-e1d7fe0386.mp4",
                 "caption": "Построение ствола и проверка координат",
                 "tab": "Построение",
                 "poster": ""
@@ -6624,7 +6624,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-shaft-type.mp4",
+                "src": "media/guide-retake-dbe62e8b98.mp4",
                 "caption": "Выбор типа и проверка сечения ствола",
                 "tab": "Тип и сечение",
                 "poster": ""
@@ -6677,9 +6677,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-shaft-target.png",
+                    "src": "media/guide-retake-24ad078ad3.png",
                     "caption": "Выбор второго горизонта ствола",
-                    "preview_src": "media/guide-20261216-detail-24ad078ad304.png"
+                    "preview_src": "media/guide-retake-500cd16cf4.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6706,9 +6706,9 @@
               "ordered": false,
               "table": null,
               "image": {
-                "src": "media/guide-20261216-media-shaft-coordinates-new.png",
+                "src": "media/guide-retake-70b29a3c82.png",
                 "caption": "Координаты концов и длина ствола 100 м",
-                "preview_src": "media/guide-20261216-media-shaft-coordinates-new-detail.png"
+                "preview_src": "media/guide-retake-09d3bec62c.png"
               },
               "video": null,
               "step": null
@@ -6728,14 +6728,14 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-shaft-type-list-new.png",
+                    "src": "media/guide-retake-b4a1c2574d.png",
                     "caption": "Тип с признаком «Является стволом»",
-                    "preview_src": "media/guide-20261216-media-shaft-type-list-new-detail.png"
+                    "preview_src": "media/guide-retake-445df1c437.png"
                   },
                   {
-                    "src": "media/guide-20261216-media-shaft-profile-new.png",
+                    "src": "media/guide-retake-eb6237c724.png",
                     "caption": "Круглое сечение созданного ствола",
-                    "preview_src": "media/guide-20261216-media-shaft-profile-new-detail.png"
+                    "preview_src": "media/guide-retake-089cf6da04.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6797,7 +6797,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-surface.mp4",
+                "src": "media/guide-retake-a338ebe273.mp4",
                 "caption": "Связь внешнего узла с атмосферой",
                 "tab": "",
                 "poster": ""
@@ -6819,9 +6819,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-shaft-coordinates-new.png",
+                    "src": "media/guide-retake-70b29a3c82.png",
                     "caption": "Подземная отметка и отметка выхода на поверхность",
-                    "preview_src": "media/guide-20261216-media-shaft-coordinates-new-detail.png"
+                    "preview_src": "media/guide-retake-09d3bec62c.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6855,9 +6855,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-surface-atmosphere-yes.png",
+                    "src": "media/guide-retake-a50b758b06.png",
                     "caption": "Связь с атмосферой и температура атмосферы 15 °C",
-                    "preview_src": "media/guide-20261216-media-surface-atmosphere-yes-detail.png"
+                    "preview_src": "media/guide-retake-523f359130.png"
                   }
                 ],
                 "images_export_only": false,
@@ -6943,7 +6943,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-junction.mp4",
+                "src": "media/guide-retake-e7d553e7c7.mp4",
                 "caption": "Примыкание к середине ветви в аксонометрии",
                 "tab": "",
                 "poster": ""
@@ -7131,7 +7131,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-nodes.mp4",
+                "src": "media/guide-retake-c07214e455.mp4",
                 "caption": "Добавление внутреннего узла в 3D",
                 "tab": "",
                 "poster": ""
@@ -7183,9 +7183,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/audit-20261218-node-field.png",
+                    "src": "media/guide-retake-de0a606479.png",
                     "caption": "Новая строка внутреннего узла в таблице координат",
-                    "preview_src": "media/audit-20261218-node-field-detail.png"
+                    "preview_src": "media/guide-retake-8b3e199838.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7272,7 +7272,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-split-guide.mp4",
+                "src": "media/guide-retake-3daa3a82d0.mp4",
                 "caption": "Деление ветви и наименование частей в 3D",
                 "tab": "",
                 "poster": ""
@@ -7324,9 +7324,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-split-field-guide.png",
+                    "src": "media/guide-retake-bbf9141945.png",
                     "caption": "Наименование части ветви после деления",
-                    "preview_src": "media/model-split-field-detail-guide.png"
+                    "preview_src": "media/guide-retake-822a3e3b4c.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7385,7 +7385,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-merge.mp4",
+                "src": "media/guide-retake-55177a9c0b.mp4",
                 "caption": "Объединение выбранных ветвей",
                 "tab": "",
                 "poster": ""
@@ -7435,9 +7435,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/audit-20261218-merge-length.png",
+                    "src": "media/guide-retake-fdbb8efe55.png",
                     "caption": "Длина объединённой ветви",
-                    "preview_src": "media/audit-20261218-merge-length-detail.png"
+                    "preview_src": "media/guide-retake-f0c8e50da2.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7493,7 +7493,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-connect-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-0dd4dd6620.mp4",
                 "caption": "Соединение и отсоединение ветвей",
                 "tab": "",
                 "poster": ""
@@ -7515,9 +7515,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-connect-video-basic-20261216.png",
+                    "src": "media/guide-retake-1b89492470.png",
                     "caption": "Сведения о соединении ветвей",
-                    "preview_src": "media/guide-20261216-detail-1b8949247049.png"
+                    "preview_src": "media/guide-retake-64de0b1280.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7550,9 +7550,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-detach-result-basic-20261216.png",
+                    "src": "media/guide-retake-8be17822e0.png",
                     "caption": "Сведения после отсоединения ветви",
-                    "preview_src": "media/guide-20261216-detail-8be17822e00d.png"
+                    "preview_src": "media/guide-retake-6d5780deea.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7610,7 +7610,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-reverse-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-4892bbc260.mp4",
                 "caption": "Направление ветви",
                 "tab": "",
                 "poster": ""
@@ -7632,9 +7632,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-reverse-video-basic-20261216.png",
+                    "src": "media/guide-retake-035b731bb4.png",
                     "caption": "Направление выбранной ветви",
-                    "preview_src": "media/guide-20261216-detail-035b731bb429.png"
+                    "preview_src": "media/guide-retake-edf3ae7e9f.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7694,9 +7694,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-object-direction-command.png",
+                    "src": "media/guide-retake-6d63cd668b.png",
                     "caption": "Смена направления выбранного объекта",
-                    "preview_src": "media/guide-20261216-detail-6d63cd668b26.png"
+                    "preview_src": "media/guide-retake-c396e3632f.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7753,7 +7753,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-clipboard.mp4",
+                "src": "media/guide-retake-e3625e7edf.mp4",
                 "caption": "Копирование ветви с оборудованием в 3D",
                 "tab": "",
                 "poster": ""
@@ -7775,9 +7775,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/audit-20261218-clipboard-name.png",
+                    "src": "media/guide-retake-362ab95eea.png",
                     "caption": "Копия ветви с новым наименованием",
-                    "preview_src": "media/audit-20261218-clipboard-name-detail.png"
+                    "preview_src": "media/guide-retake-eb6c79cde2.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7836,9 +7836,9 @@
               "ordered": false,
               "table": null,
               "image": {
-                "src": "media/model-20261209-delete-result-basic-20261216.png",
+                "src": "media/guide-retake-44443fb4b3.png",
                 "caption": "Результат удаления выбранной копии",
-                "preview_src": "media/guide-20261216-detail-44443fb4b3e0.png"
+                "preview_src": "media/guide-retake-d5b5aac558.png"
               },
               "video": null,
               "step": null
@@ -7881,7 +7881,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-measure.mp4",
+                "src": "media/guide-retake-7f706d3d69.mp4",
                 "caption": "Измерение расстояния в 3D",
                 "tab": "",
                 "poster": ""
@@ -7903,9 +7903,9 @@
                 "text": "В 3D расстояние измеряется в плоскости активного горизонта.",
                 "images": [
                   {
-                    "src": "media/audit-20261218-distance-field.png",
+                    "src": "media/guide-retake-7cacb0162c.png",
                     "caption": "Расстояние между точками в плоскости горизонта",
-                    "preview_src": "media/audit-20261218-distance-field-detail.png"
+                    "preview_src": "media/guide-retake-b925a27246.png"
                   }
                 ],
                 "images_export_only": false,
@@ -7988,7 +7988,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-branch-section.mp4",
+                "src": "media/guide-retake-8b6c914aaf.mp4",
                 "caption": "Сечение и расчёт сопротивления по геометрии",
                 "tab": "Сечение и геометрия",
                 "poster": ""
@@ -8003,7 +8003,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-branch-resistance.mp4",
+                "src": "media/guide-retake-21c99e4c0b.mp4",
                 "caption": "Ручное сопротивление и проверка результата",
                 "tab": "Ручное сопротивление",
                 "poster": ""
@@ -8025,9 +8025,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-branch-section-assigned.png",
+                    "src": "media/guide-retake-a093df9b3b.png",
                     "caption": "Круглое сечение, площадь и периметр ветви",
-                    "preview_src": "media/guide-20261216-media-branch-section-assigned-detail.png"
+                    "preview_src": "media/guide-retake-d0e3e2ae4a.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8061,14 +8061,14 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-branch-manual-resistance.png",
+                    "src": "media/guide-retake-2c314c7246.png",
                     "caption": "Ручное значение сопротивления 0,02 кМюрг",
-                    "preview_src": "media/guide-20261216-media-branch-manual-resistance-detail.png"
+                    "preview_src": "media/guide-retake-c28219c285.png"
                   },
                   {
-                    "src": "media/guide-20261216-media-branch-geometry-result.png",
+                    "src": "media/guide-retake-f72435e3e0.png",
                     "caption": "Сопротивление после перехода к расчёту по геометрии",
-                    "preview_src": "media/guide-20261216-media-branch-geometry-result-detail.png"
+                    "preview_src": "media/guide-retake-9541dfde98.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8132,7 +8132,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-ventilation-mode.mp4",
+                "src": "media/guide-retake-57430e392e.mp4",
                 "caption": "Смена текущего режима и проверка нового расхода",
                 "tab": "",
                 "poster": ""
@@ -8154,9 +8154,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-mode-selected.png",
+                    "src": "media/guide-retake-b908d33e59.png",
                     "caption": "Усиленный режим выбран текущим",
-                    "preview_src": "media/guide-20261216-media-mode-selected-detail.png"
+                    "preview_src": "media/guide-retake-98910678e4.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8218,14 +8218,14 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-mode-working-results.png",
+                    "src": "media/guide-retake-0115f0c4a3.png",
                     "caption": "Результаты ветви A в рабочем режиме",
-                    "preview_src": "media/guide-20261216-media-mode-working-results-detail.png"
+                    "preview_src": "media/guide-retake-cc57990be0.png"
                   },
                   {
-                    "src": "media/guide-20261216-media-mode-amplified-results.png",
+                    "src": "media/guide-retake-babd027a43.png",
                     "caption": "Результаты ветви A в усиленном режиме",
-                    "preview_src": "media/guide-20261216-media-mode-amplified-results-detail.png"
+                    "preview_src": "media/guide-retake-0b7251ea9d.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8297,7 +8297,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-scenarios-create.mp4",
+                "src": "media/guide-retake-0f8b3bbe8d.mp4",
                 "caption": "Создание и сохранение сценария проветривания",
                 "tab": "Создание и сохранение",
                 "poster": ""
@@ -8312,7 +8312,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-scenarios-delete.mp4",
+                "src": "media/guide-retake-71491a24f3.mp4",
                 "caption": "Применение другого сценария и удаление учебного",
                 "tab": "Применение и удаление",
                 "poster": ""
@@ -8334,9 +8334,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-scenarios-list.png",
+                    "src": "media/guide-retake-3d600800fe.png",
                     "caption": "Два сценария и текущий рабочий режим",
-                    "preview_src": "media/guide-20261216-media-scenarios-list-detail.png"
+                    "preview_src": "media/guide-retake-8ea070d005.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8369,9 +8369,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-scenarios-options.png",
+                    "src": "media/guide-retake-c61ec1bd00.png",
                     "caption": "Копия текущего сценария или значения по умолчанию",
-                    "preview_src": "media/guide-20261216-media-scenarios-options-detail.png"
+                    "preview_src": "media/guide-retake-2380a2fad1.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8404,9 +8404,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-scenarios-created.png",
+                    "src": "media/guide-retake-5178a7bb02.png",
                     "caption": "Сценарий с заданным названием",
-                    "preview_src": "media/guide-20261216-media-scenarios-created-detail.png"
+                    "preview_src": "media/guide-retake-c708eca1d3.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8439,9 +8439,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-scenarios-applied.png",
+                    "src": "media/guide-retake-1c7bdc842b.png",
                     "caption": "Рабочий режим применён к сети",
-                    "preview_src": "media/guide-20261216-media-scenarios-applied-detail.png"
+                    "preview_src": "media/guide-retake-077a95edb5.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8501,9 +8501,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-scenarios-delete-confirm.png",
+                    "src": "media/guide-retake-9a56fd71e8.png",
                     "caption": "Подтверждение удаления учебного сценария",
-                    "preview_src": "media/guide-20261216-media-scenarios-delete-confirm-detail.png"
+                    "preview_src": "media/guide-retake-1af23d90ce.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8566,7 +8566,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-scenario-properties.mp4",
+                "src": "media/guide-retake-d04e12a4ae.mp4",
                 "caption": "Параметры вентилятора в двух сценариях",
                 "tab": "",
                 "poster": ""
@@ -8588,9 +8588,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-scenario-property-select.png",
+                    "src": "media/guide-retake-206954659e.png",
                     "caption": "Выбор сценария для редактирования свойств",
-                    "preview_src": "media/guide-20261216-detail-206954659ec7.png"
+                    "preview_src": "media/guide-retake-208a18290a.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8624,9 +8624,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-scenario-pressure-edited.png",
+                    "src": "media/guide-retake-203024ad32.png",
                     "caption": "Напор 150 Па в усиленном режиме",
-                    "preview_src": "media/guide-20261216-media-scenario-pressure-edited-detail.png"
+                    "preview_src": "media/guide-retake-4a0539d215.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8660,9 +8660,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-scenario-pressure-working.png",
+                    "src": "media/guide-retake-4fe8b4787c.png",
                     "caption": "В рабочем режиме сохранён напор 100 Па",
-                    "preview_src": "media/guide-20261216-media-scenario-pressure-working-detail.png"
+                    "preview_src": "media/guide-retake-5b8a33f797.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8728,7 +8728,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-ventilation-parameters.mp4",
+                "src": "media/guide-retake-726f6b5659.mp4",
                 "caption": "Состояние ветви и допустимая скорость",
                 "tab": "",
                 "poster": ""
@@ -8750,9 +8750,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-branch-state-filled.png",
+                    "src": "media/guide-retake-efd2741c32.png",
                     "caption": "Признак проектируемой ветви",
-                    "preview_src": "media/guide-20261216-media-branch-state-filled-detail.png"
+                    "preview_src": "media/guide-retake-25f7808898.png"
                   }
                 ],
                 "images_export_only": false,
@@ -8785,9 +8785,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-branch-ventilation-filled.png",
+                    "src": "media/guide-retake-1efa3fbdff.png",
                     "caption": "Допустимая скорость воздуха 3 м/с",
-                    "preview_src": "media/guide-20261216-media-branch-ventilation-filled-detail.png"
+                    "preview_src": "media/guide-retake-6191de9129.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9035,7 +9035,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-fan-place.mp4",
+                "src": "media/guide-retake-de0dca696d.mp4",
                 "caption": "Установка вентилятора на ветвь",
                 "tab": "Установка",
                 "poster": ""
@@ -9050,7 +9050,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-fan-configure.mp4",
+                "src": "media/guide-retake-ed5cd55afc.mp4",
                 "caption": "Настройка вентилятора по характеристике",
                 "tab": "Характеристика",
                 "poster": ""
@@ -9072,9 +9072,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-fan-palette.png",
+                    "src": "media/guide-retake-0f250a768e.png",
                     "caption": "Вентиляторы в палитре объектов",
-                    "preview_src": "media/guide-20261216-media-fan-palette-detail.png"
+                    "preview_src": "media/guide-retake-6a6d1f5aee.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9108,9 +9108,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-fan-characteristic-filled.png",
+                    "src": "media/guide-retake-82bd59e0ea.png",
                     "caption": "Вентилятор ВЦД-31,5, угол 30° и скорость 600 об/мин",
-                    "preview_src": "media/guide-20261216-media-fan-characteristic-filled-detail.png"
+                    "preview_src": "media/guide-retake-536c068914.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9146,9 +9146,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-fan-program-running.png",
+                    "src": "media/guide-retake-951cff31b3.png",
                     "caption": "Работающий вентилятор и признак разворота по оси",
-                    "preview_src": "media/guide-20261216-media-fan-program-running-detail.png"
+                    "preview_src": "media/guide-retake-57ca5df845.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9210,7 +9210,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-obstruction.mp4",
+                "src": "media/guide-retake-f3f107beeb.mp4",
                 "caption": "Установка сооружения и задание сопротивления",
                 "tab": "",
                 "poster": ""
@@ -9232,9 +9232,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-obstruction-palette.png",
+                    "src": "media/guide-retake-3ac5bcbee1.png",
                     "caption": "Дверь с регулируемым окном в палитре объектов",
-                    "preview_src": "media/guide-20261216-media-obstruction-palette-detail.png"
+                    "preview_src": "media/guide-retake-ea03c2ccd7.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9268,9 +9268,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-obstruction-resistance-filled.png",
+                    "src": "media/guide-retake-18d4b1068e.png",
                     "caption": "Ручное сопротивление сооружения 0,005 кМюрг",
-                    "preview_src": "media/guide-20261216-media-obstruction-resistance-filled-detail.png"
+                    "preview_src": "media/guide-retake-515890fae5.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9363,7 +9363,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-sensor.mp4",
+                "src": "media/guide-retake-9f590b5b13.mp4",
                 "caption": "Установка и настройка замерной станции в 3D",
                 "tab": "",
                 "poster": ""
@@ -9416,14 +9416,14 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/audit-20261218-station-name-field.png",
+                    "src": "media/guide-retake-b15c676750.png",
                     "caption": "Наименование и номер станции",
-                    "preview_src": "media/audit-20261218-station-name-preview.png"
+                    "preview_src": "media/guide-retake-06c3cd73f9.png"
                   },
                   {
-                    "src": "media/audit-20261218-station-quantities.png",
+                    "src": "media/guide-retake-10a812c682.png",
                     "caption": "Выбор контролируемых величин",
-                    "preview_src": "media/audit-20261218-station-quantities-detail.png"
+                    "preview_src": "media/guide-retake-cb27fbbc5e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9482,7 +9482,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-equipment-position.mp4",
+                "src": "media/guide-retake-215d841a3a.mp4",
                 "caption": "Изменение положения вентилятора",
                 "tab": "Положение",
                 "poster": ""
@@ -9497,7 +9497,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-equipment-delete.mp4",
+                "src": "media/guide-retake-998647c6cc.mp4",
                 "caption": "Удаление оборудования",
                 "tab": "Удаление",
                 "poster": ""
@@ -9519,9 +9519,9 @@
                 "text": "Значение от 0 до 1 задаёт долю длины от начала ветви.",
                 "images": [
                   {
-                    "src": "media/audit-20261218-equipment-field.png",
+                    "src": "media/guide-retake-6a752677dc.png",
                     "caption": "Положение вентилятора вдоль ветви",
-                    "preview_src": "media/audit-20261218-equipment-preview.png"
+                    "preview_src": "media/guide-retake-7a5ec5162c.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9607,7 +9607,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-objects-basic-20261216-cursor-fixed.mp4",
+                "src": "media/guide-retake-11947ec69c.mp4",
                 "caption": "Условные обозначения оборудования",
                 "tab": "",
                 "poster": ""
@@ -9629,9 +9629,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-objects-basic-20261216.png",
+                    "src": "media/guide-retake-546259b916.png",
                     "caption": "Список объектов для размещения на ветви",
-                    "preview_src": "media/guide-20261216-detail-546259b9165d.png"
+                    "preview_src": "media/guide-retake-4e00081f43.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9664,9 +9664,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-object-video-basic-20261216.png",
+                    "src": "media/guide-retake-4a18cd5878.png",
                     "caption": "Условное обозначение на ветви",
-                    "preview_src": "media/guide-20261216-detail-4a18cd5878c4.png"
+                    "preview_src": "media/guide-retake-760c3e8fe4.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9699,9 +9699,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-object-shift-placement.png",
+                    "src": "media/guide-retake-142b448852.png",
                     "caption": "Развёрнутый при размещении объект",
-                    "preview_src": "media/guide-20261216-detail-142b44885242.png"
+                    "preview_src": "media/guide-retake-1cd0594c9e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9735,9 +9735,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-object-no-calculation.png",
+                    "src": "media/guide-retake-f0f9abe97b.png",
                     "caption": "Объект без расчётной части",
-                    "preview_src": "media/guide-20261216-detail-f0f9abe97bcb.png"
+                    "preview_src": "media/guide-retake-b6e28cdeae.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9771,9 +9771,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-object-calculation-enabled.png",
+                    "src": "media/guide-retake-0578d87637.png",
                     "caption": "Расчётные свойства включённого объекта",
-                    "preview_src": "media/guide-20261216-detail-0578d876375e.png"
+                    "preview_src": "media/guide-retake-e997679e46.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9830,7 +9830,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/audit-20261218-annotation.mp4",
+                "src": "media/guide-retake-469835cec4.mp4",
                 "caption": "Создание многострочной надписи в 3D",
                 "tab": "",
                 "poster": ""
@@ -9852,9 +9852,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/audit-20261218-annotation-text.png",
+                    "src": "media/guide-retake-cccbfadbd8.png",
                     "caption": "Многострочный текст надписи",
-                    "preview_src": "media/audit-20261218-annotation-text-detail.png"
+                    "preview_src": "media/guide-retake-8080ce378c.png"
                   }
                 ],
                 "images_export_only": false,
@@ -9943,7 +9943,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-supplies.mp4",
+                "src": "media/guide-retake-bad4e59f86.mp4",
                 "caption": "Кабель 6 кВ и отображение коммуникаций",
                 "tab": "",
                 "poster": ""
@@ -9965,9 +9965,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-supplies-layers.png",
+                    "src": "media/guide-retake-da521f6931.png",
                     "caption": "Включённые слои водопровода и электроснабжения",
-                    "preview_src": "media/guide-20261216-media-supplies-layers-detail.png"
+                    "preview_src": "media/guide-retake-2467ac7e4d.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10000,14 +10000,14 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-supplies-cable6.png",
+                    "src": "media/guide-retake-06077a53bf.png",
                     "caption": "Признак силового кабеля 6 кВ",
-                    "preview_src": "media/guide-20261216-media-supplies-cable6-detail.png"
+                    "preview_src": "media/guide-retake-6d33a5611d.png"
                   },
                   {
-                    "src": "media/guide-20261216-media-supplies-cable-on-plan.png",
+                    "src": "media/guide-retake-8afaa2b8dc.png",
                     "caption": "Кабель на ветви и его обозначение в легенде",
-                    "preview_src": "media/guide-20261216-media-supplies-cable-on-plan-detail.png"
+                    "preview_src": "media/guide-retake-54f627e719.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10063,7 +10063,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/model-20261210-diagnostics-basic-20261216-cursor-fixed.mp4",
+                "src": "media/guide-retake-e62f2e58fa.mp4",
                 "caption": "Проверка построенной схемы",
                 "tab": "",
                 "poster": ""
@@ -10085,9 +10085,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-diagnostics-details-basic-20261216.png",
+                    "src": "media/guide-retake-ba1368dc69.png",
                     "caption": "Замечания диагностики и переход к ветви",
-                    "preview_src": "media/guide-20261216-detail-ba1368dc69e9.png"
+                    "preview_src": "media/guide-retake-734cfc1c53.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10310,7 +10310,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-air-density.mp4",
+                "src": "media/guide-retake-917c50a751.mp4",
                 "caption": "Плотность воздуха, сохранение и перерасчёт",
                 "tab": "",
                 "poster": ""
@@ -10332,9 +10332,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-air-density-filled.png",
+                    "src": "media/guide-retake-eb24e86fc4.png",
                     "caption": "Плотности холодного и горячего воздуха",
-                    "preview_src": "media/guide-20261216-media-air-density-filled-detail.png"
+                    "preview_src": "media/guide-retake-0c8f0f3f0e.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10498,7 +10498,7 @@
               }
             }
           ],
-          "hidden": false,
+          "hidden": true,
           "navigation_group": "model-topic-properties",
           "id": "model-air-impurities",
           "title": "Примеси в воздухе",
@@ -10542,7 +10542,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-global-locks.mp4",
+                "src": "media/guide-retake-93b6432f98.mp4",
                 "caption": "Общие запреты редактирования и перемещения",
                 "tab": "Общие запреты",
                 "poster": ""
@@ -10557,7 +10557,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-parent-lock.mp4",
+                "src": "media/guide-retake-d61c802bf9.mp4",
                 "caption": "Запрет участка и свойства дочернего объекта",
                 "tab": "Запрет участка",
                 "poster": ""
@@ -10579,7 +10579,7 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/basic-20261216-locks.jpg",
+                    "src": "media/guide-retake-5ae57bf21b.png",
                     "caption": "Кнопки запрета редактирования и перемещения в структуре рудника",
                     "preview_src": ""
                   }
@@ -10643,9 +10643,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-tree-object-locked.png",
+                    "src": "media/guide-retake-cac73b2eba.png",
                     "caption": "Свойства объекта с запретом редактирования",
-                    "preview_src": "media/guide-20261216-detail-cac73b2eba4e.png"
+                    "preview_src": "media/guide-retake-846909ef26.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10678,9 +10678,9 @@
                 "text": "Запрет горизонта или участка действует на дочерние элементы. Надпись «Запрещено у родительского элемента» указывает на такой запрет.",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-tree-parent-locked-new.png",
+                    "src": "media/guide-retake-0593d0680e.png",
                     "caption": "Свойства объекта при запрете редактирования участка",
-                    "preview_src": "media/guide-20261216-media-tree-parent-locked-new-detail.png"
+                    "preview_src": "media/guide-retake-f645cf8bd2.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10776,7 +10776,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-solve-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-8b3dc226fa.mp4",
                 "caption": "Запуск расчёта и проверка сходимости",
                 "tab": "",
                 "poster": ""
@@ -10798,9 +10798,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/model-20261209-aero-properties-basic-20261216.png",
+                    "src": "media/guide-retake-a44f027864.png",
                     "caption": "Аэродинамические параметры ветви",
-                    "preview_src": "media/guide-20261216-detail-a44f027864bc.png"
+                    "preview_src": "media/guide-retake-3bc7ec82be.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10835,9 +10835,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/results-20261209-solve-before-basic-20261216.png",
+                    "src": "media/guide-retake-9a27734feb.png",
                     "caption": "Кнопка запуска расчёта на вкладке «Расчёты»",
-                    "preview_src": "media/guide-20261216-detail-9a27734feb02.png"
+                    "preview_src": "media/guide-retake-9f39257d03.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10867,9 +10867,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/results-20261209-solve-result-basic-20261216.png",
+                    "src": "media/guide-retake-cd4ea828dd.png",
                     "caption": "Сходимость и результаты расчёта сети",
-                    "preview_src": "media/results-20261209-solve-result-detail.png"
+                    "preview_src": "media/guide-retake-581cc09e65.png"
                   }
                 ],
                 "images_export_only": false,
@@ -10952,7 +10952,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-branch-resistance.mp4",
+                "src": "media/guide-retake-21c99e4c0b.mp4",
                 "caption": "Проверка результата после изменения сопротивления",
                 "tab": "",
                 "poster": ""
@@ -10974,9 +10974,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-branch-result-manual.png",
+                    "src": "media/guide-retake-4c6630c0a3.png",
                     "caption": "Сопротивление, расход, скорость и давление выбранной ветви",
-                    "preview_src": "media/guide-20261216-media-branch-result-manual-detail.png"
+                    "preview_src": "media/guide-retake-5fd03b328b.png"
                   }
                 ],
                 "images_export_only": false,
@@ -11067,7 +11067,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-table-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-a473903250.mp4",
                 "caption": "Просмотр результатов и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -11089,9 +11089,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-scenario-results.png",
+                    "src": "media/guide-retake-c4fd402369.png",
                     "caption": "Результаты текущего сценария проветривания",
-                    "preview_src": "media/guide-20261216-detail-c4fd40236912.png"
+                    "preview_src": "media/guide-retake-623842f666.png"
                   }
                 ],
                 "images_export_only": false,
@@ -11125,9 +11125,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/results-20261209-table-branch-basic-20261216.png",
+                    "src": "media/guide-retake-26cd705a91.png",
                     "caption": "Выбор ветви в таблице результатов",
-                    "preview_src": "media/results-20261209-table-branch-detail.png"
+                    "preview_src": "media/guide-retake-6db64bd70a.png"
                   }
                 ],
                 "images_export_only": false,
@@ -11196,9 +11196,9 @@
                 "text": "Если над таблицей показано «Сохранённый результат устарел», свойства сценария менялись после расчёта.",
                 "images": [
                   {
-                    "src": "media/guide-20261216-scenario-stale.png",
+                    "src": "media/guide-retake-1720b0d8b7.png",
                     "caption": "Отметка устаревшего результата",
-                    "preview_src": "media/guide-20261216-detail-1720b0d8b7a9.png"
+                    "preview_src": "media/guide-retake-72ad09ba06.png"
                   }
                 ],
                 "images_export_only": false,
@@ -11261,7 +11261,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-parameters-basic-20261216.mp4",
+                "src": "media/guide-retake-bbf41b9791.mp4",
                 "caption": "Параметры отображения результатов",
                 "tab": "",
                 "poster": ""
@@ -11283,9 +11283,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/results-20261209-parameters-basic-20261216.png",
+                    "src": "media/guide-retake-f75917502e.png",
                     "caption": "Слои и автоматический расчёт в параметрах",
-                    "preview_src": "media/results-20261209-parameters-detail.png"
+                    "preview_src": "media/guide-retake-104e6824dd.png"
                   }
                 ],
                 "images_export_only": false,
@@ -11691,7 +11691,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-sensors-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-3659e9a5dd.mp4",
                 "caption": "Показания станций и экспорт CSV",
                 "tab": "",
                 "poster": ""
@@ -11713,9 +11713,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/results-20261209-sensors-basic-20261216.png",
+                    "src": "media/guide-retake-00a116a1a4.png",
                     "caption": "Таблица показаний замерных станций",
-                    "preview_src": "media/results-20261209-sensors-detail.png"
+                    "preview_src": "media/guide-retake-0b2283179d.png"
                   }
                 ],
                 "images_export_only": false,
@@ -11747,9 +11747,9 @@
                 "text": "Величины, отключённые в блоке «Величины» свойств станции, в таблице показаны прочерками.",
                 "images": [
                   {
-                    "src": "media/audit-20261218-station-values.png",
+                    "src": "media/guide-retake-097c5f4917.png",
                     "caption": "Показания выбранной замерной станции",
-                    "preview_src": "media/audit-20261218-station-values-detail.png"
+                    "preview_src": "media/guide-retake-6041439bfd.png"
                   }
                 ],
                 "images_export_only": false,
@@ -12000,7 +12000,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/results-20261210-diagnostics-basic-20261216-cursor-fixed-readable.mp4",
+                "src": "media/guide-retake-c799a52924.mp4",
                 "caption": "Разделы диагностики модели",
                 "tab": "",
                 "poster": ""
@@ -12022,9 +12022,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/results-20261209-diagnostics-expanded-basic-20261216.png",
+                    "src": "media/guide-retake-7e1a75291c.png",
                     "caption": "Сообщения о соединениях, наложениях и импорте",
-                    "preview_src": "media/results-20261209-diagnostics-expanded-detail.png"
+                    "preview_src": "media/guide-retake-e48c0035af.png"
                   }
                 ],
                 "images_export_only": false,
@@ -12612,7 +12612,7 @@
               }
             }
           ],
-          "hidden": false,
+          "hidden": true,
           "navigation_group": "results-analysis",
           "id": "results-route",
           "title": "Депрессиограмма маршрута",
@@ -14735,7 +14735,7 @@
               "table": null,
               "image": null,
               "video": {
-                "src": "media/guide-20261216-media-erp-comparison.mp4",
+                "src": "media/guide-retake-ed78f20409.mp4",
                 "caption": "Расчёт, решение из ERP и числовые отклонения",
                 "tab": "",
                 "poster": ""
@@ -14816,14 +14816,14 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-erp-our-calculation.png",
+                    "src": "media/guide-retake-a5e0efbc41.png",
                     "caption": "Таблица текущего расчёта",
-                    "preview_src": "media/guide-20261216-media-erp-our-calculation-detail.png"
+                    "preview_src": "media/guide-retake-a1f79770fc.png"
                   },
                   {
-                    "src": "media/guide-20261216-media-erp-reference-calculation.png",
+                    "src": "media/guide-retake-36eea6ee65.png",
                     "caption": "Таблица расчёта из исходного ERP",
-                    "preview_src": "media/guide-20261216-media-erp-reference-calculation-detail.png"
+                    "preview_src": "media/guide-retake-c68ebfe211.png"
                   }
                 ],
                 "images_export_only": false,
@@ -14858,9 +14858,9 @@
                 "text": "",
                 "images": [
                   {
-                    "src": "media/guide-20261216-media-erp-delta-numbers.png",
+                    "src": "media/guide-retake-52d8f8ee46.png",
                     "caption": "Расходы, абсолютное и относительное отклонения",
-                    "preview_src": "media/guide-20261216-media-erp-delta-numbers-detail.png"
+                    "preview_src": "media/guide-retake-91878c7ab2.png"
                   }
                 ],
                 "images_export_only": false,
