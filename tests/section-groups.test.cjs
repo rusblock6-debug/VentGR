@@ -26,78 +26,83 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   assert.ok(w.document.querySelector('#sidebar-nav [data-toc-pdf="guide"][data-toc-section="true"]'));
   const tree = w.document.querySelector('#sidebar-nav [data-toc="guide"]');
   const navigation = w.document.getElementById('sidebar-nav');
-  const anchors = [...navigation.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor);
-  for (const id of ['article-one','branch-article','calculate-article','demo-article','ref-one'])
-    assert.ok(navigation.querySelector('[data-anchor="'+id+'"]'));
-  const firstCalculation = navigation.querySelector('[data-toc="first-calculation"]');
-  const defaults = () => {
-    for (const branch of navigation.querySelectorAll('details[data-toc]'))
-      assert.equal(branch.open,branch === tree,'Only the guide group should start expanded: '+branch.dataset.toc);
+  const guideOnly = () => {
+    assert.ok(navigation.querySelector('[data-toc="guide"]'));
+    assert.equal(navigation.querySelector('[data-toc="first-calculation"]'), null);
+    assert.equal(navigation.querySelector('[data-toc="@references"]'), null);
   };
-  defaults();
+  guideOnly();
+  for (const id of ['article-one','branch-article','calculate-article'])
+    assert.ok(navigation.querySelector('[data-anchor="'+id+'"]'));
+  for (const id of ['demo-article','ref-one'])
+    assert.equal(navigation.querySelector('[data-anchor="'+id+'"]'), null);
+  for (const branch of navigation.querySelectorAll('details[data-toc]'))
+    assert.equal(branch.open, branch === tree);
   const modelTree = navigation.querySelector('[data-toc="model"]');
   modelTree.open = true;
   modelTree.dispatchEvent(new w.Event('toggle'));
-  firstCalculation.open = false;
-  firstCalculation.dispatchEvent(new w.Event('toggle'));
   navigation.scrollTop = 111;
-
   click('.instruction-index a[href="#model"]');
   await tick();
+  guideOnly();
   assert.ok(w.document.querySelector('#section-tabs a[href="#guide"][aria-current="page"]'));
   assert.ok(w.document.querySelector('.breadcrumbs a[href="#guide"]'));
   assert.ok(w.document.querySelector('.instruction-index a[href="#branch-article"]'));
   assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
-  assert.deepEqual([...navigation.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor), anchors);
   assert.equal(navigation.scrollTop, 111);
-  assert.equal(firstCalculation.open, false);
-  assert.equal(modelTree.open, true,'Manual expansion should persist within the same tab');
+  assert.equal(modelTree.open, true);
   click('#sidebar-nav .sidebar-return-link');
   await tick();
   assert.equal(w.location.hash, '#guide');
-
   w.location.hash = '#projects/step-start';
   await tick();
   assert.ok(w.document.getElementById('article-one'));
   assert.equal(navigation.querySelector('[data-toc="projects"]').open,true);
   assert.equal(navigation.querySelector('[data-toc="project-topic"]').open,true);
   assert.ok(w.document.querySelector('.breadcrumbs a[href="#guide"]'));
-  assert.ok(w.document.querySelector('#section-tabs a[href="#guide"][aria-current="page"]'));
   click('#sidebar-nav [data-instruction-list]');
   await tick();
   assert.equal(w.location.hash, '#projects');
   assert.ok(w.document.getElementById('project-topic'));
-
   w.location.hash = '#results';
   await tick();
   click('.instruction-index a[href="#calculate-article"]');
   await tick();
   assert.ok(w.document.getElementById('calculate-article'));
-  assert.equal(navigation.querySelector('[data-toc="results"]').open,true,'Opening an article should reveal its section');
+  assert.equal(navigation.querySelector('[data-toc="results"]').open,true);
   assert.equal(navigation.querySelector('[data-anchor="calculate-article"]').getAttribute('aria-current'),'page');
   w.location.hash = '#first-calculation';
   await tick();
   assert.ok(w.document.querySelector('#section-tabs a[href="#first-calculation"][aria-current="page"]'));
   assert.equal(w.document.querySelector('.breadcrumbs a[href="#guide"]'), null);
-  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
-  assert.equal(firstCalculation.open, true);
-  assert.equal(navigation.querySelector('[data-toc="results"]').open, true,'Changing tabs should retain expanded categories');
+  assert.equal(navigation.querySelector('[data-toc="guide"]'), null);
+  assert.equal(navigation.querySelector('[data-toc="@references"]'), null);
+  assert.equal(navigation.querySelector('[data-toc="first-calculation"]').open, true);
   w.location.hash = '#guide';
   await tick();
-  assert.equal(navigation.querySelector('[data-toc="project-topic"]').open,true,'Returning should retain the full expanded path');
+  guideOnly();
+  assert.equal(navigation.querySelector('[data-toc="project-topic"]').open,false);
   w.location.hash = '#@references/parameters/ref-one';
   await tick();
-  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
-  assert.deepEqual([...navigation.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor), anchors);
-  assert.equal(navigation.scrollTop, 111);
+  assert.equal(navigation.querySelector('[data-toc="guide"]'), null);
+  assert.equal(navigation.querySelector('[data-toc="first-calculation"]'), null);
+  assert.ok(navigation.querySelector('[data-anchor="ref-one"]'));
+  assert.equal(navigation.querySelector('[data-toc="@references"]').open,true);
   w.location.hash = '#home';
   await tick();
-  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
-  assert.equal(firstCalculation.open, true);
+  const homeTree = navigation.querySelector('[data-toc="guide"]');
+  assert.ok(homeTree);
+  assert.ok(navigation.querySelector('[data-toc="first-calculation"]'));
+  assert.ok(navigation.querySelector('[data-toc="@references"]'));
+  for (const branch of navigation.querySelectorAll('details[data-toc]'))
+    assert.equal(branch.open,false,'Home branches must start collapsed: '+branch.dataset.toc);
   click('#sidebar-hide');
   click('#sidebar-show-btn');
-  assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
-  assert.equal(navigation.scrollTop, 111);
+  assert.equal(navigation.querySelector('[data-toc="guide"]'),homeTree);
+  assert.equal(homeTree.open,false);
+  w.location.hash = '#guide';
+  await tick();
+  guideOnly();
 
   run('openPdfExportModal()');
   const list = w.document.getElementById('pdf-export-list');

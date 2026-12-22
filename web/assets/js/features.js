@@ -1,6 +1,7 @@
 let tocOpen = new Map(),
   pageAnchorSelection = null,
-  sidebarMarkup = null;
+  sidebarMarkup = null,
+  sidebarScope = null;
 /* Reader tools use the server-filtered model. No permission decisions are made here. */
 let sessionContext = {},
   offline = window.__VENTGR_OFFLINE__ || null,
@@ -381,27 +382,31 @@ function sidebarSection(section) {
   return sidebarBranch(section.id, section.title, '#' + section.id, children,
     tocDownloadHtml(section.id, true));
 }
-function renderSidebar() {
-  return '<div class="sidebar-section">Разделы</div>' + navigationSections().map((entry) =>
+function renderSidebar(scope = 'home') {
+  const entries = navigationSections().filter((entry) => scope === 'home' || entry.id === scope);
+  return '<div class="sidebar-section">Разделы</div>' + entries.map((entry) =>
     entry.sections
       ? sidebarBranch(entry.id, entry.title, '#' + entry.id,
           entry.sections.map(sidebarSection).join(''), tocDownloadHtml(entry.id, true))
       : sidebarSection(entry),
-  ).join('') + referenceSidebar();
+  ).join('') + (scope === 'home' || scope === '@references' ? referenceSidebar() : '');
 }
 function updateSidebar(section, article, group, directory, references) {
-  const nav = byId('sidebar-nav'), markup = renderSidebar();
-  if (sidebarMarkup !== markup || !byId('sidebar-context')) {
-    const scroll = nav.scrollTop,
-      groups = new Set(sectionGroups().map((entry) => entry.id));
-    nav.querySelectorAll('details[data-toc]').forEach((details) => {
+  const scope = references ? '@references' : group?.id || (section && (sectionGroupFor(section.id)?.id || section.id)) || 'home',
+    changedScope = sidebarScope !== scope,
+    nav = byId('sidebar-nav'), markup = renderSidebar(scope);
+  if (changedScope || sidebarMarkup !== markup || !byId('sidebar-context')) {
+    const scroll = changedScope ? 0 : nav.scrollTop;
+    if (changedScope) tocOpen.clear();
+    else nav.querySelectorAll('details[data-toc]').forEach((details) => {
       tocOpen.set(details.dataset.toc, details.open);
     });
     nav.innerHTML = markup + '<div id="sidebar-context"></div>';
     nav.querySelectorAll('details[data-toc]').forEach((details) => {
-      details.open = tocOpen.get(details.dataset.toc) ?? groups.has(details.dataset.toc);
+      details.open = tocOpen.get(details.dataset.toc) ?? (scope !== 'home' && details.dataset.toc === scope);
     });
     sidebarMarkup = markup;
+    sidebarScope = scope;
     nav.scrollTop = scroll;
   }
   const context = references

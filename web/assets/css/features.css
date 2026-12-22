@@ -153,3 +153,15 @@ body:has(#editor-form) #sidebar-show-btn { display: none; }
 
 .toc-group > .sidebar-group > .toc-group, .toc-group > .sidebar-group > .toc-article { margin-left:12px; }
 #sidebar-nav { overscroll-behavior:contain; }
+
+/* Линии дерева связывают надтемы, темы и статьи, включая свёрнутые ветви. */
+#sidebar-nav > .toc-group > summary > .sidebar-link { font-size:14px; font-weight:700; color:var(--doc-heading); }
+#sidebar-nav > .toc-group > .sidebar-group > .toc-group > summary > .sidebar-link { font-weight:700; color:var(--doc-heading); }
+.toc-group > .sidebar-group > .toc-group,
+.toc-group > .sidebar-group > .toc-article { position:relative; }
+.toc-group > .sidebar-group > .toc-group::before,
+.toc-group > .sidebar-group > .toc-article::before { content:''; position:absolute; left:-6px; top:0; bottom:0; border-left:1px solid var(--doc-nav-line); pointer-events:none; }
+.toc-group > .sidebar-group > .toc-group:last-child::before,
+.toc-group > .sidebar-group > .toc-article:last-child::before { bottom:auto; height:18px; }
+.toc-group > .sidebar-group > .toc-group::after,
+.toc-group > .sidebar-group > .toc-article::after { content:''; position:absolute; left:-6px; top:18px; width:12px; border-top:1px solid var(--doc-nav-line); pointer-events:none; }

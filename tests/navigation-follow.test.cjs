@@ -46,7 +46,7 @@ const { assert, dom, w, run, click, tick } = createHarness();
   };
   assert.equal(nav.querySelector('[data-toc="article-one"]'),null);
   for (const id of ['step-start','step-follow']) assert.equal(nav.querySelector('[data-anchor="'+id+'"]'),null);
-  for (const branch of [tree,topic,sibling,references]) {
+  for (const branch of [tree,topic,sibling]) {
     branch.open = false;
     branch.dispatchEvent(new w.Event('toggle'));
   }
@@ -55,7 +55,7 @@ const { assert, dom, w, run, click, tick } = createHarness();
   assert.equal(tree.open,true);
   assert.equal(topic.open,true);
   assert.equal(sibling.open,false);
-  assert.equal(references.open,false);
+  assert.equal(references,null);
   assert.equal(content.scrollTop,0);
   const articleScroll = nav.scrollTop;
 
@@ -63,7 +63,7 @@ const { assert, dom, w, run, click, tick } = createHarness();
   content.dispatchEvent(new w.Event('scroll'));
   active('article-one');
   assert.equal(sibling.open,false);
-  assert.equal(references.open,false);
+  assert.equal(references,null);
   assert.equal(nav.scrollTop,articleScroll,'Scrolling through steps should keep the article selected');
   assert.equal(content.scrollTop,350);
   const stepScroll = nav.scrollTop;
@@ -80,7 +80,7 @@ const { assert, dom, w, run, click, tick } = createHarness();
   await tick();
   active('article-two');
   assert.equal(sibling.open,true);
-  assert.equal(references.open,false);
+  assert.equal(references,null);
   assert.equal(content.scrollTop,0);
   assert.equal(nav.querySelector('[data-toc="section-one"]'),tree);
   assert.deepEqual([...nav.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor),anchors);

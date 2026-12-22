@@ -164,11 +164,10 @@ const {
 
   w.location.hash = '#article-one';
   await tick();
-  const details = w.document.querySelector('[data-toc="@references"]');
-  details.open = false;
-  details.dispatchEvent(new w.Event('toggle', { bubbles: false }));
+  assert.equal(w.document.querySelector('[data-toc="@references"]'), null);
   run('renderRoute()');
-  assert.equal(w.document.querySelector('[data-toc="@references"]').open, false);
+  assert.equal(w.document.querySelector('[data-toc="@references"]'), null);
+  assert.ok(w.document.querySelector('[data-toc="section-one"]'));
   w.document.getElementById('content-view').scrollTop = 45;
   click('#sidebar-hide');
   assert.ok(w.document.getElementById('sidebar-wrapper').classList.contains('collapsed'));
