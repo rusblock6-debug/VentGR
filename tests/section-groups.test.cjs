@@ -30,6 +30,14 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   for (const id of ['article-one','branch-article','calculate-article','demo-article','ref-one'])
     assert.ok(navigation.querySelector('[data-anchor="'+id+'"]'));
   const firstCalculation = navigation.querySelector('[data-toc="first-calculation"]');
+  const defaults = () => {
+    for (const branch of navigation.querySelectorAll('details[data-toc]'))
+      assert.equal(branch.open,branch === tree,'Only the guide group should start expanded: '+branch.dataset.toc);
+  };
+  defaults();
+  const modelTree = navigation.querySelector('[data-toc="model"]');
+  modelTree.open = true;
+  modelTree.dispatchEvent(new w.Event('toggle'));
   firstCalculation.open = false;
   firstCalculation.dispatchEvent(new w.Event('toggle'));
   navigation.scrollTop = 111;
@@ -43,6 +51,7 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   assert.deepEqual([...navigation.querySelectorAll('[data-anchor]')].map(a=>a.dataset.anchor), anchors);
   assert.equal(navigation.scrollTop, 111);
   assert.equal(firstCalculation.open, false);
+  assert.equal(modelTree.open, true,'Manual expansion should persist within the same tab');
   click('#sidebar-nav .sidebar-return-link');
   await tick();
   assert.equal(w.location.hash, '#guide');
@@ -50,6 +59,8 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   w.location.hash = '#projects/step-start';
   await tick();
   assert.ok(w.document.getElementById('article-one'));
+  assert.equal(navigation.querySelector('[data-toc="projects"]').open,true);
+  assert.equal(navigation.querySelector('[data-toc="project-topic"]').open,true);
   assert.ok(w.document.querySelector('.breadcrumbs a[href="#guide"]'));
   assert.ok(w.document.querySelector('#section-tabs a[href="#guide"][aria-current="page"]'));
   click('#sidebar-nav [data-instruction-list]');
@@ -62,12 +73,18 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   click('.instruction-index a[href="#calculate-article"]');
   await tick();
   assert.ok(w.document.getElementById('calculate-article'));
+  assert.equal(navigation.querySelector('[data-toc="results"]').open,true,'Opening an article should reveal its section');
+  assert.equal(navigation.querySelector('[data-anchor="calculate-article"]').getAttribute('aria-current'),'page');
   w.location.hash = '#first-calculation';
   await tick();
   assert.ok(w.document.querySelector('#section-tabs a[href="#first-calculation"][aria-current="page"]'));
   assert.equal(w.document.querySelector('.breadcrumbs a[href="#guide"]'), null);
   assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
-  assert.equal(firstCalculation.open, false);
+  assert.equal(firstCalculation.open, true);
+  assert.equal(navigation.querySelector('[data-toc="results"]').open, true,'Changing tabs should retain expanded categories');
+  w.location.hash = '#guide';
+  await tick();
+  assert.equal(navigation.querySelector('[data-toc="project-topic"]').open,true,'Returning should retain the full expanded path');
   w.location.hash = '#@references/parameters/ref-one';
   await tick();
   assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
@@ -76,7 +93,7 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   w.location.hash = '#home';
   await tick();
   assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);
-  assert.equal(firstCalculation.open, false);
+  assert.equal(firstCalculation.open, true);
   click('#sidebar-hide');
   click('#sidebar-show-btn');
   assert.equal(navigation.querySelector('[data-toc="guide"]'), tree);

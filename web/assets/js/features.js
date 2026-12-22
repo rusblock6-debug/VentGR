@@ -365,7 +365,7 @@ function sidebarBranch(id, title, href, children, download = '', child = false, 
     ? sidebarLink(id, title, href, child && !children, pageAnchor)
     : '<span class="sidebar-link">' + escapeHtml(title) + '</span>';
   if (!children) return '<div class="toc-article">' + label + download + '</div>';
-  return '<details class="toc-group" data-toc="' + escapeHtml(id) + '" open>' +
+  return '<details class="toc-group" data-toc="' + escapeHtml(id) + '">' +
     '<summary style="position:relative">' + label + download + '</summary>' +
     '<div class="sidebar-group">' + children + '</div></details>';
 }
@@ -392,10 +392,14 @@ function renderSidebar() {
 function updateSidebar(section, article, group, directory, references) {
   const nav = byId('sidebar-nav'), markup = renderSidebar();
   if (sidebarMarkup !== markup || !byId('sidebar-context')) {
-    const scroll = nav.scrollTop;
+    const scroll = nav.scrollTop,
+      groups = new Set(sectionGroups().map((entry) => entry.id));
+    nav.querySelectorAll('details[data-toc]').forEach((details) => {
+      tocOpen.set(details.dataset.toc, details.open);
+    });
     nav.innerHTML = markup + '<div id="sidebar-context"></div>';
     nav.querySelectorAll('details[data-toc]').forEach((details) => {
-      details.open = tocOpen.get(details.dataset.toc) !== false;
+      details.open = tocOpen.get(details.dataset.toc) ?? groups.has(details.dataset.toc);
     });
     sidebarMarkup = markup;
     nav.scrollTop = scroll;
@@ -493,10 +497,8 @@ function instructionIndex(section) {
 
 function revealActiveNav(link) {
   const nav = byId('sidebar-nav');
-  let branch = link.closest('details[data-toc]');
-  if (branch?.querySelector('summary').contains(link))
-    branch = branch.parentElement.closest('details[data-toc]');
-  for (; branch; branch = branch.parentElement.closest('details[data-toc]')) {
+  for (let branch = link.closest('details[data-toc]'); branch;
+    branch = branch.parentElement.closest('details[data-toc]')) {
     branch.open = true;
     tocOpen.set(branch.dataset.toc, true);
   }
