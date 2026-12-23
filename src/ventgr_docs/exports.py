@@ -222,13 +222,14 @@ def preview_file(path):
         raise HTTPException(415)
     return "".join(parts)
 
-def export_docx(documentation):
+def export_docx(documentation, *, base_url=""):
     from docx import Document
     from docx.shared import Inches, Pt, RGBColor, Mm
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
+    from docx.opc.constants import RELATIONSHIP_TYPE
     from PIL import Image
     doc = Document()
     page = doc.sections[0]
@@ -269,6 +270,16 @@ def export_docx(documentation):
         for text, bold, red in inline_runs(value):
             run=paragraph.add_run(text);run.bold=bold
             if red:run.font.color.rgb=RGBColor.from_string("B91C1C")
+    def add_hyperlink(paragraph, text, target):
+        link = OxmlElement("w:hyperlink")
+        link.set(qn("r:id"), paragraph.part.relate_to(target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True))
+        run = OxmlElement("w:r")
+        props = OxmlElement("w:rPr")
+        style = OxmlElement("w:rStyle"); style.set(qn("w:val"), "Hyperlink")
+        props.append(style); run.append(props)
+        label = OxmlElement("w:t"); label.text = text
+        run.append(label); link.append(run); paragraph._p.append(link)
+
     def add_review_text(value):
         paragraph = doc.add_paragraph()
         rich(paragraph,value)
@@ -359,10 +370,16 @@ def export_docx(documentation):
                     else:doc.add_picture(str(path),width=Inches(w*factor),height=Inches(h*factor))
                     picture=doc.paragraphs[-1];picture.alignment=WD_ALIGN_PARAGRAPH.CENTER;picture.paragraph_format.keep_with_next=True
                     caption=doc.add_paragraph(value.caption,"Caption");caption.alignment=WD_ALIGN_PARAGRAPH.CENTER
-                elif kind=="video":doc.add_paragraph(value.caption+" ("+value.src+")")
+                elif kind=="video":
+                    paragraph = doc.add_paragraph(value.caption + " (")
+                    if base_url:
+                        add_hyperlink(paragraph, "Открыть видео в справке", base_url.rstrip("/") + "/#" + article.id)
+                    else:
+                        paragraph.add_run("Видео в статье «" + article.title + "» справочного центра")
+                    paragraph.add_run(")")
     formulas = render_formulas(r.formula for r in documentation.references)
     annotations, symbols = reference_annotations(documentation)
-    for title, entries in appendices(documentation):
+    for title, entries in appendices(documentation, included_guides_only=True):
         doc.add_heading(title,1)
         for heading,texts in entries:
             doc.add_heading(heading,2)

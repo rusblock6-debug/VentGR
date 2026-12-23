@@ -368,6 +368,60 @@ class DocumentationTests(unittest.TestCase):
             (target/'documentation.pdf').write_bytes(pdf.content)
             (target/'documentation.docx').write_bytes(docx.content)
             (target/'documentation.html').write_bytes(html.content)
+    def test_word_reference_labels_match_included_articles(self):
+        from xml.etree import ElementTree
+        first = self.data['sections'][0]['articles'][0]
+        other = next(a for section in self.data['sections'] for a in section['articles']
+                     if a['id'] not in {first['id'], 'secret-article'})
+        self.data['references'][0]['shown_in'] = [
+            {'tag': 'Руководство', 'text': first['title']},
+            {'tag': 'Руководство', 'text': other['title']},
+            {'tag': 'Руководство', 'text': 'СЕКРЕТНАЯ СТАТЬЯ'},
+            {'tag': 'Руководство', 'text': 'MISSING_GUIDE_TARGET'},
+            {'tag': 'Интерфейс', 'text': 'KEEP_INTERFACE_LABEL'},
+        ]
+        self.publish(self.data)
+        response = self.get('/api/export/word?articles=' + first['id'])
+        self.assertEqual(response.status_code, 200)
+        with zipfile.ZipFile(io.BytesIO(response.content)) as package:
+            root = ElementTree.fromstring(package.read('word/document.xml'))
+        ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
+        text = '\n'.join(''.join(n.text or '' for n in p.findall('.//w:t', ns))
+                         for p in root.findall('.//w:p', ns))
+        self.assertIn('Руководство ' + first['title'], text)
+        for title in (other['title'], 'СЕКРЕТНАЯ СТАТЬЯ', 'MISSING_GUIDE_TARGET'):
+            self.assertNotIn('Руководство ' + title, text)
+        self.assertIn('Интерфейс KEEP_INTERFACE_LABEL', text)
+
+    def test_word_video_links_use_current_or_configured_public_address(self):
+        from xml.etree import ElementTree
+        from ventgr_docs import main
+        article = self.data['sections'][0]['articles'][0]
+        article['videos'] = [{'src': 'media/word-video.mp4', 'caption': 'WORD_VIDEO_CAPTION'}]
+        (storage.ROOT / 'media' / 'word-video.mp4').write_bytes(b'0000ftypTEST')
+        self.publish(self.data)
+        cases = [('', '', 'http://testserver'),
+                 ('https://docs.example.invalid', '/manual', 'https://docs.example.invalid/manual')]
+        for origin, prefix, expected_base in cases:
+            with self.subTest(origin=origin), patch.object(main, 'PUBLIC_ORIGIN', origin), patch.object(main, 'BASE_PATH', prefix):
+                response = self.get('/api/export/word?articles=' + article['id'])
+            self.assertEqual(response.status_code, 200)
+            with zipfile.ZipFile(io.BytesIO(response.content)) as package:
+                root = ElementTree.fromstring(package.read('word/document.xml'))
+                rels = ElementTree.fromstring(package.read('word/_rels/document.xml.rels'))
+            ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main',
+                  'r': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
+            links = root.findall('.//w:hyperlink', ns)
+            self.assertEqual(len(links), 1)
+            self.assertEqual(''.join(n.text or '' for n in links[0].findall('.//w:t', ns)), 'Открыть видео в справке')
+            target_id = links[0].get('{' + ns['r'] + '}id')
+            relationship = next(r for r in rels if r.get('Id') == target_id)
+            self.assertEqual(relationship.get('Target'), expected_base + '/#' + article['id'])
+            self.assertEqual(relationship.get('TargetMode'), 'External')
+            text = ''.join(n.text or '' for n in root.findall('.//w:t', ns))
+            self.assertIn('WORD_VIDEO_CAPTION', text)
+            self.assertNotIn('media/word-video.mp4', text)
+
     def test_offline_policy(self):
         self.data['sections'][0]['articles'][0]['offline_allowed']=False;self.publish(self.data)
         self.assertEqual(self.get('/api/export/html').status_code,403)

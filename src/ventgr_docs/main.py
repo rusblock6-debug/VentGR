@@ -283,13 +283,14 @@ def export_page_counts(user=Depends(access.principal)):
 
 @pages.get("/api/export/{format}")
 @exports.one_job
-def export(format:str, section:str="", articles:str="", user=Depends(access.principal)):
+def export(format:str, request:Request, section:str="", articles:str="", user=Depends(access.principal)):
     doc, _ = readable(user)
     doc = exports.selected(doc, section, articles)
     if format=="pdf":
         data, mime, ext = exports.export_pdf(doc), "application/pdf", "pdf"
     elif format=="word":
-        data, mime, ext = exports.export_docx(doc), "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "docx"
+        base_url = (PUBLIC_ORIGIN or str(request.base_url).rstrip("/")) + BASE_PATH
+        data, mime, ext = exports.export_docx(doc, base_url=base_url), "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "docx"
     elif format=="html":
         return StreamingResponse(exports.export_html_chunks(doc, WEB_ROOT), media_type="text/html", headers={"Content-Disposition":"attachment; filename=ventgr.html; filename*=UTF-8''"+quote(doc.product+".html")})
     else:

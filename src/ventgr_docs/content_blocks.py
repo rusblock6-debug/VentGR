@@ -46,7 +46,8 @@ def blocks(article, prefix="", *, styled=False):
         yield "video", video
 
 
-def appendices(documentation):
+def appendices(documentation, *, included_guides_only=False):
+    article_titles = {a.title for section in documentation.sections for a in section.articles}
     result = []
     if documentation.references:
         result.append((
@@ -55,7 +56,8 @@ def appendices(documentation):
                 (r.title, [
                     r.group, r.symbol, r.unit, r.description, r.formula,
                     *([r.influence] if r.directory != "formulas" else []),
-                    *[x.tag + " " + x.text for x in r.shown_in],
+                    *[x.tag + " " + x.text for x in r.shown_in
+                      if not included_guides_only or x.tag != "Руководство" or x.text in article_titles],
                     *[x.tag + " " + x.text for x in r.impact],
                 ])
                 for r in documentation.references
