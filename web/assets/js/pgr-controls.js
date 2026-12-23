@@ -1046,14 +1046,8 @@ async function downloadSelected(format, buttonId) {
   let success = false;
   try {
     const response = await api('api/export/' + format + (params.size ? '?' + params : ''));
-    const blob = await response.blob();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'НИРВентГраф.' + (format === 'word' ? 'docx' : format);
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    const extension = format === 'word' ? 'docx' : format;
+    await saveDownload(response, 'Выгрузка_справки.' + extension, { useResponseName: true });
     success = true;
   } catch (error) {
     byId('pdf-export-hint').textContent = error.message;
@@ -1812,7 +1806,7 @@ async function downloadTocPdf(button) {
   try {
     const key = button.dataset.tocPdf,
       q = new URLSearchParams({ [button.dataset.tocSection === 'true' ? 'section' : 'articles']: key });
-    await downloadFile('api/export/pdf?' + q, key + '.pdf');
+    await downloadFile('api/export/pdf?' + q, key + '.pdf', { useResponseName: true });
   } finally {
     button.classList.remove('busy', 'visible');
     button.innerHTML = original;

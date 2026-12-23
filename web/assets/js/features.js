@@ -147,14 +147,16 @@ function renderStep(s, number, level = 0) {
     '</section>'
   );
 }
-function noteHtml(text) {
+function noteHtml(text, asParagraph = false) {
   const lines = text.split('\n').map((line) => line.trim()).filter(Boolean);
+  const content = asParagraph
+    ? '<p class="m-0">' + readerText(text) + '</p>'
+    : '<ul class="reader-callout-list mt-2 mb-0 pl-5 list-disc space-y-1">' +
+      lines.map((line) => '<li>' + readerText(line) + '</li>').join('') + '</ul>';
   return (
     '<aside class="reader-callout my-3 px-4 border-l-2 border-pgr-orange bg-pgr-orange/5 rounded-r-lg py-3 text-sm text-pgr-text leading-relaxed" aria-label="Подсказки">' +
     '<span class="reader-callout-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M9 18v-1c0-1-.31-1.78-1-2.26a7 7 0 1 1 8 0c-.69.48-1 1.26-1 2.26v1"/></svg></span>' +
-    '<ul class="reader-callout-list mt-2 mb-0 pl-5 list-disc space-y-1">' +
-    lines.map((line) => '<li>' + readerText(line) + '</li>').join('') +
-    '</ul></aside>'
+    content + '</aside>'
   );
 }
 function renderBody(body, prefix = '', level = 0) {
@@ -163,7 +165,7 @@ function renderBody(body, prefix = '', level = 0) {
     return body.blocks
       .map((b, index, blocks) => {
         if (b.type === 'step') return renderStep(b.step, prefix + ++n, level);
-        if (b.type === 'note') return noteHtml(b.text);
+        if (b.type === 'note') return noteHtml(b.text, body.id === 'model-merge-s1');
         if (!prefix && b.type === 'paragraph' && blocks.slice(0, index).every((item) => ['paragraph', 'note'].includes(item.type)))
           return noteHtml(b.text);
         if (['paragraph', 'warning', 'note'].includes(b.type))
@@ -1627,17 +1629,22 @@ function openTerm(id) {
   const t = appData.terms.find((t) => t.id === id);
   if (t) dialog('term-dialog', t.term, '<p class="reader-paragraph">' + escapeHtml(t.definition) + '</p>');
 }
-async function downloadFile(url, fallback) {
+async function saveDownload(response, fallback, { useResponseName = false } = {}) {
+  const blob = await response.blob();
+  const name = useResponseName
+    ? response.headers?.get('content-disposition')?.match(/filename\*=UTF-8''([^;]+)/i)?.[1]
+    : null;
+  const a = document.createElement('a');
+  a.download = name ? decodeURIComponent(name) : fallback;
+  a.href = URL.createObjectURL(blob);
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+async function downloadFile(url, fallback, options) {
   try {
-    const res = await api(url);
-    const blob = await res.blob();
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = fallback;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    await saveDownload(await api(url), fallback, options);
   } catch (e) {
     notice(e.message);
   }

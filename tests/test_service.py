@@ -393,34 +393,31 @@ class DocumentationTests(unittest.TestCase):
             self.assertNotIn('Руководство ' + title, text)
         self.assertIn('Интерфейс KEEP_INTERFACE_LABEL', text)
 
-    def test_word_video_links_use_current_or_configured_public_address(self):
-        from xml.etree import ElementTree
-        from ventgr_docs import main
+    def test_video_is_omitted_from_word_and_pdf_exports(self):
         article = self.data['sections'][0]['articles'][0]
-        article['videos'] = [{'src': 'media/word-video.mp4', 'caption': 'WORD_VIDEO_CAPTION'}]
-        (storage.ROOT / 'media' / 'word-video.mp4').write_bytes(b'0000ftypTEST')
+        article['videos'] = [{'src': 'media/export-video.mp4', 'caption': 'EXPORT_VIDEO_CAPTION'}]
+        (storage.ROOT / 'media' / 'export-video.mp4').write_bytes(b'0000ftypTEST')
         self.publish(self.data)
-        cases = [('', '', 'http://testserver'),
-                 ('https://docs.example.invalid', '/manual', 'https://docs.example.invalid/manual')]
-        for origin, prefix, expected_base in cases:
-            with self.subTest(origin=origin), patch.object(main, 'PUBLIC_ORIGIN', origin), patch.object(main, 'BASE_PATH', prefix):
-                response = self.get('/api/export/word?articles=' + article['id'])
-            self.assertEqual(response.status_code, 200)
-            with zipfile.ZipFile(io.BytesIO(response.content)) as package:
-                root = ElementTree.fromstring(package.read('word/document.xml'))
-                rels = ElementTree.fromstring(package.read('word/_rels/document.xml.rels'))
-            ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main',
-                  'r': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
-            links = root.findall('.//w:hyperlink', ns)
-            self.assertEqual(len(links), 1)
-            self.assertEqual(''.join(n.text or '' for n in links[0].findall('.//w:t', ns)), 'Открыть видео в справке')
-            target_id = links[0].get('{' + ns['r'] + '}id')
-            relationship = next(r for r in rels if r.get('Id') == target_id)
-            self.assertEqual(relationship.get('Target'), expected_base + '/#' + article['id'])
-            self.assertEqual(relationship.get('TargetMode'), 'External')
-            text = ''.join(n.text or '' for n in root.findall('.//w:t', ns))
-            self.assertIn('WORD_VIDEO_CAPTION', text)
-            self.assertNotIn('media/word-video.mp4', text)
+        query = '?articles=' + article['id']
+
+        word = self.get('/api/export/word' + query)
+        self.assertEqual(word.status_code, 200)
+        with zipfile.ZipFile(io.BytesIO(word.content)) as package:
+            word_text = package.read('word/document.xml').decode()
+            relationships = package.read('word/_rels/document.xml.rels')
+        self.assertNotIn(b'/hyperlink', relationships)
+
+        pdf = self.get('/api/export/pdf' + query)
+        self.assertEqual(pdf.status_code, 200)
+        pdf_text = '\n'.join(page.extract_text() for page in PdfReader(io.BytesIO(pdf.content)).pages)
+
+        for text in (word_text, pdf_text):
+            self.assertNotIn('EXPORT_VIDEO_CAPTION', text)
+            self.assertNotIn('export-video.mp4', text)
+
+        html = self.get('/api/export/html' + query)
+        self.assertEqual(html.status_code, 200)
+        self.assertIn('EXPORT_VIDEO_CAPTION', html.text)
 
     def test_offline_policy(self):
         self.data['sections'][0]['articles'][0]['offline_allowed']=False;self.publish(self.data)
@@ -437,6 +434,7 @@ class DocumentationTests(unittest.TestCase):
 
     def test_native_word_lists_and_inline_step_media(self):
         from docx import Document
+        from docx.oxml.ns import qn
         data=copy.deepcopy(self.example)
         article=next(a for s in data['sections'] for a in s['articles'] if a.get('steps'))
         article['items']=['Первый пункт','Второй пункт'];article['ordered']=True
@@ -444,18 +442,73 @@ class DocumentationTests(unittest.TestCase):
         article['steps'][0]['images']=[{'src':'media/projects.png','caption':'Иллюстрация действия'}]
         article['steps'][0]['items']=['Включить «Редактирование».','Нажать кнопку сценариев.']
         article['steps'][0]['ordered']=False
+        article['steps'].append({'id':'next-list-step','title':'Следующий шаг',
+                                 'items':['Третий пункт','Четвёртый пункт'],'ordered':True})
         model=storage.validate(data,files=True)
         word=exports.export_docx(model)
         document=Document(io.BytesIO(word))
         xml=document.element.xml
         self.assertIn('numPr',xml);self.assertEqual(len(document.inline_shapes),3)
         numbering=document.part.numbering_part.element
+        self.assertEqual(list(numbering).index(numbering.findall(qn('w:abstractNum'))[-1]) + 1,
+                         list(numbering).index(numbering.findall(qn('w:num'))[0]))
+        list_ids = {}
+        for paragraph in document.paragraphs:
+            if paragraph.text in ('Первый пункт','Второй пункт','Третий пункт','Четвёртый пункт'):
+                list_ids[paragraph.text] = paragraph._p.pPr.numPr.numId.val
+        self.assertEqual(list_ids['Первый пункт'], list_ids['Второй пункт'])
+        self.assertEqual(list_ids['Третий пункт'], list_ids['Четвёртый пункт'])
+        self.assertNotEqual(list_ids['Первый пункт'], list_ids['Третий пункт'])
+        for num_id in set(list_ids.values()):
+            override = numbering.xpath(f'./w:num[@w:numId="{num_id}"]/w:lvlOverride[@w:ilvl="0"]/w:startOverride')
+            self.assertEqual([start.get(qn('w:val')) for start in override], ['1'])
         bullets=numbering.xpath('./w:abstractNum/w:lvl[w:numFmt/@w:val="bullet"]')
         self.assertTrue(any(lvl.xpath('./w:rPr/w:color[@w:val="FF6F31"]',namespaces={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}) for lvl in bullets))
         self.assertIn('Важное условие',xml)
         self.assertLess(xml.index('Иллюстрация действия'),xml.index('Важное условие'))
         path=storage.ROOT/'documents'/'preview.docx';path.write_bytes(word)
         self.assertIn('data:image/png;base64,',exports.preview_file(path))
+
+    def test_selected_word_section_starts_with_section_heading(self):
+        from docx import Document
+        from urllib.parse import unquote
+        section = self.data['sections'][0]
+        self.data['description'] = 'Описание продукта'
+        self.publish(self.data)
+        response = self.get('/api/export/word?section=' + section['id'])
+        self.assertEqual(response.status_code, 200)
+        name = response.headers['content-disposition'].split("UTF-8''", 1)[1]
+        self.assertEqual(unquote(name), section['title'].replace(' ', '_') + '.docx')
+        document = Document(io.BytesIO(response.content))
+        heading = next(p for p in document.paragraphs if p.style.name == 'Heading 1')
+        self.assertEqual(heading.text, section['title'])
+        self.assertFalse(heading.paragraph_format.page_break_before)
+        self.assertFalse(any(p.style.name == 'Title' for p in document.paragraphs))
+        self.assertEqual([p.text for p in document.paragraphs[:3]],
+                         [self.data['product'], section['title'], self.data['description']])
+        self.assertRegex(document.paragraphs[3].text, r'^Сформировано: \d{2}\.\d{2}\.\d{4}')
+
+        article = next(a for a in section['articles'] if a['id'] == 'project-create')
+        response = self.get('/api/export/word?articles=' + article['id'])
+        self.assertEqual(response.status_code, 200)
+        name = response.headers['content-disposition'].split("UTF-8''", 1)[1]
+        self.assertEqual(unquote(name), 'Создание_проекта.docx')
+
+    def test_all_export_formats_name_the_selected_content(self):
+        from urllib.parse import unquote
+        cases = (
+            ('?articles=project-create', 'Создание_проекта'),
+            ('?section=projects', 'Общее_руководство'),
+            ('?articles=project-create,project-save', 'Создание_проекта_и_Открытие_и_сохранение_проекта'),
+            ('', self.data['title'].replace(' ', '_')),
+        )
+        for query, stem in cases:
+            for kind, extension in (('word', 'docx'), ('pdf', 'pdf'), ('html', 'html')):
+                with self.subTest(query=query, kind=kind):
+                    response = self.get('/api/export/' + kind + query)
+                    self.assertEqual(response.status_code, 200)
+                    name = response.headers['content-disposition'].split("UTF-8''", 1)[1]
+                    self.assertEqual(unquote(name), stem + '.' + extension)
     def test_cross_process_writers(self):
         import subprocess,sys
         _,revision=storage.load()

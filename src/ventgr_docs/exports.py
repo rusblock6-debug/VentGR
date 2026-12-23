@@ -7,6 +7,7 @@ import json
 import re
 import threading
 import zipfile
+from datetime import date
 from functools import wraps
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -222,14 +223,45 @@ def preview_file(path):
         raise HTTPException(415)
     return "".join(parts)
 
-def export_docx(documentation, *, base_url=""):
+def selection_title(documentation, section):
+    articles = [article for item in documentation.sections for article in item.articles]
+    if len(articles) == 1:
+        return articles[0].title
+    group = next((group for group in documentation.section_groups if group.id == section), None)
+    if group:
+        return group.title
+    if len(documentation.sections) == 1:
+        return documentation.sections[0].title
+    return None
+
+
+def export_filename(documentation, section="", articles=""):
+    if articles:
+        titles = [article.title for item in documentation.sections for article in item.articles]
+    elif section:
+        title = selection_title(documentation, section)
+        titles = [title] if title else [item.title for item in documentation.sections]
+    else:
+        titles = [documentation.title]
+
+    names = []
+    for title in titles:
+        clean = re.sub(r"[^a-zа-яё0-9\s_-]", "", title, flags=re.IGNORECASE)
+        names.append(re.sub(r"\s+", "_", clean).strip("_-") or "Документ")
+    filename = "_и_".join(names)
+    if len(filename) <= 100:
+        return filename
+    suffix = f"_и_ещё_{len(names) - 1}" if len(names) > 1 else ""
+    return names[0][:100 - len(suffix)].rstrip("_-") + suffix
+
+
+def export_docx(documentation, *, selection_title=None):
     from docx import Document
     from docx.shared import Inches, Pt, RGBColor, Mm
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
     from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
-    from docx.opc.constants import RELATIONSHIP_TYPE
     from PIL import Image
     doc = Document()
     page = doc.sections[0]
@@ -252,6 +284,8 @@ def export_docx(documentation, *, base_url=""):
         doc.styles[name].font.size = Pt(size)
         doc.styles[name].paragraph_format.space_before = Pt(14)
         doc.styles[name].paragraph_format.space_after = Pt(8)
+    for border in doc.styles["Title"].element.xpath("./w:pPr/w:pBdr"):
+        border.getparent().remove(border)
     doc.styles["Caption"].font.name = "Arial"
     doc.styles["Caption"].font.size = Pt(9)
     doc.styles["Caption"].font.italic = False
@@ -270,16 +304,6 @@ def export_docx(documentation, *, base_url=""):
         for text, bold, red in inline_runs(value):
             run=paragraph.add_run(text);run.bold=bold
             if red:run.font.color.rgb=RGBColor.from_string("B91C1C")
-    def add_hyperlink(paragraph, text, target):
-        link = OxmlElement("w:hyperlink")
-        link.set(qn("r:id"), paragraph.part.relate_to(target, RELATIONSHIP_TYPE.HYPERLINK, is_external=True))
-        run = OxmlElement("w:r")
-        props = OxmlElement("w:rPr")
-        style = OxmlElement("w:rStyle"); style.set(qn("w:val"), "Hyperlink")
-        props.append(style); run.append(props)
-        label = OxmlElement("w:t"); label.text = text
-        run.append(label); link.append(run); paragraph._p.append(link)
-
     def add_review_text(value):
         paragraph = doc.add_paragraph()
         rich(paragraph,value)
@@ -294,8 +318,11 @@ def export_docx(documentation, *, base_url=""):
         if not ordered:
             run_props=OxmlElement("w:rPr");color=OxmlElement("w:color");color.set(qn("w:val"),"FF6F31")
             run_props.append(color);lvl.append(run_props)
-        abstract.append(lvl); numbering.append(abstract)
+        abstract.append(lvl)
+        numbering.insert_element_before(abstract, "w:num", "w:numIdMacAtCleanup")
         num=numbering.add_num(abstract_id)
+        if ordered:
+            num.add_lvlOverride(0).add_startOverride(1)
         for text in items:
             p=doc.add_paragraph(style="List Number" if ordered else "List Bullet");rich(p,text)
             if not ordered:
@@ -304,25 +331,52 @@ def export_docx(documentation, *, base_url=""):
                 p.paragraph_format.space_after=Pt(6)
             props=p._p.get_or_add_pPr().get_or_add_numPr()
             props.get_or_add_ilvl().val=0; props.get_or_add_numId().val=num.numId
+    def add_document_heading(title, level, *, cover):
+        brand = doc.add_paragraph()
+        brand.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        brand.paragraph_format.keep_with_next = True
+        brand.paragraph_format.space_before = Pt(130 if cover else 0)
+        name = brand.add_run(documentation.product)
+        name.font.size = Pt(12)
+        name.font.color.rgb = RGBColor.from_string("FF6F31")
+        name.bold = True
+
+        heading = doc.add_heading(title, level)
+        heading.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        heading.paragraph_format.space_before = Pt(0)
+        heading.runs[0].font.size = Pt(28)
+        if documentation.description:
+            description = doc.add_paragraph(documentation.description)
+            description.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            description.paragraph_format.keep_with_next = True
+            description.runs[0].font.size = Pt(12)
+
+        metadata = doc.add_paragraph()
+        metadata.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        metadata.paragraph_format.keep_with_next = not cover
+        run = metadata.add_run(
+            f"Сформировано: {date.today():%d.%m.%Y} | {documentation.version} | {documentation.updated}"
+        )
+        run.font.size = Pt(10)
+        run.font.color.rgb = RGBColor.from_string("51585F")
+
     compact=sum(len(s.articles) for s in documentation.sections)==1
-    if not compact:
-        title=doc.add_heading(documentation.title, 0);title.alignment=WD_ALIGN_PARAGRAPH.CENTER
-        title.paragraph_format.space_before=Pt(100)
-        meta=doc.add_paragraph()
-        if documentation.product.startswith("НИР"):
-            meta.add_run("НИР").font.color.rgb=RGBColor.from_string("FF6F31")
-            meta.add_run(documentation.product[3:])
-        else:
-            meta.add_run(documentation.product)
-        meta.add_run(" | " + documentation.version + " | " + str(documentation.updated))
-        meta.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    compact_section=selection_title is not None and len(documentation.sections)==1
+    if not compact and not compact_section:
+        add_document_heading(selection_title or documentation.title, 0, cover=True)
     for text in documentation.introduction:
         doc.add_paragraph(text)
     for section in documentation.sections:
         if not compact:
-            heading=doc.add_heading(section.title, 1);heading.paragraph_format.page_break_before=True;rule(heading)
+            if compact_section:
+                add_document_heading(section.title, 1, cover=False)
+            else:
+                heading=doc.add_heading(section.title, 1);heading.paragraph_format.page_break_before=True;rule(heading)
         for article in section.articles:
-            heading=doc.add_heading(article.title, 1 if compact else 2);rule(heading)
+            if compact:
+                add_document_heading(article.title, 1, cover=False)
+            else:
+                heading=doc.add_heading(article.title, 2);rule(heading)
             if article.description:
                 doc.add_paragraph(article.description)
             for kind, value in blocks(article,styled=True):
@@ -351,6 +405,9 @@ def export_docx(documentation, *, base_url=""):
                         for cell,text in zip(table.add_row().cells,row):cell.text=text
                     repeat=OxmlElement("w:tblHeader");table.rows[0]._tr.get_or_add_trPr().append(repeat)
                     for ri,row in enumerate(table.rows):
+                        row._tr.get_or_add_trPr().insert_element_before(
+                            OxmlElement("w:cantSplit"), "w:tblHeader"
+                        )
                         for ci,cell in enumerate(row.cells):
                             cell.width=widths[ci];cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP
                             if ri==0:
@@ -362,7 +419,7 @@ def export_docx(documentation, *, base_url=""):
                 elif kind=="image":
                     path=storage.safe_path(value.preview_src or value.src)
                     with Image.open(path) as image:w,h=image.size
-                    factor=min((page.page_width-page.left_margin-page.right_margin)/914400/w,7.3/h)
+                    factor=min((page.page_width-page.left_margin-page.right_margin)/914400/w,7.3/h,1/96)
                     if path.suffix.lower()==".gif":
                         with Image.open(path) as image:
                             picture=io.BytesIO();image.convert("RGBA").save(picture,format="PNG");picture.seek(0)
@@ -370,13 +427,6 @@ def export_docx(documentation, *, base_url=""):
                     else:doc.add_picture(str(path),width=Inches(w*factor),height=Inches(h*factor))
                     picture=doc.paragraphs[-1];picture.alignment=WD_ALIGN_PARAGRAPH.CENTER;picture.paragraph_format.keep_with_next=True
                     caption=doc.add_paragraph(value.caption,"Caption");caption.alignment=WD_ALIGN_PARAGRAPH.CENTER
-                elif kind=="video":
-                    paragraph = doc.add_paragraph(value.caption + " (")
-                    if base_url:
-                        add_hyperlink(paragraph, "Открыть видео в справке", base_url.rstrip("/") + "/#" + article.id)
-                    else:
-                        paragraph.add_run("Видео в статье «" + article.title + "» справочного центра")
-                    paragraph.add_run(")")
     formulas = render_formulas(r.formula for r in documentation.references)
     annotations, symbols = reference_annotations(documentation)
     for title, entries in appendices(documentation, included_guides_only=True):
@@ -519,7 +569,6 @@ def export_pdf(documentation, *, count_pages=False):
                         obj.keepWithNext = True
                         gap=Spacer(1,6);gap.keepWithNext=True
                         story += [Spacer(1,4),obj,gap,caption]
-                    elif kind=="video":story.append(Paragraph(escape(value.caption+" ("+value.src+")"),styles["Normal"]))
         formulas = render_formulas(r.formula for r in documentation.references)
         annotations, symbols = reference_annotations(documentation)
         for appendix_index,(heading,entries) in enumerate(appendices(documentation)):

@@ -106,11 +106,22 @@ const {
   assert.ok(w.document.getElementById('pdf-export-word-btn').disabled);
   run('closePdfExportModal()');
   assert.ok(w.document.getElementById('pdf-export-modal').open);
-  resolveExport({ ok: true, status: 200, blob: async () => new w.Blob(['pdf']) });
+  resolveExport({
+    ok: true,
+    status: 200,
+    headers: new Map([['content-disposition', "attachment; filename*=UTF-8''" + encodeURIComponent('Первая_статья.pdf')]]),
+    blob: async () => new w.Blob(['pdf']),
+  });
   await tick();
   assert.ok(!w.document.getElementById('pdf-export-modal').open);
-  assert.ok(downloads.some((x) => x.name.endsWith('.pdf')));
-  w.fetch = savedFetch;
+  assert.ok(downloads.some((x) => x.name === 'Первая_статья.pdf'));
+  w.fetch = async (...args) => {
+    const response = await savedFetch(...args);
+    if (args[0] === 'api/export/html') {
+      response.headers = new Map([['content-disposition', "attachment; filename*=UTF-8''" + encodeURIComponent('Справочный_центр.html')]]);
+    }
+    return response;
+  };
   click('#pdf-header-btn');
   click('#pdf-export-selectall');
   await run('downloadSelectedDocx()');
@@ -120,7 +131,8 @@ const {
   click('#pdf-export-selectall');
   await run('downloadStandaloneHtml()');
   assert.ok(requests.some((r) => r.url === 'api/export/html'));
-  assert.ok(downloads.some((x) => x.name.endsWith('.html')));
+  assert.ok(downloads.some((x) => x.name === 'Справочный_центр.html'));
+  w.fetch = savedFetch;
   click('#pdf-header-btn');
   click('#pdf-export-selectall');
   w.fetch = async () => ({ ok: false, status: 403, json: async () => ({ detail: 'HTML запрещён' }) });

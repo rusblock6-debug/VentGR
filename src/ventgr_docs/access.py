@@ -122,7 +122,11 @@ def _hide_callouts(body, *, introduction=True):
         kept = []
         leading = introduction
         for block in body.blocks:
-            callout = block.type == "note" or (leading and block.type == "paragraph")
+            # The branch merge step keeps its approved prerequisites in a reader tip.
+            visible_merge_tip = not introduction and body.id == "model-merge-s1"
+            callout = (block.type == "note" and not visible_merge_tip) or (
+                leading and block.type == "paragraph"
+            )
             leading = leading and block.type in {"paragraph", "note"}
             if callout:
                 continue

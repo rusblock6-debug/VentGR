@@ -120,9 +120,26 @@ const { assert, dom, w, requests, downloads, run, click, tick } = createHarness(
   assert.equal(list.querySelector('input[value="article-one"]').checked, true);
   assert.equal(list.querySelector('input[value="branch-article"]').checked, false);
   click('[data-section="model"] > summary > .pdf-export-group-cb');
+  const fetch = w.fetch;
+  const filenames = {
+    'api/export/word?section=guide': 'Руководство.docx',
+    'api/export/pdf?section=guide': 'Руководство.pdf',
+  };
+  w.fetch = async (...args) => {
+    const response = await fetch(...args);
+    if (filenames[args[0]]) {
+      response.headers = new Map([
+        ['content-disposition', "attachment; filename*=UTF-8''" + encodeURIComponent(filenames[args[0]])],
+      ]);
+    }
+    return response;
+  };
   await run('downloadSelectedDocx()');
   assert.ok(requests.some(r=>r.url==='api/export/word?section=guide'));
-  assert.ok(downloads.some(d=>d.name==='НИРВентГраф.docx'));
+  assert.ok(downloads.some(d=>d.name==='Руководство.docx'));
+  await run('downloadTocPdf(document.querySelector(\'[data-toc-pdf="guide"]\'))');
+  assert.ok(requests.some(r=>r.url==='api/export/pdf?section=guide'));
+  assert.ok(downloads.some(d=>d.name==='Руководство.pdf'));
 
   run('openPdfExportModal()');
   click('[data-section="model"] > summary > .pdf-export-group-cb');
