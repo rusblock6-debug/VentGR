@@ -502,9 +502,6 @@ dialog:is(.img-modal,.demo-player,.pdf-modal,.pdocs,.dir-panel):not([open]) { di
 /* История изменений: пункты в тексте записи — ссылки, при наведении карточка пункта */
         .log-ref { color: inherit; border-bottom: 1px dashed rgb(var(--doc-accent-rgb) / 0.55); transition: color 0.2s ease; }
 .log-ref:hover { color: var(--doc-link); }
-.log-list .log-ref, .log-list-gone { display: block; padding: 8px 12px; border-bottom: none; border-radius: 8px; font-size: 14px; color: var(--doc-heading); }
-.log-list .log-ref:hover { background: rgb(var(--doc-accent-rgb) / 0.12); color: var(--doc-link); }
-.log-list.sheet .log-ref, .log-list.sheet .log-list-gone { padding: 14px 12px; font-size: 16px; }
 .shot-tile.is-hidden { display: none; }
 .shot-more {
             margin-top: 10px; padding: 0; background: none; border: none; border-bottom: 1px dashed currentColor;
@@ -610,9 +607,6 @@ dialog:is(.img-modal,.demo-player,.pdf-modal,.pdocs,.dir-panel):not([open]) { di
 .log-peek.wide { padding: 18px 20px; }
 .log-peek.wide .log-peek-title { font-size: 20px; }
 .log-peek.wide .log-peek-body { max-height: 320px; }
-/* Изменённый текст: в карточке — строка, в самом пункте — блок */
-        .log-hl { background: rgb(var(--doc-accent-rgb) / 0.22); color: inherit; border-radius: 3px; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.log-hl-line { background: rgb(var(--doc-accent-rgb) / 0.14); border-radius: 4px; box-shadow: 0 0 0 4px rgb(var(--doc-accent-rgb) / 0.14); }
 .reading-back-btn {
             display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 8px;
             background: var(--doc-accent); color: var(--doc-on-accent); font-size: 14px; font-weight: 600; transition: background 0.2s ease;
@@ -683,7 +677,6 @@ dialog:is(.img-modal,.demo-player,.pdf-modal,.pdocs,.dir-panel):not([open]) { di
         .log-count > span { border-bottom: 1px dashed rgb(var(--doc-accent-rgb) / 0.55); transition: color 0.15s ease; }
         .log-count b { color: var(--doc-link); font-weight: 600; }
         .log-count:hover > span, .log-count.open > span { color: var(--doc-link); }
-        /* Изменённый текст: в карточке — строка, в самом пункте — блок */
         .log-hl { background: rgb(var(--doc-accent-rgb) / 0.22); color: inherit; border-radius: 3px; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
         .log-hl-line { background: rgb(var(--doc-accent-rgb) / 0.14); border-radius: 4px; box-shadow: 0 0 0 4px rgb(var(--doc-accent-rgb) / 0.14); }
         .log-list {
@@ -699,7 +692,6 @@ dialog:is(.img-modal,.demo-player,.pdf-modal,.pdocs,.dir-panel):not([open]) { di
         .log-list .log-ref, .log-list-gone { display: block; padding: 8px 12px; border-bottom: none; border-radius: 8px; font-size: 14px; color: var(--doc-heading); }
         .log-list .log-ref:hover { background: rgb(var(--doc-accent-rgb) / 0.12); color: var(--doc-link); }
         .log-list-gone { color: var(--doc-unavailable); }
-        /* Телефон: список выезжает снизу на всю ширину, строки под палец */
         .log-list.sheet {
             left: 0 !important; right: 0; top: auto !important; bottom: 0; width: 100%; max-width: none; max-height: 75vh; z-index: 1000;
             border-radius: 16px 16px 0 0; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));

@@ -1526,7 +1526,7 @@ byId('searchInput').addEventListener(
   true,
 );
 byId('searchInput').addEventListener('focus', function () {
-  if (appData) search(this.value);
+  if (appData || this.value) search(this.value);
 });
 function highlightCurrent() {
   const container = byId('dynamic-content');

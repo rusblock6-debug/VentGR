@@ -60,12 +60,10 @@ const {
   run(
     'appData.references[0].directory="formulas";appData.references[0].directory_title="Формулы";appData.sections[0].articles[0].reference_ids=["ref-one"];renderRoute()',
   );
-  assert.ok(w.document.querySelector('#article-one > a.reference-corner'));
-  assert.equal(
-    w.document.querySelector('#article-one > a.reference-corner').getAttribute('aria-label'),
-    'Формулы',
-  );
-  click('#article-one > a.reference-corner');
+  const articleReference = '#article-one .reference-title-row > a.reference-corner';
+  assert.ok(w.document.querySelector(articleReference));
+  assert.equal(w.document.querySelector(articleReference).getAttribute('aria-label'), 'Формулы');
+  click(articleReference);
   assert.equal(w.document.querySelector('#references-dialog .dir-panel-title').textContent, 'Формулы');
   assert.deepEqual(
     [...w.document.querySelectorAll('#references-dialog thead th')].map((e) => e.textContent),
@@ -88,7 +86,7 @@ const {
     ['ref-alpha', 'ref-one', 'ref-geometry'],
   );
   assert.deepEqual(
-    [...w.document.querySelectorAll('#reference-results .dir-group-row h2')].map((e) => e.textContent),
+    [...w.document.querySelectorAll('#reference-results .dir-formula-group > h2')].map((e) => e.textContent),
     ['Расчёт', 'Геометрия'],
   );
   assert.deepEqual(
@@ -107,7 +105,7 @@ const {
   w.document.getElementById('reference-search').value = 'Длина';
   w.document.getElementById('reference-search').dispatchEvent(new w.Event('input', { bubbles: true }));
   assert.equal(w.document.querySelectorAll('#reference-results .dir-param-row').length, 1);
-  assert.equal(w.document.querySelector('#reference-results .dir-group-row h2').textContent, 'Геометрия');
+  assert.equal(w.document.querySelector('#reference-results .dir-formula-group > h2').textContent, 'Геометрия');
   click('[data-reading-return]');
   await tick();
   assert.equal(w.location.hash, '#article-one');

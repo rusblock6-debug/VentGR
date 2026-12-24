@@ -45,6 +45,9 @@ const {
   assert.equal(w.lastScrolled, 'topic-second');
   assert.equal(w.history.length, length);
   assert.equal(w.document.querySelector('.instruction-index'), index);
+  assert.equal(sibling.open, true);
+  sibling.open = false;
+  sibling.dispatchEvent(new w.Event('toggle'));
   click('.instruction-index a[href="#article-one"]');
   await tick();
   assert.ok(w.document.getElementById('article-one'));
